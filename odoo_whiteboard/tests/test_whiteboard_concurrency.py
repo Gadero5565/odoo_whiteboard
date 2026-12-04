@@ -1,5 +1,8 @@
+import psycopg2
+
 from odoo.exceptions import ValidationError
 from odoo.tests.common import TransactionCase
+from odoo.tools import mute_logger
 
 
 class TestWhiteboardOptimisticConcurrency(
@@ -303,3 +306,27 @@ class TestWhiteboardOptimisticConcurrency(
             ).write({
                 "data_json": '{"objects":[]}',
             })
+
+    def test_database_rejects_duplicate_active_names(self):
+        """The name check also holds for concurrent transactions.
+
+        The Python constraint only sees each transaction's snapshot, so the
+        database must enforce uniqueness. Bypass the ORM to prove it does.
+        """
+        board_a = self.Board.create({"name": "Unique in database"})
+        board_b = self.Board.create({"name": "Another name"})
+        self.env.flush_all()
+
+        with self.assertRaises(psycopg2.IntegrityError):
+            with self.env.cr.savepoint(), mute_logger("odoo.sql_db"):
+                self.env.cr.execute(
+                    "UPDATE whiteboard_board SET name = %s WHERE id = %s",
+                    [" UNIQUE in database ", board_b.id],
+                )
+
+        board_a.active = False
+        self.env.flush_all()
+        self.env.cr.execute(
+            "UPDATE whiteboard_board SET name = %s WHERE id = %s",
+            ["Unique in database", board_b.id],
+        )

@@ -126,6 +126,13 @@ class WhiteboardBoard(models.Model):
         copy=False,
     )
 
+    # The Python name check only sees its own transaction's snapshot; the
+    # database enforces the default naming scope for concurrent requests.
+    _unique_active_name = models.UniqueIndex(
+        "(user_id, company_id, lower(btrim(name))) WHERE active IS TRUE",
+        "You already have a board with this name.",
+    )
+
     # -------------------------------------------------------------------------
     # Ownership hardening
     # -------------------------------------------------------------------------
