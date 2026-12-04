@@ -159,7 +159,17 @@ class WhiteboardBoard(models.Model):
         prepared_vals_list = []
 
         for vals in vals_list:
-            vals = dict(vals)
+            # Resolve defaults (context ``default_*`` keys and ir.default)
+            # first, so the values actually stored are the ones validated.
+            missing_content_fields = [
+                field_name
+                for field_name in ("name", "data_json", "thumbnail")
+                if field_name not in vals
+            ]
+            vals = {
+                **self.default_get(missing_content_fields),
+                **vals,
+            } if missing_content_fields else dict(vals)
 
             # Ownership, company, and concurrency metadata are always
             # controlled by the server, never by RPC or imported values.
