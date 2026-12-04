@@ -1499,6 +1499,31 @@ class WhiteboardBoard(models.Model):
         return self.get_or_create_latest_board()
 
     @api.model
+    def _access_denied_error(self):
+        """Error dict for a board the user cannot (or can no longer) access.
+
+        ``access_denied`` lets the client tell lost access apart from
+        validation errors and conflicts.
+        """
+        return {
+            "error": _("Board not found or access denied."),
+            "access_denied": True,
+        }
+
+    @api.model
+    def get_board_status(self, board_id):
+        """Cheap poll used by the client: current revision and permissions."""
+        board = self._get_accessible_board(board_id, access_mode="read")
+
+        if not board:
+            return self._access_denied_error()
+
+        return {
+            "revision": board.revision or 0,
+            "permissions": self._board_permissions(board),
+        }
+
+    @api.model
     def get_board_data(self, board_id):
         """
         Return data for a specific board when the current user has read access.
@@ -1509,7 +1534,7 @@ class WhiteboardBoard(models.Model):
         )
 
         if not board:
-            return {"error": _("Board not found or access denied.")}
+            return self._access_denied_error()
 
         return self._board_payload(board)
 
@@ -1522,7 +1547,7 @@ class WhiteboardBoard(models.Model):
         board = self._get_accessible_board(board_id, access_mode="read")
 
         if not board:
-            return {"error": _("Board not found or access denied.")}
+            return self._access_denied_error()
 
         base_name = " ".join((board.name or "").split()) or _("Untitled Board")
         suffixes = [
@@ -1585,11 +1610,7 @@ class WhiteboardBoard(models.Model):
         )
 
         if not board:
-            return {
-                "error": _(
-                    "Board not found or access denied."
-                ),
-            }
+            return self._access_denied_error()
 
         revision_ok, revision_result = (
             self._validate_expected_revision(
@@ -1656,11 +1677,7 @@ class WhiteboardBoard(models.Model):
         row = self.env.cr.fetchone()
 
         if not row:
-            return {
-                "error": _(
-                    "Board not found or access denied."
-                ),
-            }
+            return self._access_denied_error()
 
         current_revision, is_active = row
         current_revision = current_revision or 0
@@ -1674,11 +1691,7 @@ class WhiteboardBoard(models.Model):
             access_mode="write",
         )
         ):
-            return {
-                "error": _(
-                    "Board not found or access denied."
-                ),
-            }
+            return self._access_denied_error()
 
         if revision_result != current_revision:
             return {

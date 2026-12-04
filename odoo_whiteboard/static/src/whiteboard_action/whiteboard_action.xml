@@ -38,7 +38,14 @@
                             </div>
                         </div>
 
-                        <span t-if="!this.state.loading"
+                        <span t-if="!this.state.loading and this.isReadOnlyRole"
+                              class="o_whiteboard_readonly_badge"
+                              role="status">
+                            <i class="oi" data-icon="visibility"/>
+                            <span>Read only</span>
+                        </span>
+
+                        <span t-if="!this.state.loading and !this.isReadOnlyRole"
                               t-attf-class="o_whiteboard_save_status is-#{this.state.saveStatus}"
                               role="status"
                               aria-live="polite">
@@ -84,6 +91,16 @@
                                         title="New board">
                                     <i class="oi" data-icon="add"/>
                                     <span>New board</span>
+                                </button>
+
+                                <button t-if="!this.state.permissions.is_owner"
+                                        type="button"
+                                        class="o_wb_button o_wb_button_full o_wb_duplicate_board"
+                                        t-on-click="this.duplicateBoard"
+                                        t-att-disabled="this.state.loading or this.state.saving"
+                                        title="Duplicate as my board">
+                                    <i class="oi" data-icon="content_copy"/>
+                                    <span>Duplicate as my board</span>
                                 </button>
 
                                 <div class="o_wb_input_group">
@@ -142,6 +159,7 @@
                                                maxlength="120"
                                                t-att-value="this.state.boardName"
                                                t-on-input="this.onBoardNameInput"
+                                               t-att-readonly="!this.canRename"
                                                t-att-disabled="this.state.loading or this.state.saving"/>
                                     </div>
                                 </div>
@@ -173,6 +191,7 @@
                             </div>
                         </section>
 
+                        <fieldset class="o_wb_edit_controls" t-att-disabled="!this.canEdit">
                         <!-- Templates -->
                         <section class="o_wb_panel_section">
                             <div class="o_wb_section_header">
@@ -422,6 +441,8 @@
                             </div>
                         </section>
 
+                        </fieldset>
+
                         <!-- Actions -->
                         <section class="o_wb_panel_section">
                             <div class="o_wb_section_header">
@@ -429,6 +450,7 @@
                             </div>
 
                             <div class="o_wb_button_grid o_wb_button_grid_two">
+                                <fieldset class="o_wb_edit_controls" t-att-disabled="!this.canEdit">
                                 <button type="button"
                                         class="o_wb_button o_wb_button_tool"
                                         t-on-click="this.undo"
@@ -493,6 +515,7 @@
                                         Save
                                     </span>
                                 </button>
+                                </fieldset>
 
                                 <button type="button"
                                         class="o_wb_button o_wb_button_tool"
@@ -532,6 +555,7 @@
                         </section>
 
                         <!-- Style -->
+                        <fieldset class="o_wb_edit_controls" t-att-disabled="!this.canEdit">
                         <section class="o_wb_panel_section">
                             <div class="o_wb_section_header">
                                 <span class="o_wb_section_title">Style</span>
@@ -569,6 +593,7 @@
                                 </label>
                             </div>
                         </section>
+                        </fieldset>
 
                     </div>
                 </aside>
@@ -622,7 +647,33 @@
                             </div>
                         </t>
 
-                        <div t-if="this.state.saveConflict"
+                        <div t-if="this.state.accessLost"
+                             class="o_whiteboard_conflict o_whiteboard_access_lost"
+                             role="alert">
+                            <div class="o_whiteboard_conflict_text">
+                                <strong>You no longer have access to this board.</strong>
+                                <span>
+                                    Nothing more can be saved to it. Anything still on screen can be kept as your own board or exported.
+                                </span>
+                            </div>
+                            <div class="o_whiteboard_conflict_actions">
+                                <button type="button"
+                                        class="o_wb_button o_wb_button_primary"
+                                        t-att-disabled="this.state.saving"
+                                        t-on-click="this.saveConflictAsNewBoard">
+                                    <i class="oi" data-icon="content_copy"/>
+                                    <span>Save my version as a new board</span>
+                                </button>
+                                <button type="button"
+                                        class="o_wb_button"
+                                        t-on-click="this.exportPNG">
+                                    <i class="oi" data-icon="download"/>
+                                    <span>Export PNG</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div t-if="this.state.saveConflict and !this.state.accessLost"
                              class="o_whiteboard_conflict"
                              role="alert">
                             <div class="o_whiteboard_conflict_text">

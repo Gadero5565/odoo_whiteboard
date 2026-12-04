@@ -373,7 +373,8 @@
   color: var(--wb-muted);
 }
 
-.o_whiteboard_save_status {
+.o_whiteboard_save_status,
+.o_whiteboard_readonly_badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -419,6 +420,28 @@
   border-color: #fecaca;
   background: var(--wb-danger-soft);
   color: var(--wb-danger);
+}
+
+.o_whiteboard_readonly_badge {
+  border-color: var(--wb-blue-border);
+  background: var(--wb-blue-soft);
+  color: var(--wb-blue);
+}
+
+/* Groups edit-only controls so one disabled attribute covers them; it adds no box. */
+.o_wb_edit_controls {
+  display: contents;
+}
+
+.o_wb_edit_controls:disabled .o_wb_button,
+.o_wb_edit_controls:disabled input {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.o_wb_input[readonly] {
+  cursor: default;
+  opacity: 0.75;
 }
 
 .o_whiteboard_sidebar_scroll {
@@ -1123,7 +1146,8 @@
     font-size: 14px;
   }
 
-  .o_whiteboard_save_status {
+  .o_whiteboard_save_status,
+  .o_whiteboard_readonly_badge {
     min-height: 22px;
     padding: 0 7px;
 

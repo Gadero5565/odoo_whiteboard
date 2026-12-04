@@ -102,3 +102,25 @@ class TestWhiteboardHooks(TransactionCase):
         result = Board.duplicate_board(board.id)
         self.assertIn("error", result)
         self.assertEqual(Board.search_count([("user_id", "=", self.user_b.id)]), before)
+
+    def test_board_status_for_owner(self):
+        board = self._board(self.user_a, "Status board")
+        status = self.env["whiteboard.board"].with_user(self.user_a).get_board_status(board.id)
+        self.assertEqual(status["revision"], board.revision)
+        self.assertEqual(status["permissions"]["can_write"], True)
+        self.assertNotIn("error", status)
+
+    def test_board_status_denied_is_flagged(self):
+        board = self._board(self.user_a, "Hidden status board")
+        Board = self.env["whiteboard.board"].with_user(self.user_b)
+        status = Board.get_board_status(board.id)
+        self.assertIn("error", status)
+        self.assertIs(status.get("access_denied"), True)
+        self.assertNotIn("revision", status)
+
+    def test_denied_load_and_save_are_flagged(self):
+        board = self._board(self.user_a, "Flagged board")
+        Board = self.env["whiteboard.board"].with_user(self.user_b)
+        self.assertIs(Board.get_board_data(board.id).get("access_denied"), True)
+        saved = Board.save_my_board(board.id, self.payload, None, "Flagged board", board.revision)
+        self.assertIs(saved.get("access_denied"), True)

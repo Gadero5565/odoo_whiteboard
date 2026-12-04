@@ -1749,3 +1749,54 @@ msgstr " (copia %s)"
 #: code:addons/odoo_whiteboard/models/models.py:0
 msgid "Could not duplicate the board."
 msgstr "No se pudo duplicar la pizarra."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Board duplicated as \"%s\"."
+msgstr "Pizarra duplicada como \"%s\"."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Duplicate as my board"
+msgstr "Duplicar como mi pizarra"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "No access"
+msgstr "Sin acceso"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid ""
+"Nothing more can be saved to it. Anything still on screen can be kept as "
+"your own board or exported."
+msgstr "Ya no se puede guardar en ella. Lo que aún está en pantalla se puede conservar como pizarra propia o exportar."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Read only"
+msgstr "Solo lectura"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "The board was duplicated, but it could not be opened."
+msgstr "La pizarra se duplicó, pero no se pudo abrir."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid ""
+"You have unsaved changes. Duplicate the saved version and discard them?"
+msgstr "Tiene cambios sin guardar. ¿Duplicar la versión guardada y descartarlos?"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "You no longer have access to this board."
+msgstr "Ya no tiene acceso a esta pizarra."
