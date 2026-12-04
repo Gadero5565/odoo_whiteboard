@@ -1818,3 +1818,15 @@ msgstr "%s está editando esta pizarra. Se deshizo su cambio."
 #: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
 msgid "Another user"
 msgstr "Otro usuario"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "%s is editing this board."
+msgstr "%s está editando esta pizarra."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "%s is editing this board. Your unsaved changes are still on screen."
+msgstr "%s está editando esta pizarra. Sus cambios sin guardar siguen en pantalla."

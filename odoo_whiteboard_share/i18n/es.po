@@ -168,3 +168,9 @@ msgstr "Editando"
 #: model:ir.model.fields,field_description:odoo_whiteboard_share.field_whiteboard_board__lock_expires_at
 msgid "Lock Expires At"
 msgstr "Turno vence el"
+
+#. module: odoo_whiteboard_share
+#. odoo-python
+#: code:addons/odoo_whiteboard_share/models/whiteboard_board_member.py:0
+msgid "A membership cannot be moved to another board."
+msgstr "Una membresía no se puede mover a otra pizarra."

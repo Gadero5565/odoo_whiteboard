@@ -465,10 +465,13 @@ export class WhiteboardAction extends Component {
     }
 
     get turnMessage() {
-        return _t(
-            "%s is editing this board. You can edit when they finish.",
-            this.state.lock?.user_name || _t("Another user")
-        );
+        const name = this.state.lock?.user_name || _t("Another user");
+
+        if (!this.state.permissions.can_write) {
+            return _t("%s is editing this board.", name);
+        }
+
+        return _t("%s is editing this board. You can edit when they finish.", name);
     }
 
     get canRename() {
@@ -509,7 +512,12 @@ export class WhiteboardAction extends Component {
      * Make sure this tab holds the edit turn before (or right after) a change.
      * Resolves true when editing may continue.
      */
-    _ensureTurn() {
+    /**
+     * ``freshBurst``: the change that needs the turn is the only unsaved work,
+     * so a denial may drop it by reloading. Otherwise older unsaved work is
+     * kept on screen and the conflict choices are offered.
+     */
+    _ensureTurn(freshBurst = false) {
         if (!this.state.permissions.uses_lock || !this.canEdit) {
             return Promise.resolve(this.canEdit);
         }
@@ -519,7 +527,7 @@ export class WhiteboardAction extends Component {
         }
 
         if (!this._turnPromise) {
-            this._turnPromise = this._acquireTurn().finally(() => {
+            this._turnPromise = this._acquireTurn(freshBurst).finally(() => {
                 this._turnPromise = null;
             });
         }
@@ -527,7 +535,7 @@ export class WhiteboardAction extends Component {
         return this._turnPromise;
     }
 
-    async _acquireTurn() {
+    async _acquireTurn(freshBurst = false) {
         const boardId = this.state.boardId;
         let result;
 
@@ -556,14 +564,28 @@ export class WhiteboardAction extends Component {
             return true;
         }
 
-        // Someone else is editing: block and drop the change just made by
-        // reloading the last saved version (all unsaved local changes were
-        // made since this tab last needed the turn).
+        // Someone else is editing: block. A fresh change is dropped by
+        // reloading the last saved version; older unsaved work stays on
+        // screen with the conflict choices (save as my board, export...).
         this._turnRenewAfter = 0;
         this.state.lock = result?.lock || false;
         this.state.turnOther = true;
         this._cancelAutosave();
         this._applyEditability();
+
+        if (!freshBurst) {
+            this._autosaveBlockedReason = "conflict";
+            this.state.saveConflict = true;
+            this._setSaveStatus("error", _t("Save conflict"));
+            this.notification.add(
+                _t(
+                    "%s is editing this board. Your unsaved changes are still on screen.",
+                    this.state.lock?.user_name || _t("Another user")
+                ),
+                { type: "warning" }
+            );
+            return false;
+        }
 
         this.notification.add(
             _t(
@@ -1170,9 +1192,10 @@ export class WhiteboardAction extends Component {
             return;
         }
 
+        const freshBurst = !this.state.dirty;
         this._canvasDirty = true;
         this._canvasChangeVersion += 1;
-        void this._ensureTurn();
+        void this._ensureTurn(freshBurst);
 
         this._clearRecoverableAutosaveBlock();
         this._syncDirtyState();
@@ -2984,6 +3007,13 @@ export class WhiteboardAction extends Component {
          * Change the active board metadata only after the incoming canvas
          * has loaded successfully.
          */
+        if (payload.id !== this.state.boardId) {
+            // The edit turn belongs to the previous board.
+            this.state.lock = false;
+            this.state.turnOther = false;
+            this._turnRenewAfter = 0;
+        }
+
         this.state.boardId = payload.id;
         this.state.boardName = (
             payload.name
