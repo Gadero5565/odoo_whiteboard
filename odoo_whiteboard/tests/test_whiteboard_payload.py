@@ -793,9 +793,8 @@ class TestWhiteboardPayloadValidation(TransactionCase):
             "thumbnail": source_b64,
         })
 
-        stored_bytes = base64.b64decode(
-            board.thumbnail
-        )
+        # Odoo 20 binary fields return a BinaryBytes value with raw content.
+        stored_bytes = bytes(board.thumbnail)
 
         with Image.open(
                 BytesIO(stored_bytes)
