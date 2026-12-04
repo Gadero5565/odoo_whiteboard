@@ -8,6 +8,21 @@ The version format follows the Odoo module convention:
 ODOO_MAJOR.MODULE_MAJOR.MODULE_MINOR.PATCH
 ```
 
+## [Unreleased]
+
+### Added
+
+- Hooks for companion addons: per-board permissions in the board payload,
+  `_check_board_write_fields()` (also applied by `save_my_board()`),
+  `duplicate_board()`, `get_board_status()` and a no-op edit turn
+  (`acquire_board_lock()`, `_board_lock_info()`).
+- The client honors the permissions: read-only canvas and "Read only" badge,
+  locked board name, "Duplicate as my board", and an alert with "save my
+  version as a new board" / "export PNG" when access to the open board is
+  lost. On shared boards it takes turns editing (green / amber border).
+- Optional addon `odoo_whiteboard_share`: share a board with internal users
+  as editor or viewer.
+
 ## [20.0.1.0.0] - 2026-12-04
 
 ### Changed

@@ -59,6 +59,20 @@ access, naming scopes, quota behavior, and server-controlled creation
 metadata while preserving the standalone module's personal-board security
 model.
 
+Hooks used by board sharing (see `odoo_whiteboard_share`); the standalone
+defaults keep every board personal:
+
+| Hook | Standalone default |
+|---|---|
+| `_board_access_domain(access_mode)` | the user's own boards |
+| `_board_permissions(board)` → `is_owner`, `can_write`, `can_rename`, `can_manage`, `uses_lock` | owner: all true, `uses_lock` false |
+| `_check_board_write_fields(vals)` | no restriction (called by `write()` and `save_my_board()`) |
+| `_board_lock_info(board)` / `acquire_board_lock(board_id)` | no edit turn |
+
+Client RPCs: `duplicate_board(board_id)` copies any readable board into a new
+own board; `get_board_status(board_id)` returns the revision, permissions and
+edit turn. Access errors carry `"access_denied": True`.
+
 ## Security and data integrity
 
 Whiteboard includes backend validation and access protections for:
@@ -125,7 +139,14 @@ Verified result of the Odoo 20 backend regression suite on a fresh database
 (as reported by the Odoo test runner):
 
 ```text
-0 failed, 0 error(s) of 85 tests
+0 failed, 0 error(s) of 94 tests
+```
+
+With `odoo_whiteboard_share` installed and both modules tested together
+(`--test-tags=/odoo_whiteboard,/odoo_whiteboard_share`):
+
+```text
+0 failed, 0 error(s) of 136 tests
 ```
 
 Run the module tests with:
@@ -193,6 +214,7 @@ change the name scope (for example, shared boards) can redefine
 
 ```text
 odoo_whiteboard/
+├── odoo_whiteboard_share/   (optional: shared boards, roles, edit turn)
 ├── odoo_whiteboard/
 │   ├── models/
 │   ├── security/
