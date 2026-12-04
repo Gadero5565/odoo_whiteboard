@@ -235,7 +235,7 @@ class WhiteboardBoard(models.Model):
         # Drawing content may only replace the revision it was based on, so
         # a direct ORM/RPC write cannot silently overwrite newer changes.
         expected_revision = None
-        if {"data_json", "thumbnail"}.intersection(vals):
+        if self and {"data_json", "thumbnail"}.intersection(vals):
             revision_ok, expected_revision = (
                 self._validate_expected_revision(
                     self.env.context.get("whiteboard_expected_revision")
@@ -243,7 +243,7 @@ class WhiteboardBoard(models.Model):
             )
             if not revision_ok:
                 raise ValidationError(expected_revision)
-            if len(self) != 1:
+            if len(self) > 1:
                 raise ValidationError(
                     _("Whiteboard content can only be saved one board at a time.")
                 )

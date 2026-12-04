@@ -330,3 +330,8 @@ class TestWhiteboardOptimisticConcurrency(
             "UPDATE whiteboard_board SET name = %s WHERE id = %s",
             ["Unique in database", board_b.id],
         )
+
+    def test_content_write_on_empty_recordset_is_a_noop(self):
+        self.assertTrue(
+            self.Board.browse().write({"data_json": '{"objects":[]}'})
+        )
