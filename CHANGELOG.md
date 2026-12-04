@@ -26,6 +26,11 @@ ODOO_MAJOR.MODULE_MAJOR.MODULE_MINOR.PATCH
 - Boards are isolated by the user's active companies.
 - Duplicate active board names are prevented by a unique database index, also
   under concurrent renames or reactivations.
+- Boards without a company stay reachable by their owner.
+- Content writes on an empty recordset are a no-op.
+- "Save as a new board" works with long board names, keeps edits made while it
+  runs, reports the server's reason on failure and does not leave an empty
+  copy behind.
 
 ### Added
 

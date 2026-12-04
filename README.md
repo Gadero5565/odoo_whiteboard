@@ -121,14 +121,11 @@ python .\odoo-bin `
 
 ## Testing
 
-The Odoo 20 backend regression suite currently contains 83 tests.
-
-Verified result:
+Verified result of the Odoo 20 backend regression suite on a fresh database
+(as reported by the Odoo test runner):
 
 ```text
-83 tests
-0 failures
-0 errors
+0 failed, 0 error(s) of 85 tests
 ```
 
 Run the module tests with:
@@ -168,6 +165,29 @@ The frontend was browser-tested on Odoo 20 for:
 Other areas listed for previous versions (RTL and responsive layouts, every
 template and connector, failed-load recovery) have not been re-tested on
 Odoo 20 yet.
+
+## Upgrading from 19.0
+
+Board names are kept unique per user and company by a partial unique index
+(`whiteboard_board_unique_active_name`) on
+`(user_id, company_id, lower(btrim(name)))` for active boards. If an existing
+database already contains duplicates, the module update still succeeds but the
+index is not created: Odoo only logs `could not create unique index
+"whiteboard_board_unique_active_name"`, and names are then protected by the
+application checks only. Check before upgrading:
+
+```sql
+SELECT user_id, company_id, lower(btrim(name)) AS normalized_name, count(*)
+FROM whiteboard_board
+WHERE active
+GROUP BY 1, 2, 3
+HAVING count(*) > 1;
+```
+
+Rename or archive the duplicates, then update the module. Companion addons that
+change the name scope (for example, shared boards) can redefine
+`_unique_active_name` in an `_inherit` of `whiteboard.board`, together with
+`_board_name_scope_domain()`.
 
 ## Repository structure
 
