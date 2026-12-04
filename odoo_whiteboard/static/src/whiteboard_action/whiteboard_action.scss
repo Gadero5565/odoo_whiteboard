@@ -444,6 +444,43 @@
   opacity: 0.75;
 }
 
+/* Edit turn on shared boards: green = my turn, amber = someone else is editing. */
+.o_whiteboard_canvas_area.o_whiteboard_turn_mine,
+.o_whiteboard_canvas_area.o_whiteboard_turn_other {
+  /* An outline is painted above the canvas; an inset shadow would be hidden. */
+  outline: 4px solid var(--wb-turn-color);
+  outline-offset: -4px;
+}
+
+.o_whiteboard_canvas_area.o_whiteboard_turn_mine {
+  --wb-turn-color: #16a34a;
+}
+
+.o_whiteboard_canvas_area.o_whiteboard_turn_other {
+  --wb-turn-color: #f59e0b;
+}
+
+.o_whiteboard_turn_banner {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 6;
+  transform: translateX(-50%);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+
+  border: 1px solid #fcd34d;
+  border-radius: 999px;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
 .o_whiteboard_sidebar_scroll {
   flex: 1;
   min-height: 0;

@@ -600,7 +600,15 @@
 
                 <!-- Canvas side -->
                 <div class="o_whiteboard_main">
-                    <div class="o_whiteboard_canvas_area">
+                    <div t-attf-class="o_whiteboard_canvas_area #{this.turnClass}">
+                        <div t-if="this.turnClass === 'o_whiteboard_turn_other'"
+                             class="o_whiteboard_turn_banner"
+                             role="status"
+                             aria-live="polite">
+                            <i class="oi" data-icon="edit_off"/>
+                            <span><t t-out="this.turnMessage"/></span>
+                        </div>
+
                         <t t-if="this.state.loading">
                             <div class="o_whiteboard_loading">
                                 <span class="oi oi-spin me-2" data-icon="progress_activity"/>
@@ -715,6 +723,7 @@
                         </div>
 
                         <div class="o_whiteboard_stage"
+                                     t-att-data-revision="this.state.boardRevision"
                                      t-ref="this.wrapRef"
                                      role="region"
                                      tabindex="0"

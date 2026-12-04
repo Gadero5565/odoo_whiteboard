@@ -1800,3 +1800,21 @@ msgstr "Tiene cambios sin guardar. ¿Duplicar la versión guardada y descartarlo
 #: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
 msgid "You no longer have access to this board."
 msgstr "Ya no tiene acceso a esta pizarra."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "%s is editing this board. You can edit when they finish."
+msgstr "%s está editando esta pizarra. Podrá editar cuando termine."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "%s is editing this board. Your change was undone."
+msgstr "%s está editando esta pizarra. Se deshizo su cambio."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Another user"
+msgstr "Otro usuario"

@@ -1,17 +1,21 @@
 import json
+from datetime import timedelta
 
+from odoo import fields
 from odoo.exceptions import AccessError
 from odoo.fields import Command
 from odoo.tests.common import tagged
 
 from .common import ShareCase
 
+# On a shared board every role takes turns (uses_lock); a personal board does not.
 OWNER = {"is_owner": True, "can_write": True, "can_rename": True,
-         "can_manage": True, "uses_lock": False}
+         "can_manage": True, "uses_lock": True}
 EDITOR = {"is_owner": False, "can_write": True, "can_rename": False,
-          "can_manage": False, "uses_lock": False}
+          "can_manage": False, "uses_lock": True}
 VIEWER = {"is_owner": False, "can_write": False, "can_rename": False,
-          "can_manage": False, "uses_lock": False}
+          "can_manage": False, "uses_lock": True}
+OWNER_PERSONAL = dict(OWNER, uses_lock=False)
 
 
 @tagged("post_install", "-at_install")
@@ -23,7 +27,12 @@ class TestShareAccess(ShareCase):
         self.viewer_member = self.add_member(self.viewer, "viewer")
 
     def _save(self, user, name="Shared board", revision=None, payload=None):
+        """Save as ``user`` after taking the edit turn (released first)."""
         Board = self.Board(user)
+        self.board.sudo().with_context(whiteboard_lock_internal=True).write({
+            "lock_expires_at": fields.Datetime.now() - timedelta(seconds=1),
+        })
+        Board.acquire_board_lock(self.board.id)
         if revision is None:
             revision = self.board.revision
         return Board.save_my_board(
@@ -149,4 +158,4 @@ class TestShareAccess(ShareCase):
                 copy = self.env["whiteboard.board"].browse(result["id"])
                 self.assertEqual(copy.user_id, user)
                 self.assertFalse(copy.member_ids)
-                self.assertEqual(result["permissions"], OWNER)
+                self.assertEqual(result["permissions"], OWNER_PERSONAL)

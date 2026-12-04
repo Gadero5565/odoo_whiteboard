@@ -1521,7 +1521,27 @@ class WhiteboardBoard(models.Model):
         return {
             "revision": board.revision or 0,
             "permissions": self._board_permissions(board),
+            "lock": self._board_lock_info(board),
         }
+
+    def _board_lock_info(self, board):
+        """Who holds the edit turn on a board, or False.
+
+        Standalone boards have a single editor, so there is never a turn.
+        Companion addons that share boards override this together with
+        acquire_board_lock and set permissions["uses_lock"].
+        """
+        return False
+
+    @api.model
+    def acquire_board_lock(self, board_id):
+        """Take or renew the edit turn. Always granted without sharing."""
+        board = self._get_accessible_board(board_id, access_mode="write")
+
+        if not board:
+            return dict(self._access_denied_error(), ok=False, lock=False)
+
+        return {"ok": True, "lock": False}
 
     @api.model
     def get_board_data(self, board_id):

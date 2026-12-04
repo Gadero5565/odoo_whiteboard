@@ -1,0 +1,133 @@
+from datetime import timedelta
+
+from odoo import fields
+from odoo.tests.common import tagged
+
+from .common import ShareCase
+
+
+@tagged("post_install", "-at_install")
+class TestShareLock(ShareCase):
+    """Edit turn on shared boards: one editor at a time."""
+
+    def setUp(self):
+        super().setUp()
+        self.add_member(self.editor, "editor")
+        self.add_member(self.viewer, "viewer")
+
+    def _acquire(self, user):
+        return self.Board(user).acquire_board_lock(self.board.id)
+
+    def _save(self, user, revision=None):
+        if revision is None:
+            revision = self.board.revision
+        return self.Board(user).save_my_board(
+            self.board.id, self.payload, None, "Shared board", revision,
+        )
+
+    def _expire_turn(self):
+        self.board.sudo().with_context(whiteboard_lock_internal=True).write({
+            "lock_expires_at": fields.Datetime.now() - timedelta(seconds=1),
+        })
+
+    def test_acquire_free_turn(self):
+        result = self._acquire(self.editor)
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(result["lock"]["is_mine"], True)
+        self.assertEqual(result["lock"]["user_name"], self.editor.name)
+        self.assertGreater(result["lock"]["expires_in"], 25)
+        self.assertLessEqual(result["lock"]["expires_in"], 30)
+        self.assertEqual(self.board.lock_user_id, self.editor)
+
+    def test_second_acquire_denied(self):
+        self._acquire(self.editor)
+        result = self._acquire(self.owner)
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["lock"]["user_name"], self.editor.name)
+        self.assertEqual(result["lock"]["is_mine"], False)
+        self.assertNotIn("user_id", result["lock"])
+        self.assertEqual(self.board.lock_user_id, self.editor)
+
+    def test_holder_renews(self):
+        self._acquire(self.editor)
+        self.board.sudo().with_context(whiteboard_lock_internal=True).write({
+            "lock_expires_at": fields.Datetime.now() + timedelta(seconds=5),
+        })
+        result = self._acquire(self.editor)
+        self.assertTrue(result["ok"])
+        self.assertGreater(result["lock"]["expires_in"], 25)
+
+    def test_viewer_cannot_acquire(self):
+        result = self._acquire(self.viewer)
+        self.assertFalse(result["ok"])
+        self.assertIs(result.get("access_denied"), True)
+        self.assertFalse(self.board.lock_user_id)
+
+    def test_status_shows_lock_to_members_only(self):
+        self._acquire(self.editor)
+        status = self.Board(self.viewer).get_board_status(self.board.id)
+        self.assertEqual(status["lock"]["user_name"], self.editor.name)
+        self.assertEqual(status["lock"]["is_mine"], False)
+        self.assertEqual(status["revision"], self.board.revision)
+        denied = self.Board(self.stranger).get_board_status(self.board.id)
+        self.assertIs(denied.get("access_denied"), True)
+        self.assertNotIn("lock", denied)
+
+    def test_save_without_turn_denied(self):
+        before = self.board.revision
+        result = self._save(self.editor)
+        self.assertIs(result.get("locked"), True, result)
+        self.assertIn("error", result)
+        self._acquire(self.owner)
+        self.assertIs(self._save(self.editor).get("locked"), True)
+        self.assertEqual(self.board.revision, before)
+
+    def test_save_releases_after_grace(self):
+        self._acquire(self.editor)
+        result = self._save(self.editor)
+        self.assertTrue(result.get("ok"), result)
+        remaining = (self.board.lock_expires_at - fields.Datetime.now()).total_seconds()
+        self.assertGreater(remaining, 0)
+        self.assertLessEqual(remaining, 2)
+        self.assertEqual(self.board.lock_user_id, self.editor)
+
+    def test_expired_turn_can_be_taken(self):
+        self._acquire(self.editor)
+        self._expire_turn()
+        result = self._acquire(self.owner)
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(self.board.lock_user_id, self.owner)
+        status = self.Board(self.viewer).get_board_status(self.board.id)
+        self.assertEqual(status["lock"]["user_name"], self.owner.name)
+
+    def test_status_without_holder(self):
+        status = self.Board(self.editor).get_board_status(self.board.id)
+        self.assertIs(status["lock"], False)
+        self._acquire(self.editor)
+        self._expire_turn()
+        self.assertIs(self.Board(self.editor).get_board_status(self.board.id)["lock"], False)
+
+    def test_lock_fields_not_writable_directly(self):
+        self.board.with_user(self.owner).write({
+            "lock_user_id": self.owner.id,
+            "lock_expires_at": fields.Datetime.now() + timedelta(hours=1),
+        })
+        self.assertFalse(self.board.lock_user_id)
+        self.assertFalse(self.board.lock_expires_at)
+
+    def test_shared_permissions_use_lock(self):
+        for user in (self.owner, self.editor, self.viewer):
+            with self.subTest(user=user.login):
+                data = self.Board(user).get_board_data(self.board.id)
+                self.assertIs(data["permissions"]["uses_lock"], True)
+
+    def test_personal_board_has_no_turn(self):
+        Board = self.Board(self.stranger)
+        created = Board.create_board("Personal board")
+        data = Board.get_board_data(created["id"])
+        self.assertIs(data["permissions"]["uses_lock"], False)
+        saved = Board.save_my_board(
+            created["id"], self.payload, None, "Personal board", created["revision"],
+        )
+        self.assertTrue(saved.get("ok"), saved)
+        self.assertIs(Board.get_board_status(created["id"])["lock"], False)
