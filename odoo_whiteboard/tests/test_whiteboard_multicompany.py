@@ -112,3 +112,20 @@ class TestWhiteboardMultiCompany(TransactionCase):
         self.assertFalse(other.search([]))
         with self.assertRaises(AccessError):
             other.browse(self.board_c1.id).read(["name"])
+
+    def test_owner_keeps_access_to_board_without_company(self):
+        """A board whose company was removed stays reachable by its owner only."""
+        # write() never changes company_id; simulate a deleted company
+        # (ondelete="set null") at the database level.
+        self.env.flush_all()
+        self.env.cr.execute(
+            "UPDATE whiteboard_board SET company_id = NULL WHERE id = %s",
+            [self.board_c1.id],
+        )
+        self.env.invalidate_all()
+        only_c2 = self._board_env(self.user_multi, self.company_2)
+        other = self._board_env(self.user_other, self.company_1, self.company_2)
+
+        self.assertIn(self.board_c1, only_c2.search([]))
+        self.assertEqual(only_c2.browse(self.board_c1.id).name, "Board in company 1")
+        self.assertNotIn(self.board_c1, other.search([]))
