@@ -48,6 +48,9 @@ const LARGE_BOARD_JSON_BYTES = 384 * 1024;
 
 const CANVAS_BACKGROUND_COLOR = "#ffffff";
 
+// Must match MAX_BOARD_NAME_LENGTH on the server.
+const BOARD_NAME_MAX_LENGTH = 120;
+
 export class WhiteboardAction extends Component {
     props = useProps(standardActionServiceProps);
 
@@ -1316,35 +1319,53 @@ export class WhiteboardAction extends Component {
             return false;
         }
 
+        // Snapshot what is being saved: edits made while the copy is being
+        // created must stay "unsaved" and be autosaved to the new board.
         const dataJson = this._getCanvasJSON();
-        const baseName = this.state.boardName || this._savedBoardName || "Untitled Board";
-        const stamp = new Date().toLocaleString();
+        const canvasChangeVersion = this._canvasChangeVersion;
+        const nameChangeVersion = this._nameChangeVersion;
+        const baseName = (
+            this.state.boardName
+            || this._savedBoardName
+            || "Untitled Board"
+        ).trim();
+        const copyName = (suffix) => (
+            `${baseName.slice(0, BOARD_NAME_MAX_LENGTH - suffix.length).trimEnd()}${suffix}`
+        );
 
         this.state.saving = true;
         this._setSaveStatus("saving");
 
+        let created = null;
+
         try {
-            const createCopy = async (name) => {
+            let lastError = null;
+
+            for (const name of [
+                copyName(" (copy)"),
+                copyName(` (copy ${new Date().toLocaleString()})`),
+            ]) {
                 try {
                     const result = await this.orm.call(
                         "whiteboard.board",
                         "create_board",
                         [name]
                     );
-                    return result?.error ? null : result;
-                } catch {
-                    // e.g. the name is already used by another board
-                    return null;
+
+                    if (result?.id && !result.error) {
+                        created = result;
+                        break;
+                    }
+
+                    lastError = result?.error;
+                } catch (error) {
+                    // e.g. the name is already used, or the board quota is reached
+                    lastError = error?.data?.message || error?.message;
                 }
-            };
+            }
 
-            const created = (
-                await createCopy(`${baseName} (copy)`)
-                || await createCopy(`${baseName} (copy ${stamp})`)
-            );
-
-            if (!created?.id) {
-                throw new Error("Could not create the copy.");
+            if (!created) {
+                throw new Error(lastError || "Could not create the copy.");
             }
 
             const saved = await this.orm.call(
@@ -1363,12 +1384,33 @@ export class WhiteboardAction extends Component {
                 throw new Error(saved?.error || "Could not save the copy.");
             }
 
+            created = null;  // the copy now holds the local version
+
             this.state.boardId = saved.board.id;
             this.state.boardRevision = saved.board.revision;
-            this.state.boardName = saved.board.name;
             this.state.saveConflict = false;
             this.state.saving = false;
-            this._resetDirtyState(saved.board.name);
+            this._autosaveBlockedReason = null;
+            this._autosaveFailureNotified = false;
+            this._savedBoardName = saved.board.name;
+
+            const nameEditedMeanwhile = this._nameChangeVersion !== nameChangeVersion;
+            const canvasEditedMeanwhile = this._canvasChangeVersion !== canvasChangeVersion;
+
+            if (!nameEditedMeanwhile) {
+                this.state.boardName = saved.board.name;
+            }
+
+            if (!nameEditedMeanwhile && !canvasEditedMeanwhile) {
+                this._resetDirtyState(saved.board.name);
+            } else {
+                this._canvasDirty = canvasEditedMeanwhile;
+                this._nameDirty = nameEditedMeanwhile
+                    && this.state.boardName !== saved.board.name;
+                this._syncDirtyState();
+                this._setSaveStatus("unsaved");
+                this._scheduleAutosave();
+            }
 
             await this._loadBoardsList();
 
@@ -1379,6 +1421,15 @@ export class WhiteboardAction extends Component {
 
             return true;
         } catch (error) {
+            if (created?.id) {
+                // Do not leave an empty copy behind when its save failed.
+                try {
+                    await this.orm.unlink("whiteboard.board", [created.id]);
+                } catch {
+                    // the user can still delete it from My Boards
+                }
+            }
+
             this.state.saving = false;
             this._setSaveStatus("error", "Save conflict");
             this.notification.add(
