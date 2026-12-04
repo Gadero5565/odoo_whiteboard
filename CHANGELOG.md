@@ -8,6 +8,30 @@ The version format follows the Odoo module convention:
 ODOO_MAJOR.MODULE_MAJOR.MODULE_MINOR.PATCH
 ```
 
+## [20.0.1.0.0] - 2026-12-04
+
+### Changed
+
+- Ported to Odoo 20: manifest version, OWL 3 client action (state proxies,
+  signal refs, `useProps`), Material Symbols icons, `ir.access` security and
+  `check_access()`.
+- Direct ORM/RPC writes of board content now require the
+  `whiteboard_expected_revision` context key and apply to one board at a time.
+- The generated thumbnail is read-only in the board form view.
+
+### Fixed
+
+- Default values (`default_*` context keys, `ir.default`) are validated on
+  board creation, like explicit values.
+- Boards are isolated by the user's active companies.
+- Duplicate active board names are prevented by a unique database index, also
+  under concurrent renames or reactivations.
+
+### Added
+
+- Save-conflict panel: save the local version as a new board, export it as
+  PNG, or discard it and load the latest version after confirmation.
+
 ## [19.0.1.0.3] - 2026-09-01
 
 - Added an overridable server-side board creation metadata hook for companion addons.

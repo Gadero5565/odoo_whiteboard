@@ -9,9 +9,10 @@ Fabric.js library for canvas rendering and object manipulation.
 
 | Odoo version | Branch | Status |
 |---|---|---|
+| Odoo 20 | `20.0` | Supported |
 | Odoo 19 | `19.0` | Supported |
 
-This repository currently contains the Odoo 19 edition.
+This branch contains the Odoo 20 edition.
 
 The legacy Odoo 16 edition is maintained separately in its original repository
 under the technical module name `odoo_v16_whiteboard`.
@@ -37,6 +38,20 @@ under the technical module name `odoo_v16_whiteboard`.
 - RTL layout support
 - User and company data isolation
 
+## Direct ORM/RPC writes
+
+Board content (`data_json`, `thumbnail`) written directly through the ORM or
+RPC must state the revision it was based on, so it cannot silently overwrite
+newer changes:
+
+```python
+board.with_context(whiteboard_expected_revision=board.revision).write({
+    "data_json": new_json,
+})
+```
+
+The editor uses `save_my_board()`, which applies the same check.
+
 ## Extensibility
 
 Whiteboard exposes overridable hooks for companion addons to extend board
@@ -60,10 +75,13 @@ Whiteboard includes backend validation and access protections for:
 - Rejection of unsupported external image sources
 - Thumbnail validation and resizing
 - Optimistic revision checks to prevent silent overwrite conflicts
+- Save-conflict recovery: keep the local version as a new board, export it,
+  or discard it and load the latest saved version
+- Database-enforced unique board names for concurrent requests
 
 ## Technical overview
 
-- Odoo version: 19.0
+- Odoo version: 20.0
 - Technical module name: `odoo_whiteboard`
 - Visible application name: `Whiteboard`
 - Frontend framework: OWL
@@ -95,7 +113,7 @@ On Windows PowerShell:
 
 ```powershell
 python .\odoo-bin `
-  -c ".\odoo19.conf" `
+  -c ".\odoo20.conf" `
   -d YOUR_DATABASE `
   -i odoo_whiteboard `
   --stop-after-init
@@ -103,12 +121,12 @@ python .\odoo-bin `
 
 ## Testing
 
-The Odoo 19 backend regression suite currently contains 64 tests.
+The Odoo 20 backend regression suite currently contains 83 tests.
 
 Verified result:
 
 ```text
-64 tests
+83 tests
 0 failures
 0 errors
 ```
@@ -128,7 +146,7 @@ Windows PowerShell:
 
 ```powershell
 python .\odoo-bin `
-  -c ".\odoo19.conf" `
+  -c ".\odoo20.conf" `
   -d YOUR_TEST_DATABASE `
   -u odoo_whiteboard `
   --test-tags="/odoo_whiteboard" `
@@ -136,21 +154,20 @@ python .\odoo-bin `
   --log-level=test
 ```
 
-The frontend was also manually regression-tested on Odoo 19, including:
+The frontend was browser-tested on Odoo 20 for:
 
-- Board creation, loading, renaming, switching, and deletion
-- Drawing and object tools
-- Templates and connectors
-- Undo and redo
-- Manual save and autosave
-- Revision-conflict handling
-- Failed-load recovery
-- Unsaved-change navigation protection
-- Thumbnail generation
+- Board creation, drawing tools, shapes, autosave and manual save
+- Persistence after reloading the page
+- Save conflicts between two sessions (save as a new board, PNG export,
+  discard and load the latest version)
+- Failed saves while the server is unreachable, and automatic retry
 - PNG export
-- Responsive layouts
-- RTL layout
-- Browser-console error checks
+- Per-user and per-company isolation, including direct RPC calls
+- Browser-console and network error checks
+
+Other areas listed for previous versions (RTL and responsive layouts, every
+template and connector, failed-load recovery) have not been re-tested on
+Odoo 20 yet.
 
 ## Repository structure
 
