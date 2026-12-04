@@ -622,6 +622,40 @@
                             </div>
                         </t>
 
+                        <div t-if="this.state.saveConflict"
+                             class="o_whiteboard_conflict"
+                             role="alert">
+                            <div class="o_whiteboard_conflict_text">
+                                <strong>This board was changed in another tab or session.</strong>
+                                <span>
+                                    Your changes were not saved and are still on screen.
+                                    Nothing was overwritten. Choose how to keep your work:
+                                </span>
+                            </div>
+                            <div class="o_whiteboard_conflict_actions">
+                                <button type="button"
+                                        class="o_wb_button o_wb_button_primary"
+                                        t-att-disabled="this.state.saving"
+                                        t-on-click="this.saveConflictAsNewBoard">
+                                    <i class="oi" data-icon="content_copy"/>
+                                    <span>Save my version as a new board</span>
+                                </button>
+                                <button type="button"
+                                        class="o_wb_button"
+                                        t-on-click="this.exportPNG">
+                                    <i class="oi" data-icon="download"/>
+                                    <span>Export PNG</span>
+                                </button>
+                                <button type="button"
+                                        class="o_wb_button"
+                                        t-att-disabled="this.state.saving"
+                                        t-on-click="this.discardAndLoadLatest">
+                                    <i class="oi" data-icon="refresh"/>
+                                    <span>Discard my changes and load the latest version</span>
+                                </button>
+                            </div>
+                        </div>
+
                         <div class="o_whiteboard_stage"
                                      t-ref="this.wrapRef"
                                      role="region"

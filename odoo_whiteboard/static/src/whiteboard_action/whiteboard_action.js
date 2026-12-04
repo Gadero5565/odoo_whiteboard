@@ -77,6 +77,7 @@ export class WhiteboardAction extends Component {
             canRedo: false,
 
             saveStatus: "saved",
+            saveConflict: false,
             saveStatusText: "Saved",
 
             canvasObjectCount: 0,
@@ -1305,6 +1306,110 @@ export class WhiteboardAction extends Component {
         });
     }
 
+    // -------------------------------------------------------------------------
+    // Save-conflict recovery: never overwrite the newer server version and
+    // never drop the local canvas without an explicit confirmation.
+    // -------------------------------------------------------------------------
+
+    async saveConflictAsNewBoard() {
+        if (!this.canvas || this.state.saving) {
+            return false;
+        }
+
+        const dataJson = this._getCanvasJSON();
+        const baseName = this.state.boardName || this._savedBoardName || "Untitled Board";
+        const stamp = new Date().toLocaleString();
+
+        this.state.saving = true;
+        this._setSaveStatus("saving");
+
+        try {
+            const createCopy = async (name) => {
+                try {
+                    const result = await this.orm.call(
+                        "whiteboard.board",
+                        "create_board",
+                        [name]
+                    );
+                    return result?.error ? null : result;
+                } catch {
+                    // e.g. the name is already used by another board
+                    return null;
+                }
+            };
+
+            const created = (
+                await createCopy(`${baseName} (copy)`)
+                || await createCopy(`${baseName} (copy ${stamp})`)
+            );
+
+            if (!created?.id) {
+                throw new Error("Could not create the copy.");
+            }
+
+            const saved = await this.orm.call(
+                "whiteboard.board",
+                "save_my_board",
+                [
+                    created.id,
+                    dataJson,
+                    this._createSaveThumbnail(),
+                    created.name,
+                    created.revision,
+                ]
+            );
+
+            if (saved?.error || !saved?.board) {
+                throw new Error(saved?.error || "Could not save the copy.");
+            }
+
+            this.state.boardId = saved.board.id;
+            this.state.boardRevision = saved.board.revision;
+            this.state.boardName = saved.board.name;
+            this.state.saveConflict = false;
+            this.state.saving = false;
+            this._resetDirtyState(saved.board.name);
+
+            await this._loadBoardsList();
+
+            this.notification.add(
+                `Your version was saved as "${saved.board.name}".`,
+                { type: "success" }
+            );
+
+            return true;
+        } catch (error) {
+            this.state.saving = false;
+            this._setSaveStatus("error", "Save conflict");
+            this.notification.add(
+                `${error?.data?.message || error?.message || "Could not save the copy."} `
+                + "Your changes are still on screen.",
+                { type: "danger" }
+            );
+            return false;
+        } finally {
+            this.state.saving = false;
+        }
+    }
+
+    async discardAndLoadLatest() {
+        const confirmed = window.confirm(
+            "Discard your unsaved changes and load the latest saved version?"
+        );
+
+        if (!confirmed || !this.state.boardId) {
+            return false;
+        }
+
+        this.state.loading = true;
+
+        try {
+            return await this._loadBoardFromServer(this.state.boardId);
+        } finally {
+            this.state.loading = false;
+        }
+    }
+
     exportPNG() {
         if (!this.canvas) {
             return;
@@ -2406,6 +2511,7 @@ export class WhiteboardAction extends Component {
         this._autosaveBlockedReason = null;
         this._autosaveFailureNotified = false;
         this.state.fatalError = "";
+        this.state.saveConflict = false;
 
         this._runWithoutHistory(() => {
             this._updateAllConnectors();
@@ -2575,6 +2681,10 @@ export class WhiteboardAction extends Component {
                         : "validation"
                 );
 
+                if (result.conflict) {
+                    this.state.saveConflict = true;
+                }
+
                 this.notification.add(
                     result.error,
                     {
@@ -2716,7 +2826,10 @@ export class WhiteboardAction extends Component {
                         : "saved"
                 );
             } else if (saveFailed) {
-                this._setSaveStatus("error");
+                this._setSaveStatus(
+                    "error",
+                    this.state.saveConflict ? "Save conflict" : null
+                );
             } else if (this.state.dirty) {
                 this._setSaveStatus("unsaved");
             }
