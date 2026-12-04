@@ -199,7 +199,9 @@ class TestWhiteboardPayloadValidation(TransactionCase):
         board = self.Board.create({"name": "Validation test"})
 
         with self.assertRaises(ValidationError):
-            board.write({
+            board.with_context(
+                whiteboard_expected_revision=board.revision,
+            ).write({
                 "data_json": '{"objects":[{"type":"rect","clipPath":{"type":"circle"}}]}',
             })
 
@@ -207,7 +209,9 @@ class TestWhiteboardPayloadValidation(TransactionCase):
         board = self.Board.create({"name": "Valid board", "data_json": False})
         valid_payload = self._valid_payload()
 
-        board.write({"data_json": json.dumps(valid_payload)})
+        board.with_context(
+            whiteboard_expected_revision=board.revision,
+        ).write({"data_json": json.dumps(valid_payload)})
 
         self.assertEqual(json.loads(board.data_json), valid_payload)
 
@@ -589,7 +593,9 @@ class TestWhiteboardPayloadValidation(TransactionCase):
         ).decode("ascii")
 
         with self.assertRaises(ValidationError):
-            board.write({
+            board.with_context(
+                whiteboard_expected_revision=board.revision,
+            ).write({
                 "thumbnail": fake_image,
             })
 

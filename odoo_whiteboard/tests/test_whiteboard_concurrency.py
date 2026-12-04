@@ -1,3 +1,4 @@
+from odoo.exceptions import ValidationError
 from odoo.tests.common import TransactionCase
 
 
@@ -202,7 +203,9 @@ class TestWhiteboardOptimisticConcurrency(
             1,
         )
 
-        board.write({
+        board.with_context(
+            whiteboard_expected_revision=1,
+        ).write({
             "data_json": '{"objects":[]}',
         })
 
@@ -227,3 +230,76 @@ class TestWhiteboardOptimisticConcurrency(
             board.revision,
             1,
         )
+    def test_direct_content_write_requires_expected_revision(
+            self,
+    ):
+        board = self.Board.create({
+            "name": "Revision required",
+        })
+
+        with self.assertRaises(ValidationError):
+            board.write({
+                "data_json": '{"objects":[]}',
+            })
+
+        with self.assertRaises(ValidationError):
+            board.write({
+                "thumbnail": False,
+            })
+
+        board.invalidate_recordset(["revision", "data_json"])
+        self.assertEqual(board.revision, 0)
+        self.assertFalse(board.data_json)
+
+    def test_direct_content_write_with_stale_revision_is_rejected(
+            self,
+    ):
+        board = self.Board.create({
+            "name": "Stale direct write",
+        })
+        board.with_context(
+            whiteboard_expected_revision=0,
+        ).write({
+            "data_json": '{"objects":[{"type":"rect","fill":"red"}]}',
+        })
+
+        with self.assertRaises(ValidationError):
+            board.with_context(
+                whiteboard_expected_revision=0,
+            ).write({
+                "data_json": '{"objects":[]}',
+            })
+
+        board.invalidate_recordset(["revision", "data_json"])
+        self.assertEqual(board.revision, 1)
+        self.assertIn("red", board.data_json)
+
+    def test_direct_content_write_with_current_revision_succeeds(
+            self,
+    ):
+        board = self.Board.create({
+            "name": "Current direct write",
+        })
+
+        board.with_context(
+            whiteboard_expected_revision=0,
+        ).write({
+            "data_json": '{"objects":[]}',
+        })
+
+        self.assertEqual(board.revision, 1)
+
+    def test_direct_content_write_on_several_boards_is_rejected(
+            self,
+    ):
+        boards = self.Board.create([
+            {"name": "Multi write A"},
+            {"name": "Multi write B"},
+        ])
+
+        with self.assertRaises(ValidationError):
+            boards.with_context(
+                whiteboard_expected_revision=0,
+            ).write({
+                "data_json": '{"objects":[]}',
+            })

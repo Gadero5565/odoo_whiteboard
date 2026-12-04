@@ -225,6 +225,22 @@ class WhiteboardBoard(models.Model):
         if changes_saved_content:
             self.check_access("write")
 
+        # Drawing content may only replace the revision it was based on, so
+        # a direct ORM/RPC write cannot silently overwrite newer changes.
+        expected_revision = None
+        if {"data_json", "thumbnail"}.intersection(vals):
+            revision_ok, expected_revision = (
+                self._validate_expected_revision(
+                    self.env.context.get("whiteboard_expected_revision")
+                )
+            )
+            if not revision_ok:
+                raise ValidationError(expected_revision)
+            if len(self) != 1:
+                raise ValidationError(
+                    _("Whiteboard content can only be saved one board at a time.")
+                )
+
         if "name" in vals:
             vals["name"] = self._validated_board_name(
                 vals["name"]
@@ -272,6 +288,18 @@ class WhiteboardBoard(models.Model):
             if not is_active:
                 raise ValidationError(
                     _("Archived whiteboards cannot be modified.")
+                )
+
+            if (
+                    expected_revision is not None
+                    and expected_revision != (current_revision or 0)
+            ):
+                raise ValidationError(
+                    _(
+                        "This whiteboard was changed in another tab or "
+                        "session. Reload it before saving to avoid "
+                        "overwriting newer changes."
+                    )
                 )
 
             board_vals = dict(vals)
