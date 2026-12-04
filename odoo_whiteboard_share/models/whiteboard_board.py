@@ -32,6 +32,26 @@ class WhiteboardBoard(models.Model):
             | Domain([("active", "=", True), member_leaf])
         )
 
+    @api.model
+    def get_user_boards(self, offset=0, limit=None, current_board_id=None):
+        result = super().get_user_boards(
+            offset=offset,
+            limit=limit,
+            current_board_id=current_board_id,
+        )
+
+        if current_board_id and not result.get("current_board"):
+            board = self._get_accessible_board(
+                current_board_id,
+                access_mode="read",
+            )
+            listed_ids = {item["id"] for item in result.get("boards", [])}
+
+            if board and board.id not in listed_ids:
+                result["current_board"] = self._board_list_item(board)
+
+        return result
+
     def _current_member(self, board):
         return self.env["whiteboard.board.member"].sudo().search([
             ("board_id", "=", board.id),

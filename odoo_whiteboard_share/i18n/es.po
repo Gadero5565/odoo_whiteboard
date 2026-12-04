@@ -1,0 +1,154 @@
+# Spanish translation of the odoo_whiteboard_share module.
+# This file contains the translation of the following modules:
+# 	* odoo_whiteboard_share
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 18:16+0000\n"
+"PO-Revision-Date: 2026-12-04 18:16+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: odoo_whiteboard_share
+#: model:ir.model.fields,field_description:odoo_whiteboard_share.field_whiteboard_board_member__board_id
+msgid "Board"
+msgstr "Pizarra"
+
+#. module: odoo_whiteboard_share
+#. odoo-python
+#: code:addons/odoo_whiteboard_share/models/whiteboard_board_member.py:0
+msgid "Boards can only be shared with internal users."
+msgstr "Las pizarras solo se pueden compartir con usuarios internos."
+
+#. module: odoo_whiteboard_share
+#: model:ir.model.fields,field_description:odoo_whiteboard_share.field_whiteboard_board_member__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: odoo_whiteboard_share
+#: model:ir.model.fields,field_description:odoo_whiteboard_share.field_whiteboard_board_member__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: odoo_whiteboard_share
+#: model:ir.model.fields,field_description:odoo_whiteboard_share.field_whiteboard_board_member__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: odoo_whiteboard_share
+#: model:ir.model.fields,field_description:odoo_whiteboard_share.field_whiteboard_board__display_name
+#: model:ir.model.fields,field_description:odoo_whiteboard_share.field_whiteboard_board_member__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: odoo_whiteboard_share
+#: model:ir.model.fields.selection,name:odoo_whiteboard_share.selection__whiteboard_board_member__role__editor
+msgid "Editor"
+msgstr "Editor"
+
+#. module: odoo_whiteboard_share
+#: model:ir.model.fields,field_description:odoo_whiteboard_share.field_whiteboard_board__id
+#: model:ir.model.fields,field_description:odoo_whiteboard_share.field_whiteboard_board_member__id
+msgid "ID"
+msgstr "ID"
+
+#. module: odoo_whiteboard_share
+#: model:ir.model.fields,field_description:odoo_whiteboard_share.field_whiteboard_board_member__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: odoo_whiteboard_share
+#: model:ir.model.fields,field_description:odoo_whiteboard_share.field_whiteboard_board_member__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: odoo_whiteboard_share
+#: model:ir.model.fields,field_description:odoo_whiteboard_share.field_whiteboard_board__member_ids
+msgid "Members"
+msgstr "Miembros"
+
+#. module: odoo_whiteboard_share
+#. odoo-python
+#: code:addons/odoo_whiteboard_share/models/whiteboard_board_member.py:0
+msgid "Members must belong to the board's company."
+msgstr "Los miembros deben pertenecer a la empresa de la pizarra."
+
+#. module: odoo_whiteboard_share
+#. odoo-python
+#: code:addons/odoo_whiteboard_share/models/whiteboard_board.py:0
+msgid "Only the board owner can rename, archive, delete or share this board."
+msgstr "Solo el dueño de la pizarra puede renombrarla, archivarla, eliminarla o compartirla."
+
+#. module: odoo_whiteboard_share
+#: model_terms:ir.ui.view,arch_db:odoo_whiteboard_share.view_whiteboard_board_list_shared
+msgid "Open"
+msgstr "Abrir"
+
+#. module: odoo_whiteboard_share
+#: model_terms:ir.ui.view,arch_db:odoo_whiteboard_share.view_whiteboard_board_list_shared
+msgid "Owner"
+msgstr "Dueño"
+
+#. module: odoo_whiteboard_share
+#: model:ir.model.fields,field_description:odoo_whiteboard_share.field_whiteboard_board_member__role
+msgid "Role"
+msgstr "Rol"
+
+#. module: odoo_whiteboard_share
+#: model:ir.module.module,summary:base.module_odoo_whiteboard_share
+msgid "Share private whiteboards with internal users as editors or viewers"
+msgstr "Comparta pizarras privadas con usuarios internos como editores o lectores"
+
+#. module: odoo_whiteboard_share
+#: model:ir.actions.act_window,name:odoo_whiteboard_share.action_whiteboard_shared_with_me
+#: model:ir.ui.menu,name:odoo_whiteboard_share.menu_whiteboard_shared
+msgid "Shared with me"
+msgstr "Compartidas conmigo"
+
+#. module: odoo_whiteboard_share
+#: model_terms:ir.ui.view,arch_db:odoo_whiteboard_share.view_whiteboard_board_form_share
+msgid "Sharing"
+msgstr "Compartir"
+
+#. module: odoo_whiteboard_share
+#. odoo-python
+#: code:addons/odoo_whiteboard_share/models/whiteboard_board_member.py:0
+msgid "The board owner cannot be added as a member."
+msgstr "El dueño de la pizarra no puede agregarse como miembro."
+
+#. module: odoo_whiteboard_share
+#: model:ir.model.constraint,message:odoo_whiteboard_share.constraint_whiteboard_board_member_unique_board_user
+msgid "This user already has access to the board."
+msgstr "Este usuario ya tiene acceso a la pizarra."
+
+#. module: odoo_whiteboard_share
+#: model:ir.model.fields,field_description:odoo_whiteboard_share.field_whiteboard_board_member__user_id
+msgid "User"
+msgstr "Usuario"
+
+#. module: odoo_whiteboard_share
+#: model:ir.model.fields.selection,name:odoo_whiteboard_share.selection__whiteboard_board_member__role__viewer
+msgid "Viewer"
+msgstr "Lector"
+
+#. module: odoo_whiteboard_share
+#: model:ir.model,name:odoo_whiteboard_share.model_whiteboard_board
+msgid "Whiteboard Board"
+msgstr "Pizarra"
+
+#. module: odoo_whiteboard_share
+#: model:ir.model,name:odoo_whiteboard_share.model_whiteboard_board_member
+msgid "Whiteboard Board Member"
+msgstr "Miembro de pizarra"
+
+#. module: odoo_whiteboard_share
+#: model:ir.module.module,shortdesc:base.module_odoo_whiteboard_share
+msgid "Whiteboard Sharing"
+msgstr "Pizarras compartidas"

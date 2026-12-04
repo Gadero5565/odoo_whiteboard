@@ -8,6 +8,7 @@
     "depends": ["odoo_whiteboard"],
     "data": [
         "security/ir.access.csv",
+        "views/whiteboard_board_views.xml",
     ],
     "installable": True,
     "application": False,
