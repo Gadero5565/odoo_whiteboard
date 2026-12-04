@@ -5,27 +5,28 @@ import {
     createWhiteboardFlowNode,
     createWhiteboardConnector,
 } from "./whiteboard_objects";
+import { _t } from "@web/core/l10n/translation";
 
 export const WHITEBOARD_TEMPLATES = [
     {
         code: "mind_map",
-        name: "Mind Map",
-        icon: "fa-sitemap",
+        name: _t("Mind Map"),
+        icon: "account_tree",
     },
     {
         code: "project_plan",
-        name: "Project Plan",
-        icon: "fa-tasks",
+        name: _t("Project Plan"),
+        icon: "checklist",
     },
     {
         code: "basic_flowchart",
-        name: "Flowchart",
-        icon: "fa-share-alt",
+        name: _t("Flowchart"),
+        icon: "share",
     },
     {
         code: "project_workflow",
-        name: "Workflow",
-        icon: "fa-random",
+        name: _t("Workflow"),
+        icon: "shuffle",
     },
 ];
 
@@ -123,14 +124,14 @@ function buildMindMapTemplate(fabric, options = {}) {
         left: centerX,
         top: centerY,
         color,
-        text: "Main Idea",
+        text: _t("Main Idea"),
     });
 
     const topic1 = addMindNode(fabric, items, {
         left: centerX - 330,
         top: centerY - 150,
         color,
-        text: "Topic 1",
+        text: _t("Topic 1"),
         parentNodeId: root.wbId,
     });
 
@@ -138,7 +139,7 @@ function buildMindMapTemplate(fabric, options = {}) {
         left: centerX + 330,
         top: centerY - 150,
         color,
-        text: "Topic 2",
+        text: _t("Topic 2"),
         parentNodeId: root.wbId,
     });
 
@@ -146,7 +147,7 @@ function buildMindMapTemplate(fabric, options = {}) {
         left: centerX - 330,
         top: centerY + 150,
         color,
-        text: "Topic 3",
+        text: _t("Topic 3"),
         parentNodeId: root.wbId,
     });
 
@@ -154,7 +155,7 @@ function buildMindMapTemplate(fabric, options = {}) {
         left: centerX + 330,
         top: centerY + 150,
         color,
-        text: "Topic 4",
+        text: _t("Topic 4"),
         parentNodeId: root.wbId,
     });
 
@@ -192,14 +193,14 @@ function buildProjectPlanTemplate(fabric, options = {}) {
         left: centerX,
         top: centerY,
         color,
-        text: "Project Name",
+        text: _t("Project Name"),
     });
 
     const goals = addMindNode(fabric, items, {
         left: centerX - 360,
         top: centerY - 170,
         color,
-        text: "Goals",
+        text: _t("Goals"),
         parentNodeId: root.wbId,
     });
 
@@ -207,7 +208,7 @@ function buildProjectPlanTemplate(fabric, options = {}) {
         left: centerX + 360,
         top: centerY - 170,
         color,
-        text: "Tasks",
+        text: _t("Tasks"),
         parentNodeId: root.wbId,
     });
 
@@ -215,7 +216,7 @@ function buildProjectPlanTemplate(fabric, options = {}) {
         left: centerX - 360,
         top: centerY + 20,
         color,
-        text: "Risks",
+        text: _t("Risks"),
         parentNodeId: root.wbId,
     });
 
@@ -223,7 +224,7 @@ function buildProjectPlanTemplate(fabric, options = {}) {
         left: centerX + 360,
         top: centerY + 20,
         color,
-        text: "Timeline",
+        text: _t("Timeline"),
         parentNodeId: root.wbId,
     });
 
@@ -231,7 +232,7 @@ function buildProjectPlanTemplate(fabric, options = {}) {
         left: centerX,
         top: centerY + 210,
         color,
-        text: "Team",
+        text: _t("Team"),
         parentNodeId: root.wbId,
     });
 
@@ -270,7 +271,7 @@ function buildBasicFlowchartTemplate(fabric, options = {}) {
         top: centerY - 260,
         color,
         nodeType: "terminator",
-        text: "Start",
+        text: _t("Start"),
     });
 
     const process = addFlowNode(fabric, items, {
@@ -278,7 +279,7 @@ function buildBasicFlowchartTemplate(fabric, options = {}) {
         top: centerY - 100,
         color,
         nodeType: "process",
-        text: "Process",
+        text: _t("Process"),
     });
 
     const decision = addFlowNode(fabric, items, {
@@ -286,7 +287,7 @@ function buildBasicFlowchartTemplate(fabric, options = {}) {
         top: centerY + 80,
         color,
         nodeType: "decision",
-        text: "Decision?",
+        text: _t("Decision?"),
     });
 
     const yesProcess = addFlowNode(fabric, items, {
@@ -294,7 +295,7 @@ function buildBasicFlowchartTemplate(fabric, options = {}) {
         top: centerY + 80,
         color,
         nodeType: "process",
-        text: "Yes path",
+        text: _t("Yes path"),
     });
 
     const end = addFlowNode(fabric, items, {
@@ -302,7 +303,7 @@ function buildBasicFlowchartTemplate(fabric, options = {}) {
         top: centerY + 270,
         color,
         nodeType: "terminator",
-        text: "End",
+        text: _t("End"),
     });
 
     addConnector(fabric, items, start, process, { color });
@@ -339,7 +340,7 @@ function buildProjectWorkflowTemplate(fabric, options = {}) {
         top: centerY - 170,
         color,
         nodeType: "terminator",
-        text: "Request",
+        text: _t("Request"),
     });
 
     const review = addFlowNode(fabric, items, {
@@ -347,7 +348,7 @@ function buildProjectWorkflowTemplate(fabric, options = {}) {
         top: centerY - 170,
         color,
         nodeType: "process",
-        text: "Review",
+        text: _t("Review"),
     });
 
     const approved = addFlowNode(fabric, items, {
@@ -355,7 +356,7 @@ function buildProjectWorkflowTemplate(fabric, options = {}) {
         top: centerY - 170,
         color,
         nodeType: "decision",
-        text: "Approved?",
+        text: _t("Approved?"),
     });
 
     const execute = addFlowNode(fabric, items, {
@@ -363,7 +364,7 @@ function buildProjectWorkflowTemplate(fabric, options = {}) {
         top: centerY - 170,
         color,
         nodeType: "process",
-        text: "Execute",
+        text: _t("Execute"),
     });
 
     const done = addFlowNode(fabric, items, {
@@ -371,7 +372,7 @@ function buildProjectWorkflowTemplate(fabric, options = {}) {
         top: centerY + 70,
         color,
         nodeType: "terminator",
-        text: "Done",
+        text: _t("Done"),
     });
 
     const changes = addFlowNode(fabric, items, {
@@ -379,7 +380,7 @@ function buildProjectWorkflowTemplate(fabric, options = {}) {
         top: centerY + 100,
         color,
         nodeType: "process",
-        text: "Request Changes",
+        text: _t("Request Changes"),
     });
 
     addConnector(fabric, items, request, review, { color });

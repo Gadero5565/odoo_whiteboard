@@ -239,8 +239,10 @@ class TestWhiteboardAccessControl(TransactionCase):
             active_test=False,
         ).browse(board_a.id)
 
-        with self.assertRaises(ValidationError):
-            archived_board.write({
+        with self.assertRaisesRegex(ValidationError, "Archived"):
+            archived_board.with_context(
+                whiteboard_expected_revision=archived_board.revision,
+            ).write({
                 "data_json": (
                     '{"objects":[{"type":"rect","fill":"white"}]}'
                 ),

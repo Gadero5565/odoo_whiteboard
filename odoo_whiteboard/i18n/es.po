@@ -1,0 +1,1619 @@
+# Spanish translation of the odoo_whiteboard module.
+# This file contains the translation of the following modules:
+# 	* odoo_whiteboard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 17:26+0000\n"
+"PO-Revision-Date: 2026-12-04 17:26+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+
+#. module: odoo_whiteboard
+#: model:ir.module.module,description:base.module_odoo_whiteboard
+msgid ""
+"\n"
+"Whiteboard for Odoo\n"
+"===================\n"
+"\n"
+"A secure and responsive multi-board whiteboard built as an\n"
+"OWL client action and powered by a locally bundled Fabric.js build.\n"
+"\n"
+"Create freehand drawings, text, shapes, connectors, mind maps,\n"
+"flowcharts, and reusable templates directly inside Odoo.\n"
+"\n"
+"Includes autosave, manual save, undo and redo, PNG export,\n"
+"responsive layouts, RTL support, optimistic concurrency protection,\n"
+"board-data validation, and duplicate board-name protection.\n"
+"\n"
+"This package is built for Odoo 20.\n"
+"Whiteboard is also maintained for Odoo 17, Odoo 18, and Odoo 19.\n"
+msgstr "\nPizarra para Odoo\n=================\n\nUna pizarra segura y adaptable, con varias pizarras por usuario, construida como\nacción cliente OWL y basada en una copia local de Fabric.js.\n\nCree dibujos a mano alzada, textos, formas, conectores, mapas mentales,\ndiagramas de flujo y plantillas reutilizables directamente en Odoo.\n\nIncluye guardado automático y manual, deshacer y rehacer, exportación a PNG,\ndiseño adaptable, soporte RTL, protección optimista ante cambios simultáneos,\nvalidación de los datos de la pizarra y protección contra nombres duplicados.\n\nEste paquete está hecho para Odoo 20.\nWhiteboard también se mantiene para Odoo 17, Odoo 18 y Odoo 19.\n"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "%s template inserted."
+msgstr "Plantilla %s insertada."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "A whiteboard text object is invalid or too long."
+msgstr "Un texto de la pizarra no es válido o es demasiado largo."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Actions"
+msgstr "Acciones"
+
+#. module: odoo_whiteboard
+#: model:ir.model.fields,field_description:odoo_whiteboard.field_whiteboard_board__active
+msgid "Active"
+msgstr "Activa"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Add arrow"
+msgstr "Agregar flecha"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Add child node to selected mind-map node"
+msgstr "Agregar un nodo hijo al nodo seleccionado del mapa mental"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Add circle"
+msgstr "Agregar círculo"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Add data node"
+msgstr "Agregar nodo de datos"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Add decision node"
+msgstr "Agregar nodo de decisión"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Add diamond"
+msgstr "Agregar rombo"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Add line"
+msgstr "Agregar línea"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Add mind-map node"
+msgstr "Agregar nodo de mapa mental"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Add process node"
+msgstr "Agregar nodo de proceso"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Add rectangle"
+msgstr "Agregar rectángulo"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Add start / end node"
+msgstr "Agregar nodo de inicio / fin"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Add text"
+msgstr "Agregar texto"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "All changes saved"
+msgstr "Todos los cambios guardados"
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Animated thumbnails are not supported."
+msgstr "No se admiten miniaturas animadas."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Approved?"
+msgstr "¿Aprobado?"
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Archived whiteboards cannot be modified."
+msgstr "Las pizarras archivadas no se pueden modificar."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Autosave failed. Changes remain unsaved; retrying automatically."
+msgstr "Falló el guardado automático. Los cambios siguen sin guardar; se reintentará automáticamente."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Board"
+msgstr "Pizarra"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Board name"
+msgstr "Nombre de la pizarra"
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Board not found or access denied."
+msgstr "Pizarra no encontrada o acceso denegado."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Brush color"
+msgstr "Color del pincel"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Brush width"
+msgstr "Grosor del pincel"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Cancel mode"
+msgstr "Cancelar modo"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid ""
+"Canvas contains more than %s objects. Remove some objects before adding "
+"more."
+msgstr "El lienzo contiene más de %s objetos. Elimine algunos antes de agregar más."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid ""
+"Canvas data is too complex. Remove some objects or simplify long freehand "
+"drawings before adding more."
+msgstr "Los datos del lienzo son demasiado complejos. Elimine algunos objetos o simplifique los trazos largos a mano alzada antes de agregar más."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Canvas limit exceeded"
+msgstr "Límite del lienzo superado"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid ""
+"Canvas limit reached. Remove some objects or simplify long drawings before "
+"adding more content."
+msgstr "Se alcanzó el límite del lienzo. Elimine algunos objetos o simplifique los dibujos largos antes de agregar más contenido."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Canvas nearing limit"
+msgstr "El lienzo se acerca al límite"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Child"
+msgstr "Hijo"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Choose a different target object."
+msgstr "Elija otro objeto de destino."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Clear all"
+msgstr "Borrar todo"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Clear board"
+msgstr "Limpiar pizarra"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Clear this whiteboard?"
+msgstr "¿Limpiar esta pizarra?"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Click a shape, mind-map node, or flowchart node to start a connector."
+msgstr "Haga clic en una forma, un nodo de mapa mental o un nodo de diagrama de flujo para iniciar un conector."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Click a source object, then a target object."
+msgstr "Haga clic en un objeto de origen y luego en uno de destino."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid ""
+"Click or drag across objects and paths to remove them.\n"
+"                                One drag can be undone as one action."
+msgstr "Haga clic o arrastre sobre objetos y trazos para eliminarlos.\n                                Un arrastre se deshace como una sola acción."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Close tools"
+msgstr "Cerrar herramientas"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Color"
+msgstr "Color"
+
+#. module: odoo_whiteboard
+#: model:ir.model.fields,field_description:odoo_whiteboard.field_whiteboard_board__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Connect"
+msgstr "Conectar"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Connect two objects"
+msgstr "Conectar dos objetos"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Connector"
+msgstr "Conector"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Connector mode: click a source object, then a target object."
+msgstr "Modo conector: haga clic en un objeto de origen y luego en uno de destino."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not create connector."
+msgstr "No se pudo crear el conector."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not create the copy."
+msgstr "No se pudo crear la copia."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not create whiteboard."
+msgstr "No se pudo crear la pizarra."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not export the whiteboard as a PNG image."
+msgstr "No se pudo exportar la pizarra como imagen PNG."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not initialize whiteboard."
+msgstr "No se pudo iniciar la pizarra."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not load more whiteboards."
+msgstr "No se pudieron cargar más pizarras."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not load whiteboard."
+msgstr "No se pudo cargar la pizarra."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not redo the last action."
+msgstr "No se pudo rehacer la última acción."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not refresh the whiteboard list."
+msgstr "No se pudo actualizar la lista de pizarras."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not render saved whiteboard data."
+msgstr "No se pudieron mostrar los datos guardados de la pizarra."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not save the copy."
+msgstr "No se pudo guardar la copia."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not save whiteboard. Changes remain unsaved."
+msgstr "No se pudo guardar la pizarra. Los cambios siguen sin guardar."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not undo the last action."
+msgstr "No se pudo deshacer la última acción."
+
+#. module: odoo_whiteboard
+#: model:ir.model.fields,field_description:odoo_whiteboard.field_whiteboard_board__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: odoo_whiteboard
+#: model:ir.model.fields,field_description:odoo_whiteboard.field_whiteboard_board__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Ctrl/⌘ S"
+msgstr "Ctrl/⌘ S"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Ctrl/⌘ Z"
+msgstr "Ctrl/⌘ Z"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Ctrl/⌘ ⇧ Z"
+msgstr "Ctrl/⌘ ⇧ Z"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_objects.js:0
+msgid "Data"
+msgstr "Datos"
+
+#. module: odoo_whiteboard
+#: model:ir.model.fields,field_description:odoo_whiteboard.field_whiteboard_board__data_json
+msgid "Data Json"
+msgstr "Datos JSON"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_objects.js:0
+msgid "Decision"
+msgstr "Decisión"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Decision?"
+msgstr "¿Decisión?"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Delete"
+msgstr "Eliminar"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Discard my changes and load the latest version"
+msgstr "Descartar mis cambios y cargar la última versión"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Discard your unsaved changes and load the latest saved version?"
+msgstr "¿Descartar los cambios sin guardar y cargar la última versión guardada?"
+
+#. module: odoo_whiteboard
+#: model:ir.model.fields,field_description:odoo_whiteboard.field_whiteboard_board__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Done"
+msgstr "Listo"
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Each whiteboard object must be a JSON object."
+msgstr "Cada objeto de la pizarra debe ser un objeto JSON."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Edit node"
+msgstr "Editar nodo"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Edit selected mind-map node"
+msgstr "Editar el nodo seleccionado del mapa mental"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Edit selected node"
+msgstr "Editar el nodo seleccionado"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Empty whiteboard"
+msgstr "Pizarra vacía"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "End"
+msgstr "Fin"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Erase whole objects and paths"
+msgstr "Borrar objetos y trazos completos"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Eraser"
+msgstr "Borrador"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Esc"
+msgstr "Esc"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Execute"
+msgstr "Ejecutar"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Export"
+msgstr "Exportar"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Export PNG"
+msgstr "Exportar PNG"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Fabric.js is not loaded. Verify static/src/lib/fabric.min.js."
+msgstr "Fabric.js no está cargado. Verifique static/src/lib/fabric.min.js."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_objects.js:0
+msgid "Flow node"
+msgstr "Nodo de flujo"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Flowchart"
+msgstr "Diagrama de flujo"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Goals"
+msgstr "Objetivos"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Hide tools"
+msgstr "Ocultar herramientas"
+
+#. module: odoo_whiteboard
+#: model:ir.model.fields,field_description:odoo_whiteboard.field_whiteboard_board__id
+msgid "ID"
+msgstr "ID"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Insert basic flowchart template"
+msgstr "Insertar plantilla de diagrama de flujo básico"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Insert project plan template"
+msgstr "Insertar plantilla de plan de proyecto"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Insert project workflow template"
+msgstr "Insertar plantilla de flujo de trabajo de proyecto"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Insert simple mind map template"
+msgstr "Insertar plantilla de mapa mental simple"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Interactive whiteboard canvas"
+msgstr "Lienzo interactivo de la pizarra"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Interactive workspace"
+msgstr "Espacio de trabajo interactivo"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Keyboard shortcuts"
+msgstr "Atajos de teclado"
+
+#. module: odoo_whiteboard
+#: model:ir.model.fields,field_description:odoo_whiteboard.field_whiteboard_board__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: odoo_whiteboard
+#: model:ir.model.fields,field_description:odoo_whiteboard.field_whiteboard_board__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Load more boards"
+msgstr "Cargar más pizarras"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Load more whiteboards"
+msgstr "Cargar más pizarras"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Loading large whiteboard (%s objects)…"
+msgstr "Cargando pizarra grande (%s objetos)…"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Loading whiteboard…"
+msgstr "Cargando pizarra…"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Loading…"
+msgstr "Cargando…"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Main Idea"
+msgstr "Idea principal"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Mind Map"
+msgstr "Mapa mental"
+
+#. module: odoo_whiteboard
+#: model:ir.actions.act_window,name:odoo_whiteboard.action_whiteboard_board
+#: model:ir.ui.menu,name:odoo_whiteboard.menu_whiteboard_saved
+msgid "My Boards"
+msgstr "Mis pizarras"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "My Whiteboard"
+msgstr "Mi pizarra"
+
+#. module: odoo_whiteboard
+#: model:ir.model.fields,field_description:odoo_whiteboard.field_whiteboard_board__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "New board"
+msgstr "Nueva pizarra"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_objects.js:0
+msgid "New idea"
+msgstr "Nueva idea"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "New whiteboard created."
+msgstr "Pizarra nueva creada."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Node"
+msgstr "Nodo"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Node text"
+msgstr "Texto del nodo"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Nothing to redo"
+msgstr "Nada que rehacer"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Nothing to undo"
+msgstr "Nada que deshacer"
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Only whiteboard groups may contain child objects."
+msgstr "Solo los grupos de la pizarra pueden contener objetos hijos."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Open Tools to draw, add a shape, or insert a template."
+msgstr "Abra Herramientas para dibujar, agregar una forma o insertar una plantilla."
+
+#. module: odoo_whiteboard
+#: model:ir.ui.menu,name:odoo_whiteboard.menu_whiteboard_open
+#: model_terms:ir.ui.view,arch_db:odoo_whiteboard.view_whiteboard_board_form
+msgid "Open Whiteboard"
+msgstr "Abrir pizarra"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Pen"
+msgstr "Lápiz"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_objects.js:0
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Process"
+msgstr "Proceso"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Project"
+msgstr "Proyecto"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Project Name"
+msgstr "Nombre del proyecto"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Project Plan"
+msgstr "Plan de proyecto"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Redo"
+msgstr "Rehacer"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Reload page"
+msgstr "Recargar página"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Remove"
+msgstr "Eliminar"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid ""
+"Remove objects or simplify long freehand drawings to improve performance."
+msgstr "Elimine objetos o simplifique los trazos largos a mano alzada para mejorar el rendimiento."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Remove selected object"
+msgstr "Eliminar el objeto seleccionado"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Request"
+msgstr "Solicitud"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Request Changes"
+msgstr "Solicitar cambios"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Review"
+msgstr "Revisión"
+
+#. module: odoo_whiteboard
+#: model:ir.model.fields,field_description:odoo_whiteboard.field_whiteboard_board__revision
+msgid "Revision"
+msgstr "Revisión"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Risks"
+msgstr "Riesgos"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Save"
+msgstr "Guardar"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Save changes"
+msgstr "Guardar cambios"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Save conflict"
+msgstr "Conflicto al guardar"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Save failed"
+msgstr "Error al guardar"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Save my version as a new board"
+msgstr "Guardar mi versión como pizarra nueva"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Saved"
+msgstr "Guardado"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Saved board data is not valid JSON."
+msgstr "Los datos guardados de la pizarra no son JSON válido."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Saving…"
+msgstr "Guardando…"
+
+#. module: odoo_whiteboard
+#: model:ir.module.module,summary:base.module_odoo_whiteboard
+msgid ""
+"Secure multi-board whiteboard for drawing, diagrams, mind maps, and "
+"workflows"
+msgstr "Pizarra segura con varias pizarras para dibujos, diagramas, mapas mentales y flujos de trabajo"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Select"
+msgstr "Seleccionar"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Select / move objects"
+msgstr "Seleccionar / mover objetos"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Select a mind-map node first."
+msgstr "Primero seleccione un nodo del mapa mental."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Select a mind-map or flowchart node first."
+msgstr "Primero seleccione un nodo del mapa mental o del diagrama de flujo."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Select an object to remove."
+msgstr "Seleccione un objeto para eliminar."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Select board"
+msgstr "Seleccionar pizarra"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Shapes"
+msgstr "Formas"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Show tools"
+msgstr "Mostrar herramientas"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Source object was not found. Start connector again."
+msgstr "No se encontró el objeto de origen. Vuelva a iniciar el conector."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Source selected. Click a target object."
+msgstr "Origen seleccionado. Haga clic en un objeto de destino."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Source selected. Click the target object."
+msgstr "Origen seleccionado. Haga clic en el objeto de destino."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Start"
+msgstr "Inicio"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_objects.js:0
+msgid "Start / End"
+msgstr "Inicio / Fin"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Style"
+msgstr "Estilo"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Tasks"
+msgstr "Tareas"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Team"
+msgstr "Equipo"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Template"
+msgstr "Plantilla"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Template could not be inserted."
+msgstr "No se pudo insertar la plantilla."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Templates"
+msgstr "Plantillas"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Text"
+msgstr "Texto"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid ""
+"The board preview could not be generated. The whiteboard content will still "
+"be saved."
+msgstr "No se pudo generar la vista previa. El contenido de la pizarra se guardará igual."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "The board was created, but it could not be opened."
+msgstr "La pizarra se creó, pero no se pudo abrir."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "The previous whiteboard could not be restored."
+msgstr "No se pudo restaurar la pizarra anterior."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid ""
+"The previous whiteboard could not be restored. Reload the page before "
+"continuing."
+msgstr "No se pudo restaurar la pizarra anterior. Recargue la página antes de continuar."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "The server returned invalid whiteboard data."
+msgstr "El servidor devolvió datos de pizarra no válidos."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid ""
+"The whiteboard could not be initialized. Reload the page and try again."
+msgstr "No se pudo iniciar la pizarra. Recargue la página e inténtelo de nuevo."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "The whiteboard could not be loaded. Reload the page and try again."
+msgstr "No se pudo cargar la pizarra. Recargue la página e inténtelo de nuevo."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "The whiteboard could not be saved because some values are invalid."
+msgstr "No se pudo guardar la pizarra porque algunos valores no son válidos."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid ""
+"The whiteboard library could not be loaded. Verify the bundled Fabric.js "
+"asset and rebuild Odoo assets."
+msgstr "No se pudo cargar la biblioteca de la pizarra. Verifique el recurso Fabric.js incluido y regenere los recursos de Odoo."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "The whiteboard save returned an invalid response."
+msgstr "El guardado de la pizarra devolvió una respuesta no válida."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "This board was changed in another tab or session."
+msgstr "Esta pizarra se modificó en otra pestaña o sesión."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid ""
+"This whiteboard was changed in another tab or session. Reload it before "
+"saving to avoid overwriting newer changes."
+msgstr "Esta pizarra se modificó en otra pestaña o sesión. Recárguela antes de guardar para no sobrescribir cambios más recientes."
+
+#. module: odoo_whiteboard
+#: model:ir.model.fields,field_description:odoo_whiteboard.field_whiteboard_board__thumbnail
+msgid "Thumbnail"
+msgstr "Miniatura"
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Thumbnail base64 data is invalid."
+msgstr "Los datos base64 de la miniatura no son válidos."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Thumbnail could not be normalized."
+msgstr "No se pudo normalizar la miniatura."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Thumbnail could not be reduced to a safe size."
+msgstr "No se pudo reducir la miniatura a un tamaño seguro."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Thumbnail data is invalid."
+msgstr "Los datos de la miniatura no son válidos."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Thumbnail dimensions are too large."
+msgstr "Las dimensiones de la miniatura son demasiado grandes."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Thumbnail image format is not supported."
+msgstr "El formato de imagen de la miniatura no es compatible."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Thumbnail image type does not match its data URL."
+msgstr "El tipo de imagen de la miniatura no coincide con su URL de datos."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Thumbnail is not a valid image."
+msgstr "La miniatura no es una imagen válida."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Thumbnail is too large."
+msgstr "La miniatura es demasiado grande."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Thumbnail must be a supported base64 image."
+msgstr "La miniatura debe ser una imagen base64 compatible."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Timeline"
+msgstr "Cronograma"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Tools"
+msgstr "Herramientas"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Topic 1"
+msgstr "Tema 1"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Topic 2"
+msgstr "Tema 2"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Topic 3"
+msgstr "Tema 3"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Topic 4"
+msgstr "Tema 4"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Type here"
+msgstr "Escriba aquí"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Undo"
+msgstr "Deshacer"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Unsaved changes"
+msgstr "Cambios sin guardar"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Unsupported shape."
+msgstr "Forma no compatible."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Unsupported whiteboard object type: %s"
+msgstr "Tipo de objeto de pizarra no compatible: %s"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Untitled Board"
+msgstr "Pizarra sin título"
+
+#. module: odoo_whiteboard
+#: model:ir.model.fields,field_description:odoo_whiteboard.field_whiteboard_board__user_id
+msgid "User"
+msgstr "Usuario"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+#: model:ir.actions.client,name:odoo_whiteboard.action_whiteboard_client
+#: model:ir.module.module,shortdesc:base.module_odoo_whiteboard
+#: model:ir.ui.menu,name:odoo_whiteboard.menu_whiteboard_root
+msgid "Whiteboard"
+msgstr "Pizarra"
+
+#. module: odoo_whiteboard
+#: model:ir.model,name:odoo_whiteboard.model_whiteboard_board
+msgid "Whiteboard Board"
+msgstr "Pizarra"
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard Fabric version is invalid."
+msgstr "La versión de Fabric de la pizarra no es válida."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard background must be a plain color."
+msgstr "El fondo de la pizarra debe ser un color sólido."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard colors must be plain color values."
+msgstr "Los colores de la pizarra deben ser valores de color simples."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard connector metadata is invalid."
+msgstr "Los metadatos del conector no son válidos."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard contains a string value that is too long."
+msgstr "La pizarra contiene un texto demasiado largo."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard contains an invalid number."
+msgstr "La pizarra contiene un número no válido."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard contains an oversized collection."
+msgstr "La pizarra contiene una colección demasiado grande."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard contains too many objects."
+msgstr "La pizarra contiene demasiados objetos."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard contains too much text."
+msgstr "La pizarra contiene demasiado texto."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard content can only be saved one board at a time."
+msgstr "El contenido se puede guardar solo de una pizarra a la vez."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Whiteboard controls"
+msgstr "Controles de la pizarra"
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard data contains an unsafe property."
+msgstr "Los datos de la pizarra contienen una propiedad no segura."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard data contains an unsupported value."
+msgstr "Los datos de la pizarra contienen un valor no compatible."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard data contains unsupported canvas properties."
+msgstr "Los datos de la pizarra contienen propiedades de lienzo no compatibles."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard data contains unsupported external content."
+msgstr "Los datos de la pizarra contienen contenido externo no compatible."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard data is nested too deeply."
+msgstr "Los datos de la pizarra tienen demasiados niveles de anidación."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard data is not valid JSON."
+msgstr "Los datos de la pizarra no son JSON válido."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard data must be a JSON object."
+msgstr "Los datos de la pizarra deben ser un objeto JSON."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard data must be a JSON string."
+msgstr "Los datos de la pizarra deben ser una cadena JSON."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard drawing paths are too complex."
+msgstr "Los trazos de la pizarra son demasiado complejos."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard font size is invalid."
+msgstr "El tamaño de fuente no es válido."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard group objects are invalid."
+msgstr "Los objetos agrupados de la pizarra no son válidos."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard groups are nested too deeply."
+msgstr "Los grupos de la pizarra tienen demasiados niveles de anidación."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard is too large to save."
+msgstr "La pizarra es demasiado grande para guardarla."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard name cannot exceed %s characters."
+msgstr "El nombre de la pizarra no puede superar los %s caracteres."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard name is required."
+msgstr "El nombre de la pizarra es obligatorio."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard name must be text."
+msgstr "El nombre de la pizarra debe ser texto."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard no longer exists."
+msgstr "La pizarra ya no existe."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard object contains unsupported path data."
+msgstr "Un objeto de la pizarra contiene datos de trazo no compatibles."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard object contains unsupported polygon data."
+msgstr "Un objeto de la pizarra contiene datos de polígono no compatibles."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard object metadata is invalid."
+msgstr "Los metadatos de un objeto de la pizarra no son válidos."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard object scale is invalid."
+msgstr "La escala de un objeto de la pizarra no es válida."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard object type does not match its metadata."
+msgstr "El tipo de un objeto de la pizarra no coincide con sus metadatos."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard objects must be a JSON array."
+msgstr "Los objetos de la pizarra deben ser una lista JSON."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard opacity is invalid."
+msgstr "La opacidad no es válida."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard path data contains an invalid number."
+msgstr "Los datos de trazo contienen un número no válido."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard path data is invalid or too complex."
+msgstr "Los datos de trazo no son válidos o son demasiado complejos."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard path data is invalid."
+msgstr "Los datos de trazo no son válidos."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard polygon points are invalid."
+msgstr "Los puntos del polígono no son válidos."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard revision is missing or invalid."
+msgstr "Falta la revisión de la pizarra o no es válida."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Whiteboard saved."
+msgstr "Pizarra guardada."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard stroke width is invalid."
+msgstr "El grosor del trazo no es válido."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Whiteboard unavailable"
+msgstr "Pizarra no disponible"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Width"
+msgstr "Grosor"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Workflow"
+msgstr "Flujo de trabajo"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Yes path"
+msgstr "Camino «sí»"
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+#: model:ir.model.constraint,message:odoo_whiteboard.constraint_whiteboard_board_unique_active_name
+msgid "You already have a board with this name."
+msgstr "Ya tiene una pizarra con este nombre."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid ""
+"You can create up to %s whiteboards. Delete an existing board before "
+"creating another."
+msgstr "Puede crear hasta %s pizarras. Elimine una existente antes de crear otra."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "You have unsaved changes. Create a new board and discard them?"
+msgstr "Tiene cambios sin guardar. ¿Crear una pizarra nueva y descartarlos?"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "You have unsaved changes. Switch boards and discard them?"
+msgstr "Tiene cambios sin guardar. ¿Cambiar de pizarra y descartarlos?"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "You have unsaved whiteboard changes. Leave this page and discard them?"
+msgstr "Tiene cambios sin guardar en la pizarra. ¿Salir de esta página y descartarlos?"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Your changes are still on screen."
+msgstr "Sus cambios siguen en pantalla."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid ""
+"Your changes were not saved and are still on screen.\n"
+"                                    Nothing was overwritten. Choose how to keep your work:"
+msgstr "Sus cambios no se guardaron y siguen en pantalla.\n                                    No se sobrescribió nada. Elija cómo conservar su trabajo:"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Your version was saved as \"%s\"."
+msgstr "Su versión se guardó como \"%s\"."
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "missing"
+msgstr "(sin tipo)"

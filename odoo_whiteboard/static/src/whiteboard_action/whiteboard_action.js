@@ -1,9 +1,19 @@
 /** @odoo-module **/
 
-import { Component, onMounted, onWillStart, onWillUnmount, useRef, useState } from "@odoo/owl";
+import {
+    Component,
+    onMounted,
+    onWillStart,
+    onWillUnmount,
+    proxy,
+    signal,
+    useProps,
+} from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { useSetupAction } from "@web/search/action_hook";
+import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
+import { _t } from "@web/core/l10n/translation";
 
 import {
     WHITEBOARD_OBJECT_PROPS,
@@ -39,34 +49,51 @@ const LARGE_BOARD_JSON_BYTES = 384 * 1024;
 
 const CANVAS_BACKGROUND_COLOR = "#ffffff";
 
+// Must match MAX_BOARD_NAME_LENGTH on the server.
+const BOARD_NAME_MAX_LENGTH = 120;
+
 export class WhiteboardAction extends Component {
+    props = useProps(standardActionServiceProps);
+
     setup() {
         this.orm = useService("orm");
         this.notification = useService("notification");
 
-        this.canvasRef = useRef("canvas");
-        this.wrapRef = useRef("wrap");
+        this.canvasRef = signal.ref();
+        this.wrapRef = signal.ref();
 
         const rawBoardId = this.props.action?.params?.board_id;
         const parsedBoardId = rawBoardId ? parseInt(rawBoardId, 10) : null;
 
         this.initialBoardId = Number.isFinite(parsedBoardId) ? parsedBoardId : null;
 
-        this.state = useState({
+        this.labels = {
+            hideTools: _t("Hide tools"),
+            showTools: _t("Show tools"),
+            undo: _t("Undo"),
+            nothingToUndo: _t("Nothing to undo"),
+            redo: _t("Redo"),
+            nothingToRedo: _t("Nothing to redo"),
+            saveChanges: _t("Save changes"),
+            allChangesSaved: _t("All changes saved"),
+        };
+
+        this.state = proxy({
             loading: true,
-            loadingMessage: "Loading whiteboard…",
+            loadingMessage: _t("Loading whiteboard…"),
             fatalError: "",
             saving: false,
 
             boardId: this.initialBoardId,
-            boardName: "My Whiteboard",
+            boardName: _t("My Whiteboard"),
             boardRevision: null,
             dirty: false,
             canUndo: false,
             canRedo: false,
 
             saveStatus: "saved",
-            saveStatusText: "Saved",
+            saveConflict: false,
+            saveStatusText: _t("Saved"),
 
             canvasObjectCount: 0,
             canvasJsonBytes: 0,
@@ -91,7 +118,7 @@ export class WhiteboardAction extends Component {
 
         this._canvasDirty = false;
         this._nameDirty = false;
-        this._savedBoardName = "My Whiteboard";
+        this._savedBoardName = _t("My Whiteboard");
 
         this._canvasChangeVersion = 0;
         this._nameChangeVersion = 0;
@@ -143,7 +170,7 @@ export class WhiteboardAction extends Component {
             }
 
             return window.confirm(
-                "You have unsaved whiteboard changes. Leave this page and discard them?"
+                _t("You have unsaved whiteboard changes. Leave this page and discard them?")
             );
         };
 
@@ -298,8 +325,7 @@ export class WhiteboardAction extends Component {
 
                 if (!loaded) {
                     this.state.fatalError = (
-                        "The whiteboard could not be loaded. "
-                        + "Reload the page and try again."
+                        _t("The whiteboard could not be loaded. Reload the page and try again.")
                     );
 
                     return;
@@ -318,12 +344,11 @@ export class WhiteboardAction extends Component {
                 );
             } catch {
                 this.state.fatalError = (
-                    "The whiteboard could not be initialized. "
-                    + "Reload the page and try again."
+                    _t("The whiteboard could not be initialized. Reload the page and try again.")
                 );
 
                 this.notification.add(
-                    "Could not initialize whiteboard.",
+                    _t("Could not initialize whiteboard."),
                     {
                         type: "danger",
                     }
@@ -412,14 +437,12 @@ export class WhiteboardAction extends Component {
 
         if (!fabric) {
             this.state.fatalError = (
-                "The whiteboard library could not be loaded. "
-                + "Verify the bundled Fabric.js asset and rebuild Odoo assets."
+                _t("The whiteboard library could not be loaded. Verify the bundled Fabric.js asset and rebuild Odoo assets.")
             );
 
             this.notification.add(
                 (
-                    "Fabric.js is not loaded. Verify "
-                    + "static/src/lib/fabric.min.js."
+                    _t("Fabric.js is not loaded. Verify static/src/lib/fabric.min.js.")
                 ),
                 {
                     type: "danger",
@@ -428,7 +451,7 @@ export class WhiteboardAction extends Component {
             return false;
         }
 
-        const canvasEl = this.canvasRef.el;
+        const canvasEl = this.canvasRef();
 
         this.canvas = new fabric.Canvas(canvasEl, {
             backgroundColor: CANVAS_BACKGROUND_COLOR,
@@ -536,10 +559,10 @@ export class WhiteboardAction extends Component {
     }
 
     _resizeCanvas() {
-        if (!this.canvas || !this.wrapRef.el) return;
+        if (!this.canvas || !this.wrapRef()) return;
 
-        const rect = this.wrapRef.el.getBoundingClientRect();
-        const style = window.getComputedStyle(this.wrapRef.el);
+        const rect = this.wrapRef().getBoundingClientRect();
+        const style = window.getComputedStyle(this.wrapRef());
 
         const paddingX =
             parseFloat(style.paddingLeft || "0") +
@@ -628,7 +651,7 @@ export class WhiteboardAction extends Component {
         });
 
         if (!result || !result.objects?.length) {
-            this.notification.add("Template could not be inserted.", {
+            this.notification.add(_t("Template could not be inserted."), {
                 type: "warning",
             });
             return;
@@ -660,9 +683,9 @@ export class WhiteboardAction extends Component {
         }
 
         const template = this.state.templates.find((item) => item.code === templateCode);
-        const templateName = template?.name || "Template";
+        const templateName = String(template?.name || _t("Template"));
 
-        this.notification.add(`${templateName} template inserted.`, {
+        this.notification.add(_t("%s template inserted.", templateName), {
             type: "success",
         });
     }
@@ -685,10 +708,10 @@ export class WhiteboardAction extends Component {
 
     _setSaveStatus(status, text = null) {
         const defaultMessages = {
-            saved: "Saved",
-            unsaved: "Unsaved changes",
-            saving: "Saving…",
-            error: "Save failed",
+            saved: _t("Saved"),
+            unsaved: _t("Unsaved changes"),
+            saving: _t("Saving…"),
+            error: _t("Save failed"),
         };
 
         this.state.saveStatus = status;
@@ -696,7 +719,7 @@ export class WhiteboardAction extends Component {
         this.state.saveStatusText = (
             text
             || defaultMessages[status]
-            || "Saved"
+            || _t("Saved")
         );
     }
 
@@ -1106,7 +1129,7 @@ export class WhiteboardAction extends Component {
         this.canvas.defaultCursor = "crosshair";
         this.canvas.hoverCursor = "crosshair";
         this.canvas.requestRenderAll();
-        this.notification.add("Connector mode: click a source object, then a target object.", {
+        this.notification.add(_t("Connector mode: click a source object, then a target object."), {
             type: "info",
         });
     }
@@ -1126,7 +1149,7 @@ export class WhiteboardAction extends Component {
 
         const point = this._getInsertPoint();
 
-        const text = new fabric.IText("Type here", {
+        const text = new fabric.IText(_t("Type here"), {
             left: point.x,
             top: point.y,
             originX: "center",
@@ -1160,7 +1183,7 @@ export class WhiteboardAction extends Component {
     clearCanvas() {
         if (!this.canvas) return;
 
-        const confirmed = window.confirm("Clear this whiteboard?");
+        const confirmed = window.confirm(_t("Clear this whiteboard?"));
         if (!confirmed) return;
 
         this._runWithoutHistory(() => {
@@ -1227,7 +1250,7 @@ export class WhiteboardAction extends Component {
             this._syncHistoryAvailability();
 
             this.notification.add(
-                "Could not undo the last action.",
+                _t("Could not undo the last action."),
                 {
                     type: "danger",
                 }
@@ -1286,12 +1309,156 @@ export class WhiteboardAction extends Component {
             this._syncHistoryAvailability();
 
             this.notification.add(
-                "Could not redo the last action.",
+                _t("Could not redo the last action."),
                 {
                     type: "danger",
                 }
             );
         });
+    }
+
+    // -------------------------------------------------------------------------
+    // Save-conflict recovery: never overwrite the newer server version and
+    // never drop the local canvas without an explicit confirmation.
+    // -------------------------------------------------------------------------
+
+    async saveConflictAsNewBoard() {
+        if (!this.canvas || this.state.saving) {
+            return false;
+        }
+
+        // Snapshot what is being saved: edits made while the copy is being
+        // created must stay "unsaved" and be autosaved to the new board.
+        const dataJson = this._getCanvasJSON();
+        // The name input is disabled while saving, so only canvas edits can
+        // happen meanwhile.
+        const canvasChangeVersion = this._canvasChangeVersion;
+        const baseName = (
+            (this.state.boardName || "").trim()
+            || (this._savedBoardName || "").trim()
+            || _t("Untitled Board")
+        );
+        // Truncate by code points so a surrogate pair is never split.
+        const copyName = (suffix) => (
+            `${Array.from(baseName).slice(0, BOARD_NAME_MAX_LENGTH - suffix.length).join("").trimEnd()}${suffix}`
+        );
+
+        this.state.saving = true;
+        this._setSaveStatus("saving");
+
+        let created = null;
+
+        try {
+            let lastError = null;
+
+            for (const name of [
+                copyName(" (copy)"),
+                copyName(` (copy ${new Date().toLocaleString()})`),
+            ]) {
+                try {
+                    const result = await this.orm.call(
+                        "whiteboard.board",
+                        "create_board",
+                        [name]
+                    );
+
+                    if (result?.id && !result.error) {
+                        created = result;
+                        break;
+                    }
+
+                    lastError = result?.error;
+                } catch (error) {
+                    // e.g. the name is already used, or the board quota is reached
+                    lastError = error?.data?.message || error?.message;
+                }
+            }
+
+            if (!created) {
+                throw new Error(lastError || _t("Could not create the copy."));
+            }
+
+            const saved = await this.orm.call(
+                "whiteboard.board",
+                "save_my_board",
+                [
+                    created.id,
+                    dataJson,
+                    this._createSaveThumbnail(),
+                    created.name,
+                    created.revision,
+                ]
+            );
+
+            if (saved?.error || !saved?.board) {
+                throw new Error(saved?.error || _t("Could not save the copy."));
+            }
+
+            created = null;  // the copy now holds the local version
+
+            this.state.boardId = saved.board.id;
+            this.state.boardRevision = saved.board.revision;
+            this.state.boardName = saved.board.name;
+            this.state.saveConflict = false;
+            this.state.saving = false;
+
+            if (this._canvasChangeVersion === canvasChangeVersion) {
+                this._resetDirtyState(saved.board.name);
+            } else {
+                // Edits made while the copy was saved go to the new board.
+                this._savedBoardName = saved.board.name;
+                this._autosaveBlockedReason = null;
+                this._autosaveFailureNotified = false;
+                this._nameDirty = false;
+                this._syncDirtyState();
+                this._scheduleAutosave();
+            }
+
+            await this._loadBoardsList();
+
+            this.notification.add(
+                _t('Your version was saved as "%s".', saved.board.name),
+                { type: "success" }
+            );
+
+            return true;
+        } catch (error) {
+            if (created?.id) {
+                // Do not leave an empty copy behind when its save failed.
+                try {
+                    await this.orm.unlink("whiteboard.board", [created.id]);
+                } catch {
+                    // the user can still delete it from My Boards
+                }
+            }
+
+            this.state.saving = false;
+            this._setSaveStatus("error", _t("Save conflict"));
+            this.notification.add(
+                `${error?.data?.message || error?.message || _t("Could not save the copy.")} `
+                + _t("Your changes are still on screen."),
+                { type: "danger" }
+            );
+            return false;
+        }
+    }
+
+    async discardAndLoadLatest() {
+        const confirmed = window.confirm(
+            _t("Discard your unsaved changes and load the latest saved version?")
+        );
+
+        if (!confirmed || !this.state.boardId) {
+            return false;
+        }
+
+        this.state.loading = true;
+
+        try {
+            return await this._loadBoardFromServer(this.state.boardId);
+        } finally {
+            this.state.loading = false;
+        }
     }
 
     exportPNG() {
@@ -1343,8 +1510,7 @@ export class WhiteboardAction extends Component {
         } catch {
             this.notification.add(
                 (
-                    "Could not export the whiteboard "
-                    + "as a PNG image."
+                    _t("Could not export the whiteboard as a PNG image.")
                 ),
                 {
                     type: "danger",
@@ -1355,7 +1521,7 @@ export class WhiteboardAction extends Component {
 
     async createBoard() {
         if (this.state.dirty) {
-            const confirmed = window.confirm("You have unsaved changes. Create a new board and discard them?");
+            const confirmed = window.confirm(_t("You have unsaved changes. Create a new board and discard them?"));
             if (!confirmed) return;
         }
 
@@ -1365,7 +1531,7 @@ export class WhiteboardAction extends Component {
             const result = await this.orm.call(
                 "whiteboard.board",
                 "create_board",
-                ["Untitled Board"]
+                [_t("Untitled Board")]
             );
 
             if (result?.error) {
@@ -1382,8 +1548,7 @@ export class WhiteboardAction extends Component {
             if (!applied) {
                 this.notification.add(
                     (
-                        "The board was created, but it "
-                        + "could not be opened."
+                        _t("The board was created, but it could not be opened.")
                     ),
                     {
                         type: "warning",
@@ -1394,13 +1559,13 @@ export class WhiteboardAction extends Component {
             }
 
             this.notification.add(
-                "New whiteboard created.",
+                _t("New whiteboard created."),
                 {
                     type: "success",
                 }
             );
         } catch {
-            this.notification.add("Could not create whiteboard.", { type: "danger" });
+            this.notification.add(_t("Could not create whiteboard."), { type: "danger" });
         } finally {
             this.state.loading = false;
         }
@@ -1426,8 +1591,7 @@ export class WhiteboardAction extends Component {
         if (this.state.dirty) {
             const confirmed = window.confirm(
                 (
-                    "You have unsaved changes. "
-                    + "Switch boards and discard them?"
+                    _t("You have unsaved changes. Switch boards and discard them?")
                 )
             );
 
@@ -1470,7 +1634,7 @@ export class WhiteboardAction extends Component {
         const canvasHeight = this.canvas.getHeight();
 
         const canvasEl = this.canvas.upperCanvasEl;
-        const bodyEl = this.wrapRef.el?.parentElement;
+        const bodyEl = this.wrapRef()?.parentElement;
 
         if (!canvasEl || !bodyEl) {
             return {
@@ -1513,7 +1677,7 @@ export class WhiteboardAction extends Component {
         });
 
         if (!object) {
-            this.notification.add("Unsupported shape.", { type: "warning" });
+            this.notification.add(_t("Unsupported shape."), { type: "warning" });
             return;
         }
 
@@ -1592,7 +1756,7 @@ export class WhiteboardAction extends Component {
             left: point.x,
             top: point.y,
             color: this.state.color,
-            text: "New idea",
+            text: _t("New idea"),
         });
 
         this.canvas.add(node);
@@ -1614,7 +1778,7 @@ export class WhiteboardAction extends Component {
         const parentNode = this._getNodeFromTarget(this.canvas.getActiveObject());
 
         if (!parentNode || parentNode.wbType !== "mind_node") {
-            this.notification.add("Select a mind-map node first.", { type: "warning" });
+            this.notification.add(_t("Select a mind-map node first."), { type: "warning" });
             return;
         }
 
@@ -1626,7 +1790,7 @@ export class WhiteboardAction extends Component {
             left: parentCenter.x + 330,
             top: parentCenter.y,
             color: this.state.color,
-            text: "New idea",
+            text: _t("New idea"),
             parentNodeId: parentNode.wbId,
         });
 
@@ -1710,7 +1874,7 @@ export class WhiteboardAction extends Component {
         const node = this._getNodeFromTarget(this.canvas?.getActiveObject());
 
         if (!node) {
-            this.notification.add("Select a mind-map or flowchart node first.", { type: "warning" });
+            this.notification.add(_t("Select a mind-map or flowchart node first."), { type: "warning" });
             return;
         }
 
@@ -1734,13 +1898,13 @@ export class WhiteboardAction extends Component {
         if (!node) return;
 
         const currentText = node.wbText || this._getNodeText(node) || "";
-        const nextText = window.prompt("Node text", currentText);
+        const nextText = window.prompt(_t("Node text"), currentText);
 
         if (nextText === null) {
             return;
         }
 
-        const cleanText = nextText.trim() || "New idea";
+        const cleanText = nextText.trim() || _t("New idea");
 
         this._setNodeText(node, cleanText);
         this.canvas.setActiveObject(node);
@@ -1813,7 +1977,7 @@ export class WhiteboardAction extends Component {
             this.canvas.discardActiveObject();
             this.canvas.requestRenderAll();
 
-            this.notification.add("Click a shape, mind-map node, or flowchart node to start a connector.", {
+            this.notification.add(_t("Click a shape, mind-map node, or flowchart node to start a connector."), {
                 type: "warning",
             });
             return;
@@ -1824,7 +1988,7 @@ export class WhiteboardAction extends Component {
             this.canvas.setActiveObject(target);
             this.canvas.requestRenderAll();
 
-            this.notification.add("Source selected. Click the target object.", {
+            this.notification.add(_t("Source selected. Click the target object."), {
                 type: "info",
             });
             return;
@@ -1834,14 +1998,14 @@ export class WhiteboardAction extends Component {
 
         if (!source) {
             this.state.connectorFromNodeId = null;
-            this.notification.add("Source object was not found. Start connector again.", {
+            this.notification.add(_t("Source object was not found. Start connector again."), {
                 type: "warning",
             });
             return;
         }
 
         if (source.wbId === target.wbId) {
-            this.notification.add("Choose a different target object.", {
+            this.notification.add(_t("Choose a different target object."), {
                 type: "warning",
             });
             return;
@@ -1852,7 +2016,7 @@ export class WhiteboardAction extends Component {
         });
 
         if (!connector) {
-            this.notification.add("Could not create connector.", {
+            this.notification.add(_t("Could not create connector."), {
                 type: "warning",
             });
             return;
@@ -2050,7 +2214,7 @@ export class WhiteboardAction extends Component {
         const activeObject = this.canvas.getActiveObject();
 
         if (!activeObject) {
-            this.notification.add("Select an object to remove.", { type: "warning" });
+            this.notification.add(_t("Select an object to remove."), { type: "warning" });
             return;
         }
 
@@ -2177,8 +2341,8 @@ export class WhiteboardAction extends Component {
 
             this.notification.add(
                 append
-                    ? "Could not load more whiteboards."
-                    : "Could not refresh the whiteboard list.",
+                    ? _t("Could not load more whiteboards.")
+                    : _t("Could not refresh the whiteboard list."),
                 {
                     type: "danger",
                 }
@@ -2230,8 +2394,7 @@ export class WhiteboardAction extends Component {
             if (!this._isValidBoardPayload(result)) {
                 this.notification.add(
                     (
-                        "The server returned invalid "
-                        + "whiteboard data."
+                        _t("The server returned invalid whiteboard data.")
                     ),
                     {
                         type: "danger",
@@ -2254,7 +2417,7 @@ export class WhiteboardAction extends Component {
             return true;
         } catch {
             this.notification.add(
-                "Could not load whiteboard.",
+                _t("Could not load whiteboard."),
                 {
                     type: "danger",
                 }
@@ -2303,11 +2466,11 @@ export class WhiteboardAction extends Component {
             this._isLargeBoard(
                 incomingCanvasStats
             )
-                ? (
-                    "Loading large whiteboard "
-                    + `(${incomingCanvasStats.objects} objects)…`
+                ? _t(
+                    "Loading large whiteboard (%s objects)…",
+                    incomingCanvasStats.objects
                 )
-                : "Loading whiteboard…"
+                : _t("Loading whiteboard…")
         );
 
         await this._waitForRenderFrame();
@@ -2345,19 +2508,17 @@ export class WhiteboardAction extends Component {
             );
 
             this.state.loadingMessage = (
-                "Loading whiteboard…"
+                _t("Loading whiteboard…")
             );
 
             if (!restored) {
                 this.state.fatalError = (
-                    "The previous whiteboard could not be restored. "
-                    + "Reload the page before continuing."
+                    _t("The previous whiteboard could not be restored. Reload the page before continuing.")
                 );
 
                 this.notification.add(
                     (
-                        "The previous whiteboard could "
-                        + "not be restored."
+                        _t("The previous whiteboard could not be restored.")
                     ),
                     {
                         type: "danger",
@@ -2380,7 +2541,7 @@ export class WhiteboardAction extends Component {
         this.state.boardId = payload.id;
         this.state.boardName = (
             payload.name
-            || "Untitled Board"
+            || _t("Untitled Board")
         );
 
         this.state.boardRevision = (
@@ -2395,6 +2556,7 @@ export class WhiteboardAction extends Component {
         this._autosaveBlockedReason = null;
         this._autosaveFailureNotified = false;
         this.state.fatalError = "";
+        this.state.saveConflict = false;
 
         this._runWithoutHistory(() => {
             this._updateAllConnectors();
@@ -2409,7 +2571,7 @@ export class WhiteboardAction extends Component {
         this._resizeCanvas();
 
         this.state.loadingMessage = (
-            "Loading whiteboard…"
+            _t("Loading whiteboard…")
         );
 
         return true;
@@ -2471,8 +2633,7 @@ export class WhiteboardAction extends Component {
             if (!this._thumbnailFailureNotified) {
                 this.notification.add(
                     (
-                        "The board preview could not be generated. "
-                        + "The whiteboard content will still be saved."
+                        _t("The board preview could not be generated. The whiteboard content will still be saved.")
                     ),
                     {
                         type: "warning",
@@ -2564,6 +2725,10 @@ export class WhiteboardAction extends Component {
                         : "validation"
                 );
 
+                if (result.conflict) {
+                    this.state.saveConflict = true;
+                }
+
                 this.notification.add(
                     result.error,
                     {
@@ -2581,7 +2746,7 @@ export class WhiteboardAction extends Component {
                 this._autosaveBlockedReason = "validation";
 
                 this.notification.add(
-                    "The whiteboard save returned an invalid response.",
+                    _t("The whiteboard save returned an invalid response."),
                     {
                         type: "danger",
                     }
@@ -2600,7 +2765,7 @@ export class WhiteboardAction extends Component {
                 result.board.name
                 || saveSnapshot.boardName
                 || this._savedBoardName
-                || "Untitled Board"
+                || _t("Untitled Board")
             );
 
             this._savedBoardName = savedName;
@@ -2631,7 +2796,7 @@ export class WhiteboardAction extends Component {
 
             if (manual) {
                 this.notification.add(
-                    "Whiteboard saved.",
+                    _t("Whiteboard saved."),
                     {
                         type: "success",
                     }
@@ -2652,7 +2817,7 @@ export class WhiteboardAction extends Component {
 
                 const validationMessage = (
                     error?.data?.message
-                    || "The whiteboard could not be saved because some values are invalid."
+                    || _t("The whiteboard could not be saved because some values are invalid.")
                 );
 
                 this.notification.add(
@@ -2674,14 +2839,8 @@ export class WhiteboardAction extends Component {
             ) {
                 this.notification.add(
                     manual
-                        ? (
-                            "Could not save whiteboard. "
-                            + "Changes remain unsaved."
-                        )
-                        : (
-                            "Autosave failed. Changes remain unsaved; "
-                            + "retrying automatically."
-                        ),
+                        ? _t("Could not save whiteboard. Changes remain unsaved.")
+                        : _t("Autosave failed. Changes remain unsaved; retrying automatically."),
                     {
                         type: "danger",
                     }
@@ -2705,7 +2864,10 @@ export class WhiteboardAction extends Component {
                         : "saved"
                 );
             } else if (saveFailed) {
-                this._setSaveStatus("error");
+                this._setSaveStatus(
+                    "error",
+                    this.state.saveConflict ? _t("Save conflict") : null
+                );
             } else if (this.state.dirty) {
                 this._setSaveStatus("unsaved");
             }
@@ -2848,21 +3010,21 @@ export class WhiteboardAction extends Component {
 
         if (objectLimitExceeded && byteLimitExceeded) {
             return (
-                "Canvas limit reached. Remove some objects or simplify long drawings "
-                + "before adding more content."
+                _t("Canvas limit reached. Remove some objects or simplify long drawings before adding more content.")
             );
         }
 
         if (objectLimitExceeded) {
             return (
-                `Canvas contains more than ${CANVAS_MAX_OBJECTS} objects. `
-                + "Remove some objects before adding more."
+                _t(
+                    "Canvas contains more than %s objects. Remove some objects before adding more.",
+                    CANVAS_MAX_OBJECTS
+                )
             );
         }
 
         return (
-            "Canvas data is too complex. Remove some objects or simplify long "
-            + "freehand drawings before adding more."
+            _t("Canvas data is too complex. Remove some objects or simplify long freehand drawings before adding more.")
         );
     }
 
@@ -3159,8 +3321,7 @@ export class WhiteboardAction extends Component {
             if (notify) {
                 this.notification.add(
                     (
-                        "Saved board data is "
-                        + "not valid JSON."
+                        _t("Saved board data is not valid JSON.")
                     ),
                     {
                         type: "danger",
@@ -3200,8 +3361,7 @@ export class WhiteboardAction extends Component {
             if (notify) {
                 this.notification.add(
                     (
-                        "Could not render saved "
-                        + "whiteboard data."
+                        _t("Could not render saved whiteboard data.")
                     ),
                     {
                         type: "danger",

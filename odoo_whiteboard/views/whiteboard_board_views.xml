@@ -29,7 +29,7 @@
                         <field name="user_id" readonly="1"/>
                     </group>
                     <group>
-                        <field name="thumbnail" widget="image"/>
+                        <field name="thumbnail" widget="image" readonly="1"/>
                     </group>
                     <field name="data_json" invisible="1"/>
                 </sheet>
