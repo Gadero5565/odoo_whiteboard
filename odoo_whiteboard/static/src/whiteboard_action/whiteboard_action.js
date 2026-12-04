@@ -1,9 +1,18 @@
 /** @odoo-module **/
 
-import { Component, onMounted, onWillStart, onWillUnmount, useRef, useState } from "@odoo/owl";
+import {
+    Component,
+    onMounted,
+    onWillStart,
+    onWillUnmount,
+    proxy,
+    signal,
+    useProps,
+} from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { useSetupAction } from "@web/search/action_hook";
+import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 
 import {
     WHITEBOARD_OBJECT_PROPS,
@@ -40,19 +49,21 @@ const LARGE_BOARD_JSON_BYTES = 384 * 1024;
 const CANVAS_BACKGROUND_COLOR = "#ffffff";
 
 export class WhiteboardAction extends Component {
+    props = useProps(standardActionServiceProps);
+
     setup() {
         this.orm = useService("orm");
         this.notification = useService("notification");
 
-        this.canvasRef = useRef("canvas");
-        this.wrapRef = useRef("wrap");
+        this.canvasRef = signal.ref();
+        this.wrapRef = signal.ref();
 
         const rawBoardId = this.props.action?.params?.board_id;
         const parsedBoardId = rawBoardId ? parseInt(rawBoardId, 10) : null;
 
         this.initialBoardId = Number.isFinite(parsedBoardId) ? parsedBoardId : null;
 
-        this.state = useState({
+        this.state = proxy({
             loading: true,
             loadingMessage: "Loading whiteboard…",
             fatalError: "",
@@ -428,7 +439,7 @@ export class WhiteboardAction extends Component {
             return false;
         }
 
-        const canvasEl = this.canvasRef.el;
+        const canvasEl = this.canvasRef();
 
         this.canvas = new fabric.Canvas(canvasEl, {
             backgroundColor: CANVAS_BACKGROUND_COLOR,
@@ -536,10 +547,10 @@ export class WhiteboardAction extends Component {
     }
 
     _resizeCanvas() {
-        if (!this.canvas || !this.wrapRef.el) return;
+        if (!this.canvas || !this.wrapRef()) return;
 
-        const rect = this.wrapRef.el.getBoundingClientRect();
-        const style = window.getComputedStyle(this.wrapRef.el);
+        const rect = this.wrapRef().getBoundingClientRect();
+        const style = window.getComputedStyle(this.wrapRef());
 
         const paddingX =
             parseFloat(style.paddingLeft || "0") +
@@ -1470,7 +1481,7 @@ export class WhiteboardAction extends Component {
         const canvasHeight = this.canvas.getHeight();
 
         const canvasEl = this.canvas.upperCanvasEl;
-        const bodyEl = this.wrapRef.el?.parentElement;
+        const bodyEl = this.wrapRef()?.parentElement;
 
         if (!canvasEl || !bodyEl) {
             return {

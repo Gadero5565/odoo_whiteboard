@@ -10,22 +10,22 @@ export const WHITEBOARD_TEMPLATES = [
     {
         code: "mind_map",
         name: "Mind Map",
-        icon: "fa-sitemap",
+        icon: "account_tree",
     },
     {
         code: "project_plan",
         name: "Project Plan",
-        icon: "fa-tasks",
+        icon: "checklist",
     },
     {
         code: "basic_flowchart",
         name: "Flowchart",
-        icon: "fa-share-alt",
+        icon: "share",
     },
     {
         code: "project_workflow",
         name: "Workflow",
-        icon: "fa-random",
+        icon: "shuffle",
     },
 ];
 
