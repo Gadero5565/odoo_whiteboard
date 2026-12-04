@@ -8,7 +8,7 @@
                 <button type="button"
                         t-attf-class="o_whiteboard_sidebar_handle #{this.state.sidebarOpen ? 'is-open' : ''}"
                         t-on-click="this.toggleSidebar"
-                        t-att-title="this.state.sidebarOpen ? 'Hide tools' : 'Show tools'"
+                        t-att-title="this.state.sidebarOpen ? this.labels.hideTools : this.labels.showTools"
                         t-att-aria-expanded="this.state.sidebarOpen ? 'true' : 'false'"
                         aria-controls="whiteboard-tools-panel">
                     <i class="oi" t-attf-data-icon="#{this.state.sidebarOpen ? 'chevron_left' : 'tune'}"/>
@@ -81,7 +81,7 @@
                                         class="o_wb_button o_wb_button_primary o_wb_button_full"
                                         t-on-click="this.createBoard"
                                         t-att-disabled="this.state.loading or this.state.saving"
-                                        t-att-title="'New board'">
+                                        title="New board">
                                     <i class="oi" data-icon="add"/>
                                     <span>New board</span>
                                 </button>
@@ -183,7 +183,7 @@
                                 <button type="button"
                                         class="o_wb_button o_wb_button_tool"
                                         t-on-click="this.insertMindMapTemplate"
-                                        t-att-title="'Insert simple mind map template'">
+                                        title="Insert simple mind map template">
                                     <i class="oi" data-icon="account_tree"/>
                                     <span>Mind Map</span>
                                 </button>
@@ -191,7 +191,7 @@
                                 <button type="button"
                                         class="o_wb_button o_wb_button_tool"
                                         t-on-click="this.insertProjectPlanTemplate"
-                                        t-att-title="'Insert project plan template'">
+                                        title="Insert project plan template">
                                     <i class="oi" data-icon="checklist"/>
                                     <span>Project</span>
                                 </button>
@@ -199,7 +199,7 @@
                                 <button type="button"
                                         class="o_wb_button o_wb_button_tool"
                                         t-on-click="this.insertBasicFlowchartTemplate"
-                                        t-att-title="'Insert basic flowchart template'">
+                                        title="Insert basic flowchart template">
                                     <i class="oi oi-filled" data-icon="share"/>
                                     <span>Flowchart</span>
                                 </button>
@@ -207,7 +207,7 @@
                                 <button type="button"
                                         class="o_wb_button o_wb_button_tool"
                                         t-on-click="this.insertProjectWorkflowTemplate"
-                                        t-att-title="'Insert project workflow template'">
+                                        title="Insert project workflow template">
                                     <i class="oi" data-icon="shuffle"/>
                                     <span>Workflow</span>
                                 </button>
@@ -224,7 +224,7 @@
                                 <button type="button"
                                         t-attf-class="o_wb_button o_wb_button_tool #{this.state.mode === 'select' ? 'is-active' : ''}"
                                         t-on-click="this.setSelect"
-                                        t-att-title="'Select / move objects'"
+                                        title="Select / move objects"
                                         t-att-aria-pressed="this.state.mode === 'select' ? 'true' : 'false'">
                                     <i class="oi oi-filled" data-icon="arrow_selector_tool"/>
                                     <span>Select</span>
@@ -233,7 +233,7 @@
                                 <button type="button"
                                         t-attf-class="o_wb_button o_wb_button_tool #{this.state.mode === 'pen' ? 'is-active' : ''}"
                                         t-on-click="this.setPen"
-                                        t-att-title="'Pen'"
+                                        title="Pen"
                                         t-att-aria-pressed="this.state.mode === 'pen' ? 'true' : 'false'">
                                     <i class="oi oi-filled" data-icon="edit"/>
                                     <span>Pen</span>
@@ -242,7 +242,7 @@
                                 <button type="button"
                                         t-attf-class="o_wb_button o_wb_button_tool #{this.state.mode === 'eraser' ? 'is-active' : ''}"
                                         t-on-click="this.setEraser"
-                                        t-att-title="'Erase whole objects and paths'"
+                                        title="Erase whole objects and paths"
                                         t-att-aria-pressed="this.state.mode === 'eraser' ? 'true' : 'false'">
                                     <i class="oi" data-icon="ink_eraser"/>
                                     <span>Eraser</span>
@@ -251,7 +251,7 @@
                                 <button type="button"
                                         t-attf-class="o_wb_button o_wb_button_tool #{this.state.mode === 'text' ? 'is-active' : ''}"
                                         t-on-click="this.addText"
-                                        t-att-title="'Add text'"
+                                        title="Add text"
                                         t-att-aria-pressed="this.state.mode === 'text' ? 'true' : 'false'">
                                     <i class="oi" data-icon="font_download"/>
                                     <span>Text</span>
@@ -274,7 +274,7 @@
                                 <button type="button"
                                         class="o_wb_icon_button"
                                         t-on-click="this.addRectangle"
-                                        t-att-title="'Add rectangle'"
+                                        title="Add rectangle"
                                         aria-label="Add rectangle">
                                     <i class="oi" data-icon="square"/>
                                 </button>
@@ -282,7 +282,7 @@
                                 <button type="button"
                                         class="o_wb_icon_button"
                                         t-on-click="this.addCircle"
-                                        t-att-title="'Add circle'"
+                                        title="Add circle"
                                         aria-label="Add circle">
                                     <i class="oi" data-icon="circle"/>
                                 </button>
@@ -290,7 +290,7 @@
                                 <button type="button"
                                         class="o_wb_icon_button"
                                         t-on-click="this.addDiamond"
-                                        t-att-title="'Add diamond'"
+                                        title="Add diamond"
                                         aria-label="Add diamond">
                                     <i class="oi" data-icon="diamond"/>
                                 </button>
@@ -298,7 +298,7 @@
                                 <button type="button"
                                         class="o_wb_icon_button"
                                         t-on-click="this.addLine"
-                                        t-att-title="'Add line'"
+                                        title="Add line"
                                         aria-label="Add line">
                                     <i class="oi" data-icon="remove"/>
                                 </button>
@@ -306,7 +306,7 @@
                                 <button type="button"
                                         class="o_wb_icon_button"
                                         t-on-click="this.addArrow"
-                                        t-att-title="'Add arrow'"
+                                        title="Add arrow"
                                         aria-label="Add arrow">
                                     <i class="oi" data-icon="east"/>
                                 </button>
@@ -324,7 +324,7 @@
                                         t-attf-class="o_wb_button o_wb_button_tool o_wb_button_full #{this.state.mode === 'connector' ? 'is-active' : ''}"
                                         t-on-click="this.setConnectorMode"
                                         t-att-aria-pressed="this.state.mode === 'connector' ? 'true' : 'false'"
-                                        t-att-title="'Connect two objects'">
+                                        title="Connect two objects">
                                     <i class="oi" data-icon="link"/>
                                     <span>Connector</span>
                                 </button>
@@ -350,7 +350,7 @@
                                 <button type="button"
                                         class="o_wb_button o_wb_button_tool"
                                         t-on-click="this.addFlowTerminator"
-                                        t-att-title="'Add start / end node'">
+                                        title="Add start / end node">
                                     <i class="oi" data-icon="circle"/>
                                     <span>Start</span>
                                 </button>
@@ -358,7 +358,7 @@
                                 <button type="button"
                                         class="o_wb_button o_wb_button_tool"
                                         t-on-click="this.addFlowProcess"
-                                        t-att-title="'Add process node'">
+                                        title="Add process node">
                                     <i class="oi" data-icon="square"/>
                                     <span>Process</span>
                                 </button>
@@ -366,7 +366,7 @@
                                 <button type="button"
                                         class="o_wb_button o_wb_button_tool"
                                         t-on-click="this.addFlowDecision"
-                                        t-att-title="'Add decision node'">
+                                        title="Add decision node">
                                     <i class="oi" data-icon="diamond"/>
                                     <span>Decision</span>
                                 </button>
@@ -374,7 +374,7 @@
                                 <button type="button"
                                         class="o_wb_button o_wb_button_tool"
                                         t-on-click="this.addFlowData"
-                                        t-att-title="'Add data node'">
+                                        title="Add data node">
                                     <i class="oi" data-icon="description"/>
                                     <span>Data</span>
                                 </button>
@@ -382,7 +382,7 @@
                                 <button type="button"
                                         class="o_wb_button o_wb_button_tool o_wb_button_full_span"
                                         t-on-click="this.editSelectedNode"
-                                        t-att-title="'Edit selected node'">
+                                        title="Edit selected node">
                                     <i class="oi" data-icon="text_fields"/>
                                     <span>Edit node</span>
                                 </button>
@@ -399,7 +399,7 @@
                                 <button type="button"
                                         class="o_wb_button o_wb_button_tool"
                                         t-on-click="this.addMindNode"
-                                        t-att-title="'Add mind-map node'">
+                                        title="Add mind-map node">
                                     <i class="oi" data-icon="account_tree"/>
                                     <span>Node</span>
                                 </button>
@@ -407,7 +407,7 @@
                                 <button type="button"
                                         class="o_wb_button o_wb_button_tool"
                                         t-on-click="this.addMindChild"
-                                        t-att-title="'Add child node to selected mind-map node'">
+                                        title="Add child node to selected mind-map node">
                                     <i class="oi" data-icon="add_box"/>
                                     <span>Child</span>
                                 </button>
@@ -415,7 +415,7 @@
                                 <button type="button"
                                         class="o_wb_button o_wb_button_tool o_wb_button_full_span"
                                         t-on-click="this.editSelectedNode"
-                                        t-att-title="'Edit selected mind-map node'">
+                                        title="Edit selected mind-map node">
                                     <i class="oi" data-icon="text_fields"/>
                                     <span>Edit node</span>
                                 </button>
@@ -433,7 +433,7 @@
                                         class="o_wb_button o_wb_button_tool"
                                         t-on-click="this.undo"
                                         t-att-disabled="this.state.loading or !this.state.canUndo"
-                                        t-att-title="this.state.canUndo ? 'Undo' : 'Nothing to undo'"
+                                        t-att-title="this.state.canUndo ? this.labels.undo : this.labels.nothingToUndo"
                                         aria-keyshortcuts="Control+Z Meta+Z">
                                     <i class="oi" data-icon="undo"/>
                                     <span>Undo</span>
@@ -443,7 +443,7 @@
                                         class="o_wb_button o_wb_button_tool"
                                         t-on-click="this.redo"
                                         t-att-disabled="this.state.loading or !this.state.canRedo"
-                                        t-att-title="this.state.canRedo ? 'Redo' : 'Nothing to redo'"
+                                        t-att-title="this.state.canRedo ? this.labels.redo : this.labels.nothingToRedo"
                                         aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z Control+Y Meta+Y">
                                     <i class="oi" data-icon="redo"/>
                                     <span>Redo</span>
@@ -452,7 +452,7 @@
                                 <button type="button"
                                         class="o_wb_button o_wb_button_tool o_wb_button_danger"
                                         t-on-click="this.deleteSelectedObjects"
-                                        t-att-title="'Remove selected object'"
+                                        title="Remove selected object"
                                         aria-keyshortcuts="Delete Backspace">
                                     <i class="oi" data-icon="delete"/>
                                     <span>Remove</span>
@@ -461,7 +461,7 @@
                                 <button type="button"
                                         class="o_wb_button o_wb_button_tool o_wb_button_danger"
                                         t-on-click="this.clearCanvas"
-                                        t-att-title="'Clear board'">
+                                        title="Clear board">
                                     <i class="oi oi-filled" data-icon="delete"/>
                                     <span>Clear all</span>
                                 </button>
@@ -470,7 +470,7 @@
                                         class="o_wb_button o_wb_button_primary"
                                         t-on-click="this.save"
                                         t-att-disabled="this.state.loading or this.state.saving or !this.state.dirty"
-                                        t-att-title="this.state.dirty ? 'Save changes' : 'All changes saved'"
+                                        t-att-title="this.state.dirty ? this.labels.saveChanges : this.labels.allChangesSaved"
                                         aria-keyshortcuts="Control+S Meta+S">
                                     <i t-if="this.state.saving"
                                        class="oi oi-spin" data-icon="progress_activity"/>
@@ -497,7 +497,7 @@
                                 <button type="button"
                                         class="o_wb_button o_wb_button_tool"
                                         t-on-click="this.exportPNG"
-                                        t-att-title="'Export PNG'">
+                                        title="Export PNG">
                                     <i class="oi" data-icon="download"/>
                                     <span>Export</span>
                                 </button>

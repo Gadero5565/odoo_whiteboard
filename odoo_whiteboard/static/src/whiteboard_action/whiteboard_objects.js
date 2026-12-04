@@ -1,5 +1,7 @@
 /** @odoo-module **/
 
+import { _t } from "@web/core/l10n/translation";
+
 export const WHITEBOARD_OBJECT_PROPS = [
     "wbId",
     "wbType",
@@ -305,7 +307,7 @@ export function createWhiteboardMindNode(fabric, options = {}) {
         left = 160,
         top = 120,
         color = "#111111",
-        text = "New idea",
+        text = _t("New idea"),
         parentNodeId = null,
     } = options;
 
@@ -373,15 +375,15 @@ export function createWhiteboardMindNode(fabric, options = {}) {
 function getFlowNodeDefaultText(nodeType) {
     switch (nodeType) {
         case "terminator":
-            return "Start / End";
+            return _t("Start / End");
         case "process":
-            return "Process";
+            return _t("Process");
         case "decision":
-            return "Decision";
+            return _t("Decision");
         case "data":
-            return "Data";
+            return _t("Data");
         default:
-            return "Flow node";
+            return _t("Flow node");
     }
 }
 

@@ -36,6 +36,12 @@ ODOO_MAJOR.MODULE_MAJOR.MODULE_MINOR.PATCH
 
 - Save-conflict panel: save the local version as a new board, export it as
   PNG, or discard it and load the latest version after confirmation.
+- Spanish translation (`i18n/es.po`).
+
+### Changed (translations)
+
+- Status texts, notifications, confirmations, tooltips and template contents
+  in the client action are now translatable (`_t()` and static attributes).
 
 ## [19.0.1.0.3] - 2026-09-01
 
