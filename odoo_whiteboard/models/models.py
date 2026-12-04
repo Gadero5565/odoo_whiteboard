@@ -213,8 +213,7 @@ class WhiteboardBoard(models.Model):
         )
 
         if changes_saved_content:
-            self.check_access_rights("write")
-            self.check_access_rule("write")
+            self.check_access("write")
 
         if "name" in vals:
             vals["name"] = self._validated_board_name(
@@ -1465,8 +1464,7 @@ class WhiteboardBoard(models.Model):
         Open this board in the whiteboard client action.
         """
         self.ensure_one()
-        self.check_access_rights("read")
-        self.check_access_rule("read")
+        self.check_access("read")
 
         return {
             "type": "ir.actions.client",
