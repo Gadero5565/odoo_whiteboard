@@ -6,6 +6,7 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 from PIL import JpegImagePlugin, PngImagePlugin, WebPImagePlugin  # noqa: F401 -- register supported decoders under Odoo restricted initialization
 import base64
 import hashlib
+import psycopg2
 from io import BytesIO
 import json
 import math
@@ -241,6 +242,9 @@ class WhiteboardBoard(models.Model):
         vals.pop("company_id", None)
         vals.pop("revision", None)
         vals.pop("name_key", None)
+
+        # Companion addons may restrict which fields a user may change.
+        self._check_board_write_fields(vals)
 
         saved_content_fields = {
             "name",
@@ -568,6 +572,34 @@ class WhiteboardBoard(models.Model):
             limit=1,
         )
 
+    def _board_permissions(self, board):
+        """
+        Return what the current user may do with an accessible board.
+
+        Standalone boards are only accessible to their owner. Companion
+        addons that share boards override this to describe other roles.
+        """
+        board.ensure_one()
+        is_owner = board.user_id.id == self.env.uid
+
+        return {
+            "is_owner": is_owner,
+            "can_write": is_owner,
+            "can_rename": is_owner,
+            "can_manage": is_owner,
+            "uses_lock": False,
+        }
+
+    def _check_board_write_fields(self, vals):
+        """
+        Validate which fields the current user may write on these boards.
+
+        The standalone module has no restriction beyond access rules.
+        Companion addons may raise AccessError for fields a role must not
+        change.
+        """
+        return None
+
     def _board_payload(self, board):
         board.ensure_one()
 
@@ -576,6 +608,7 @@ class WhiteboardBoard(models.Model):
             "name": board.name,
             "data_json": board.data_json or False,
             "revision": board.revision,
+            "permissions": self._board_permissions(board),
             "write_date": (
                 fields.Datetime.to_string(board.write_date)
                 if board.write_date
@@ -1479,6 +1512,56 @@ class WhiteboardBoard(models.Model):
             return {"error": _("Board not found or access denied.")}
 
         return self._board_payload(board)
+
+    @api.model
+    def duplicate_board(self, board_id):
+        """
+        Copy a board the current user can read into a new private board
+        owned by the current user.
+        """
+        board = self._get_accessible_board(board_id, access_mode="read")
+
+        if not board:
+            return {"error": _("Board not found or access denied.")}
+
+        base_name = " ".join((board.name or "").split()) or _("Untitled Board")
+        suffixes = [
+            _(" (copy)"),
+            _(" (copy %s)") % fields.Datetime.to_string(fields.Datetime.now()),
+        ]
+        last_error = _("Could not duplicate the board.")
+
+        for suffix in suffixes:
+            name = (
+                base_name[:max(0, MAX_BOARD_NAME_LENGTH - len(suffix))].rstrip()
+                + suffix
+            )
+            if self.sudo().search_count([
+                ("user_id", "=", self.env.uid),
+                ("company_id", "=", self.env.company.id),
+                ("active", "=", True),
+                ("name_key", "=", canonical_name(name)),
+            ], limit=1):
+                last_error = _("You already have a board with this name.")
+                continue
+
+            try:
+                with self.env.cr.savepoint():
+                    copy = self.create({
+                        "name": name,
+                        "data_json": board.data_json or False,
+                    })
+                    copy.flush_recordset()
+            except ValidationError as error:
+                last_error = error.args[0] if error.args else last_error
+                continue
+            except psycopg2.IntegrityError:
+                last_error = _("You already have a board with this name.")
+                continue
+
+            return self._board_payload(copy)
+
+        return {"error": last_error}
 
     @api.model
     def save_my_board(

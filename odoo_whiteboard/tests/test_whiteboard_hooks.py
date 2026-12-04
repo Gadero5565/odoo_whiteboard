@@ -1,0 +1,104 @@
+import json
+from unittest.mock import patch
+
+from odoo.exceptions import AccessError
+from odoo.fields import Command
+from odoo.tests.common import TransactionCase, tagged
+
+from ..models.models import MAX_BOARD_NAME_LENGTH
+
+
+@tagged("post_install", "-at_install")
+class TestWhiteboardHooks(TransactionCase):
+    """Generic extension points used by companion addons."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        company = cls.env.company
+        group_user = cls.env.ref("base.group_user")
+        Users = cls.env["res.users"].with_context(no_reset_password=True)
+        cls.user_a = Users.create({
+            "name": "Hooks User A",
+            "login": "whiteboard_hooks_a",
+            "email": "hooks-a@example.invalid",
+            "company_id": company.id,
+            "company_ids": [Command.set([company.id])],
+            "group_ids": [Command.set([group_user.id])],
+        })
+        cls.user_b = Users.create({
+            "name": "Hooks User B",
+            "login": "whiteboard_hooks_b",
+            "email": "hooks-b@example.invalid",
+            "company_id": company.id,
+            "company_ids": [Command.set([company.id])],
+            "group_ids": [Command.set([group_user.id])],
+        })
+        cls.payload = json.dumps({
+            "version": "5.3.0",
+            "objects": [{"type": "rect", "left": 1, "top": 1, "width": 5, "height": 5}],
+        })
+
+    def _board(self, user, name):
+        Board = self.env["whiteboard.board"].with_user(user)
+        created = Board.create_board(name)
+        saved = Board.save_my_board(created["id"], self.payload, None, name, created["revision"])
+        self.assertTrue(saved.get("ok"), saved)
+        return Board.browse(created["id"])
+
+    def test_payload_has_owner_permissions(self):
+        board = self._board(self.user_a, "Permissions board")
+        data = self.env["whiteboard.board"].with_user(self.user_a).get_board_data(board.id)
+        self.assertEqual(data["permissions"], {
+            "is_owner": True,
+            "can_write": True,
+            "can_rename": True,
+            "can_manage": True,
+            "uses_lock": False,
+        })
+
+    def test_write_calls_field_check(self):
+        board = self._board(self.user_a, "Field check board")
+        Board = type(self.env["whiteboard.board"])
+        with patch.object(Board, "_check_board_write_fields", side_effect=AccessError("blocked")):
+            with self.assertRaises(AccessError):
+                board.with_context(
+                    whiteboard_expected_revision=board.revision,
+                ).write({"data_json": self.payload})
+
+    def test_duplicate_own_board(self):
+        board = self._board(self.user_a, "Original")
+        Board = self.env["whiteboard.board"].with_user(self.user_a)
+        result = Board.duplicate_board(board.id)
+        self.assertNotIn("error", result)
+        copy = Board.browse(result["id"])
+        self.assertNotEqual(copy.id, board.id)
+        self.assertEqual(copy.name, "Original (copy)")
+        self.assertEqual(json.loads(copy.data_json), json.loads(board.data_json))
+        self.assertEqual(copy.user_id, self.user_a)
+        self.assertEqual(result["permissions"]["is_owner"], True)
+
+    def test_duplicate_twice_gets_unique_name(self):
+        board = self._board(self.user_a, "Twice")
+        Board = self.env["whiteboard.board"].with_user(self.user_a)
+        first = Board.duplicate_board(board.id)
+        second = Board.duplicate_board(board.id)
+        self.assertNotIn("error", second)
+        self.assertNotEqual(first["name"], second["name"])
+        self.assertTrue(second["name"].startswith("Twice (copy"))
+
+    def test_duplicate_long_name_fits(self):
+        long_name = "L" * (MAX_BOARD_NAME_LENGTH - 2)
+        board = self._board(self.user_a, long_name)
+        result = self.env["whiteboard.board"].with_user(self.user_a).duplicate_board(board.id)
+        self.assertNotIn("error", result)
+        self.assertLessEqual(len(result["name"]), MAX_BOARD_NAME_LENGTH)
+        self.assertTrue(result["name"].endswith("(copy)"))
+
+    def test_duplicate_other_users_board_denied(self):
+        board = self._board(self.user_a, "Private")
+        Board = self.env["whiteboard.board"].with_user(self.user_b)
+        before = Board.search_count([("user_id", "=", self.user_b.id)])
+        result = Board.duplicate_board(board.id)
+        self.assertIn("error", result)
+        self.assertEqual(Board.search_count([("user_id", "=", self.user_b.id)]), before)
