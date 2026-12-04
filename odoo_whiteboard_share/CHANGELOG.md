@@ -11,3 +11,8 @@
 - Edit turn on shared boards: one editor at a time, 2 s grace after a save,
   30 s expiry, 3 s polling.
 - Spanish translation (`i18n/es.po`).
+
+### Security
+
+- A membership cannot be moved to another board (it would grant access to a
+  board its owner does not own).

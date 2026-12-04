@@ -70,7 +70,7 @@ Only one person edits a shared board at a time:
   --stop-after-init --log-level=test
 ```
 
-Verified on Odoo 20 on a fresh database: `0 failed, 0 error(s) of 136 tests`
+Verified on Odoo 20 on a fresh database: `0 failed, 0 error(s) of 138 tests`
 (both modules). The client was browser-tested for viewer read-only (no save
 request is sent), editor rename lock, duplicating, revocation with an open tab,
 the green and amber turn borders, and two users starting at the same time.
