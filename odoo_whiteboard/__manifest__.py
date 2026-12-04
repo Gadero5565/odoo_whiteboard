@@ -1,6 +1,6 @@
 {
     "name": "Whiteboard",
-    "version": "19.0.1.0.3",
+    "version": "20.0.1.0.0",
     "category": "Tools",
     "summary": (
         "Secure multi-board whiteboard for drawing, "
@@ -20,8 +20,8 @@
     responsive layouts, RTL support, optimistic concurrency protection,
     board-data validation, and duplicate board-name protection.
 
-    This package is built for Odoo 19.
-    Whiteboard is also maintained for Odoo 17 and Odoo 18.
+    This package is built for Odoo 20.
+    Whiteboard is also maintained for Odoo 17, Odoo 18, and Odoo 19.
     """,
     "author": "Gadeer Mahmoud",
     "license": "LGPL-3",
@@ -31,10 +31,12 @@
     "depends": [
         "web",
     ],
+    "external_dependencies": {
+        "python": ["pillow"],
+    },
 
     "data": [
-        "security/ir.model.access.csv",
-        "security/whiteboard_rules.xml",
+        "security/ir.access.csv",
         "views/whiteboard_board_views.xml",
         "views/whiteboard_action.xml",
     ],
