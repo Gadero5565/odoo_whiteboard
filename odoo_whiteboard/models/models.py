@@ -1,7 +1,7 @@
 from odoo import api, fields, models, _
 from .schema import canonical_name, DEFINITION, verify_name_schema
 from .attachment_guard import scope, digest_thumbnail
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
 from PIL import Image, ImageOps, UnidentifiedImageError
 from PIL import JpegImagePlugin, PngImagePlugin, WebPImagePlugin  # noqa: F401 -- register supported decoders under Odoo restricted initialization
 import base64
@@ -1699,6 +1699,21 @@ class WhiteboardBoard(models.Model):
 
         if thumb_result:
             vals["thumbnail"] = thumb_result
+
+        # Saves write through the validated internal method below, so apply
+        # the per-role field check here too (revision is server-controlled).
+        try:
+            board._check_board_write_fields({
+                key: value
+                for key, value in vals.items()
+                if key != "revision"
+            })
+        except AccessError as error:
+            return {
+                "error": error.args[0] if error.args else _(
+                    "Board not found or access denied."
+                ),
+            }
 
         # Use the validated internal write method so revision is increased
         # exactly once.

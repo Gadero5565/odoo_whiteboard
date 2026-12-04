@@ -2,3 +2,5 @@ id,name,model_id,group_id/id,operation,domain
 access_whiteboard_member_owner,Whiteboard members: board owner manages,whiteboard.board.member,base.group_user,crud,"[('board_id.user_id', '=', user.id)]"
 access_whiteboard_member_self,Whiteboard members: own membership,whiteboard.board.member,base.group_user,r,"[('user_id', '=', user.id)]"
 access_whiteboard_member_company,Whiteboard members: active companies only,whiteboard.board.member,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_whiteboard_board_member_read,Whiteboard boards: shared with me,whiteboard.board,base.group_user,r,"[('member_ids.user_id', '=', user.id)]"
+access_whiteboard_board_member_write,Whiteboard boards: shared with me as editor,whiteboard.board,base.group_user,u,"[('member_ids', 'any', [('user_id', '=', user.id), ('role', '=', 'editor')])]"
