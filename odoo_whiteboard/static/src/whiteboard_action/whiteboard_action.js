@@ -1322,15 +1322,17 @@ export class WhiteboardAction extends Component {
         // Snapshot what is being saved: edits made while the copy is being
         // created must stay "unsaved" and be autosaved to the new board.
         const dataJson = this._getCanvasJSON();
+        // The name input is disabled while saving, so only canvas edits can
+        // happen meanwhile.
         const canvasChangeVersion = this._canvasChangeVersion;
-        const nameChangeVersion = this._nameChangeVersion;
         const baseName = (
-            this.state.boardName
-            || this._savedBoardName
+            (this.state.boardName || "").trim()
+            || (this._savedBoardName || "").trim()
             || "Untitled Board"
-        ).trim();
+        );
+        // Truncate by code points so a surrogate pair is never split.
         const copyName = (suffix) => (
-            `${baseName.slice(0, BOARD_NAME_MAX_LENGTH - suffix.length).trimEnd()}${suffix}`
+            `${Array.from(baseName).slice(0, BOARD_NAME_MAX_LENGTH - suffix.length).join("").trimEnd()}${suffix}`
         );
 
         this.state.saving = true;
@@ -1388,27 +1390,19 @@ export class WhiteboardAction extends Component {
 
             this.state.boardId = saved.board.id;
             this.state.boardRevision = saved.board.revision;
+            this.state.boardName = saved.board.name;
             this.state.saveConflict = false;
             this.state.saving = false;
-            this._autosaveBlockedReason = null;
-            this._autosaveFailureNotified = false;
-            this._savedBoardName = saved.board.name;
 
-            const nameEditedMeanwhile = this._nameChangeVersion !== nameChangeVersion;
-            const canvasEditedMeanwhile = this._canvasChangeVersion !== canvasChangeVersion;
-
-            if (!nameEditedMeanwhile) {
-                this.state.boardName = saved.board.name;
-            }
-
-            if (!nameEditedMeanwhile && !canvasEditedMeanwhile) {
+            if (this._canvasChangeVersion === canvasChangeVersion) {
                 this._resetDirtyState(saved.board.name);
             } else {
-                this._canvasDirty = canvasEditedMeanwhile;
-                this._nameDirty = nameEditedMeanwhile
-                    && this.state.boardName !== saved.board.name;
+                // Edits made while the copy was saved go to the new board.
+                this._savedBoardName = saved.board.name;
+                this._autosaveBlockedReason = null;
+                this._autosaveFailureNotified = false;
+                this._nameDirty = false;
                 this._syncDirtyState();
-                this._setSaveStatus("unsaved");
                 this._scheduleAutosave();
             }
 
@@ -1438,8 +1432,6 @@ export class WhiteboardAction extends Component {
                 { type: "danger" }
             );
             return false;
-        } finally {
-            this.state.saving = false;
         }
     }
 
