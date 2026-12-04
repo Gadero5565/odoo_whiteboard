@@ -159,3 +159,21 @@ class TestShareAccess(ShareCase):
                 self.assertEqual(copy.user_id, user)
                 self.assertFalse(copy.member_ids)
                 self.assertEqual(result["permissions"], OWNER_PERSONAL)
+
+    # -- archiving --------------------------------------------------------
+
+    def test_archived_shared_board_hidden_from_members(self):
+        self.board.with_user(self.owner).write({"active": False})
+        for user in (self.editor, self.viewer):
+            with self.subTest(user=user.login):
+                Board = self.Board(user)
+                self.assertIs(Board.get_board_data(self.board.id).get("access_denied"), True)
+                self.assertIs(Board.get_board_status(self.board.id).get("access_denied"), True)
+                self.assertNotIn(
+                    self.board.id,
+                    [r["id"] for r in Board.with_context(active_test=False).search_read([], ["id"])],
+                )
+        saved = self.Board(self.editor).save_my_board(
+            self.board.id, self.payload, None, "Shared board", self.board.revision,
+        )
+        self.assertIs(saved.get("access_denied"), True)
