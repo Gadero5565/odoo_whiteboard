@@ -1,6 +1,7 @@
 import psycopg2
 
 from odoo.exceptions import AccessError, ValidationError
+from odoo.fields import Command
 from odoo.tests.common import tagged
 from odoo.tools import mute_logger
 
@@ -54,3 +55,31 @@ class TestShareMembers(ShareCase):
     def test_member_reads_own_membership(self):
         member = self.add_member(self.viewer, "viewer")
         self.assertEqual(member.with_user(self.viewer).read(["role"])[0]["role"], "viewer")
+
+    def _victim_board(self):
+        created = self.Board(self.stranger).create_board("Stranger private board")
+        return self.env["whiteboard.board"].browse(created["id"])
+
+    def test_owner_cannot_move_membership_to_another_board(self):
+        victim = self._victim_board()
+        member = self.add_member(self.viewer, "viewer")
+        with self.assertRaises(AccessError):
+            member.with_user(self.owner).write({
+                "board_id": victim.id,
+                "user_id": self.owner.id,
+                "role": "editor",
+            })
+        self.assertFalse(victim.sudo().member_ids)
+        self.assertIn("error", self.Board(self.owner).get_board_data(victim.id))
+
+    def test_owner_cannot_move_membership_through_board_write(self):
+        victim = self._victim_board()
+        member = self.add_member(self.viewer, "viewer")
+        with self.assertRaises(AccessError):
+            self.board.with_user(self.owner).write({
+                "member_ids": [Command.update(member.id, {
+                    "board_id": victim.id,
+                    "user_id": self.owner.id,
+                })],
+            })
+        self.assertFalse(victim.sudo().member_ids)

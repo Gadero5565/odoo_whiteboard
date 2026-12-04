@@ -1,5 +1,5 @@
 from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
 
 
 class WhiteboardBoardMember(models.Model):
@@ -35,6 +35,21 @@ class WhiteboardBoardMember(models.Model):
         "(board_id, user_id)",
         "This user already has access to the board.",
     )
+
+    def write(self, vals):
+        # ir.access is checked before the write only: moving a row of one's
+        # own board to another board would grant access to that board.
+        if (
+            "board_id" in vals
+            and not self.env.su
+            and any(member.board_id.id != vals["board_id"] for member in self)
+        ):
+            raise AccessError(_("A membership cannot be moved to another board."))
+
+        result = super().write(vals)
+        # Re-check access on the rows as they are now.
+        self.check_access("write")
+        return result
 
     @api.constrains("board_id", "user_id")
     def _check_member_user(self):
