@@ -1,6 +1,6 @@
 {
     "name": "Whiteboard",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "category": "Tools",
     "summary": (
         "Secure multi-board whiteboard for drawing, "

@@ -320,15 +320,15 @@ class TestWhiteboardOptimisticConcurrency(
         with self.assertRaises(psycopg2.IntegrityError):
             with self.env.cr.savepoint(), mute_logger("odoo.sql_db"):
                 self.env.cr.execute(
-                    "UPDATE whiteboard_board SET name = %s WHERE id = %s",
-                    [" UNIQUE in database ", board_b.id],
+                    "UPDATE whiteboard_board SET name = %s, name_key = %s WHERE id = %s",
+                    [" UNIQUE in database ", "unique in database", board_b.id],
                 )
 
         board_a.active = False
         self.env.flush_all()
         self.env.cr.execute(
-            "UPDATE whiteboard_board SET name = %s WHERE id = %s",
-            ["Unique in database", board_b.id],
+            "UPDATE whiteboard_board SET name = %s, name_key = %s WHERE id = %s",
+            ["Unique in database", "unique in database", board_b.id],
         )
 
     def test_content_write_on_empty_recordset_is_a_noop(self):

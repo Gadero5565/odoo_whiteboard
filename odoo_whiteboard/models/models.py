@@ -1,4 +1,5 @@
 from odoo import api, fields, models, _
+from .schema import canonical_name, DEFINITION, verify_name_schema
 from odoo.exceptions import ValidationError
 from PIL import Image, ImageOps, UnidentifiedImageError
 import base64
@@ -95,6 +96,8 @@ class WhiteboardBoard(models.Model):
         default=lambda self: _("My Whiteboard"),
     )
 
+    name_key = fields.Char(required=True, readonly=True, copy=False)
+
     user_id = fields.Many2one(
         "res.users",
         required=True,
@@ -129,13 +132,17 @@ class WhiteboardBoard(models.Model):
     # The Python name check only sees its own transaction's snapshot; the
     # database enforces the default naming scope for concurrent requests.
     _unique_active_name = models.UniqueIndex(
-        "(user_id, company_id, lower(btrim(name))) WHERE active IS TRUE",
+        DEFINITION,
         "You already have a board with this name.",
     )
 
     # -------------------------------------------------------------------------
     # Ownership hardening
     # -------------------------------------------------------------------------
+
+    def init(self):
+        super().init()
+        verify_name_schema(self.env.cr)
 
     @api.model
     def _board_server_create_values(self, vals):
@@ -184,11 +191,10 @@ class WhiteboardBoard(models.Model):
                 self._board_server_create_values(vals)
             )
 
-            if "name" in vals:
-                vals["name"] = self._validated_board_name(
-                    vals["name"],
-                    default=_("Untitled Board"),
-                )
+            vals["name"] = self._validated_board_name(
+                vals.get("name"), default=_("Untitled Board"),
+            )
+            vals["name_key"] = canonical_name(vals["name"])
 
             if "data_json" in vals:
                 vals["data_json"] = self._validated_data_json(
@@ -219,6 +225,7 @@ class WhiteboardBoard(models.Model):
         vals.pop("user_id", None)
         vals.pop("company_id", None)
         vals.pop("revision", None)
+        vals.pop("name_key", None)
 
         saved_content_fields = {
             "name",
@@ -319,6 +326,10 @@ class WhiteboardBoard(models.Model):
         return True
 
     def _write_validated_vals(self, vals):
+        vals = dict(vals)
+        vals.pop("name_key", None)
+        if "name" in vals:
+            vals["name_key"] = canonical_name(vals["name"])
         return super().write(vals)
 
     # -------------------------------------------------------------------------
@@ -331,14 +342,14 @@ class WhiteboardBoard(models.Model):
             if not board.active or not board.name:
                 continue
 
-            normalized_name = board.name.strip().lower()
+            normalized_name = canonical_name(board.name)
 
             duplicates = self.search(
                 self._board_name_scope_domain(board)
             )
 
             if any(
-                    (other.name or "").strip().lower() == normalized_name
+                    canonical_name(other.name or "") == normalized_name
                     for other in duplicates
             ):
                 raise ValidationError(
@@ -388,6 +399,13 @@ class WhiteboardBoard(models.Model):
                 False,
                 _("Whiteboard name is required."),
             )
+
+        try:
+            clean_name.encode("utf-8")
+        except UnicodeError:
+            return False, _("Whiteboard name is invalid Unicode.")
+        if "\x00" in clean_name:
+            return False, _("Whiteboard name contains an invalid character.")
 
         if len(clean_name) > MAX_BOARD_NAME_LENGTH:
             return (
