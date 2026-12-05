@@ -1,5 +1,6 @@
 from odoo import api, fields, models, _
 from .schema import canonical_name, DEFINITION, verify_name_schema
+from .attachment_guard import scope, digest_thumbnail
 from odoo.exceptions import ValidationError
 from PIL import Image, ImageOps, UnidentifiedImageError
 import base64
@@ -208,7 +209,19 @@ class WhiteboardBoard(models.Model):
 
             prepared_vals_list.append(vals)
 
-        return super().create(prepared_vals_list)
+        for vals in prepared_vals_list:
+            vals.setdefault("thumbnail", False)
+        expected = [
+            (vals["user_id"], vals.get("company_id") or None, vals["name_key"],
+             digest_thumbnail(vals["thumbnail"]))
+            for vals in prepared_vals_list if vals.get("thumbnail")
+        ]
+        with self.env.cr.savepoint(), scope(self.env.cr, "create", new=expected) as permit:
+            records = super().create(prepared_vals_list)
+            self.env.flush_all()
+            if any(permit.new.values()) or not permit.created <= set(records.ids):
+                raise ValidationError(_("Whiteboard thumbnail persistence did not match its validated creation."))
+            return records
 
     def write(self, vals):
         """
@@ -330,7 +343,15 @@ class WhiteboardBoard(models.Model):
         vals.pop("name_key", None)
         if "name" in vals:
             vals["name_key"] = canonical_name(vals["name"])
+        if "thumbnail" in vals:
+            with scope(self.env.cr, "write", self.ids, digest_thumbnail(vals["thumbnail"])):
+                return super().write(vals)
         return super().write(vals)
+
+    def unlink(self):
+        self.check_access("unlink")
+        with scope(self.env.cr, "unlink", self.ids):
+            return super().unlink()
 
     # -------------------------------------------------------------------------
     # Constrains
