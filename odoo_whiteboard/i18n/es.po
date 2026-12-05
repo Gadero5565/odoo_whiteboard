@@ -1617,3 +1617,87 @@ msgstr "Su versión se guardó como \"%s\"."
 #: code:addons/odoo_whiteboard/models/models.py:0
 msgid "missing"
 msgstr "(sin tipo)"
+
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard name is invalid Unicode."
+msgstr "El nombre de la pizarra contiene Unicode no válido."
+
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard name contains an invalid character."
+msgstr "El nombre de la pizarra contiene un carácter no válido."
+
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/attachment_guard.py:0
+msgid "Whiteboard thumbnails must be managed through the board."
+msgstr "Las miniaturas deben gestionarse desde la pizarra."
+
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard thumbnail persistence did not match its validated creation."
+msgstr "El almacenamiento de la miniatura no coincide con su creación validada."
+
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard data contains invalid Unicode."
+msgstr "Los datos de la pizarra contienen Unicode no válido."
+
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard data contains invalid Unicode or JSON."
+msgstr "Los datos de la pizarra contienen Unicode o JSON no válido."
+
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Invalid recovery operation."
+msgstr "Operación de recuperación no válida."
+
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Invalid recovery request."
+msgstr "Solicitud de recuperación no válida."
+
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Recovery operation does not match its original request."
+msgstr "La operación de recuperación no coincide con su solicitud original."
+
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "The recovered board was deleted."
+msgstr "Se eliminó la pizarra recuperada."
+
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Invalid recovery scope."
+msgstr "Ámbito de recuperación no válido."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "The recovered board has changed. Reload it or save another copy."
+msgstr "La pizarra recuperada ha cambiado. Vuelva a cargarla o guarde otra copia."

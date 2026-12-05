@@ -1049,3 +1049,820 @@ msgstr "يمكنك إنشاء ما يصل إلى %s سبورة. احذف لوح�
 #, python-format
 msgid "missing"
 msgstr "مفقود"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+#, python-format
+msgid "%s template inserted."
+msgstr "تم إدراج قالب %s."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "All changes saved"
+msgstr "تم حفظ جميع التغييرات"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Approved?"
+msgstr "هل تمت الموافقة؟"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Autosave failed. Changes remain unsaved; retrying automatically."
+msgstr "فشل الحفظ التلقائي. لا تزال التغييرات غير محفوظة؛ ستتم إعادة المحاولة تلقائيًا."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+#, python-format
+msgid "Canvas contains more than %s objects. Remove some objects before adding more."
+msgstr "تحتوي اللوحة على أكثر من %s عنصر. احذف بعض العناصر قبل إضافة المزيد."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Canvas data is too complex. Remove some objects or simplify long freehand drawings before adding more."
+msgstr "بيانات اللوحة معقدة جدًا. احذف بعض العناصر أو بسّط الرسومات الحرة الطويلة قبل إضافة المزيد."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Canvas limit reached. Remove some objects or simplify long drawings before adding more content."
+msgstr "تم بلوغ حد اللوحة. احذف بعض العناصر أو بسّط الرسومات الطويلة قبل إضافة المزيد."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Choose a different target object."
+msgstr "اختر عنصرًا مستهدفًا مختلفًا."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Clear this whiteboard?"
+msgstr "هل تريد مسح هذه السبورة؟"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Click a shape, mind-map node, or flowchart node to start a connector."
+msgstr "انقر على شكل أو عقدة خريطة ذهنية أو مخطط تدفق لبدء الربط."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Connector mode: click a source object, then a target object."
+msgstr "وضع الربط: انقر على العنصر المصدر ثم العنصر الهدف."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not create connector."
+msgstr "تعذر إنشاء الرابط."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not create whiteboard."
+msgstr "تعذر إنشاء السبورة."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not export the whiteboard as a PNG image."
+msgstr "تعذر تصدير السبورة كصورة PNG."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not initialize whiteboard."
+msgstr "تعذر تهيئة السبورة."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not load more whiteboards."
+msgstr "تعذر تحميل المزيد من السبورات."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not load whiteboard."
+msgstr "تعذر تحميل السبورة."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not redo the last action."
+msgstr "تعذرت إعادة تنفيذ الإجراء الأخير."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not refresh the whiteboard list."
+msgstr "تعذر تحديث قائمة السبورات."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not render saved whiteboard data."
+msgstr "تعذر عرض بيانات السبورة المحفوظة."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not save the copy."
+msgstr "تعذر حفظ النسخة."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not save whiteboard. Changes remain unsaved."
+msgstr "تعذر حفظ السبورة. لا تزال التغييرات غير محفوظة."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Could not undo the last action."
+msgstr "تعذر التراجع عن الإجراء الأخير."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Decision?"
+msgstr "هل تم اتخاذ القرار؟"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Discard your unsaved changes and load the latest saved version?"
+msgstr "هل تريد تجاهل تغييراتك غير المحفوظة وتحميل أحدث نسخة محفوظة؟"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Done"
+msgstr "تم"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "End"
+msgstr "النهاية"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Execute"
+msgstr "تنفيذ"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Fabric.js is not loaded. Verify static/src/lib/fabric.min.js."
+msgstr "لم يتم تحميل Fabric.js. تحقق من static/src/lib/fabric.min.js."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_objects.js:0
+msgid "Flow node"
+msgstr "عقدة مخطط تدفق"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Goals"
+msgstr "الأهداف"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+#, python-format
+msgid "Loading large whiteboard (%s objects)…"
+msgstr "جارٍ تحميل سبورة كبيرة (%s عنصر)…"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Loading whiteboard…"
+msgstr "جارٍ تحميل السبورة…"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Main Idea"
+msgstr "الفكرة الرئيسية"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_objects.js:0
+msgid "New idea"
+msgstr "فكرة جديدة"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "New whiteboard created."
+msgstr "تم إنشاء سبورة جديدة."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Node text"
+msgstr "نص العقدة"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Nothing to redo"
+msgstr "لا يوجد إجراء لإعادة تنفيذه"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Nothing to undo"
+msgstr "لا يوجد إجراء للتراجع عنه"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Project Name"
+msgstr "اسم المشروع"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Project Plan"
+msgstr "خطة المشروع"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Request"
+msgstr "طلب"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Request Changes"
+msgstr "طلب تعديلات"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Review"
+msgstr "مراجعة"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Risks"
+msgstr "المخاطر"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Save changes"
+msgstr "حفظ التغييرات"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Save conflict"
+msgstr "تعارض الحفظ"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Save failed"
+msgstr "فشل الحفظ"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Saved board data is not valid JSON."
+msgstr "بيانات السبورة المحفوظة ليست JSON صالحًا."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Select a mind-map node first."
+msgstr "حدد عقدة خريطة ذهنية أولًا."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Select a mind-map or flowchart node first."
+msgstr "حدد عقدة خريطة ذهنية أو مخطط تدفق أولًا."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Select an object to remove."
+msgstr "حدد عنصرًا لحذفه."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Show tools"
+msgstr "إظهار الأدوات"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Source object was not found. Start connector again."
+msgstr "لم يتم العثور على العنصر المصدر. أعد بدء الربط."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Source selected. Click the target object."
+msgstr "تم تحديد المصدر. انقر على العنصر الهدف."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_objects.js:0
+msgid "Start / End"
+msgstr "بداية / نهاية"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Tasks"
+msgstr "المهام"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Team"
+msgstr "الفريق"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Template"
+msgstr "قالب"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Template could not be inserted."
+msgstr "تعذر إدراج القالب."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "The board preview could not be generated. The whiteboard content will still be saved."
+msgstr "تعذر إنشاء معاينة السبورة. سيظل محتوى السبورة محفوظًا."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "The board was created, but it could not be opened."
+msgstr "تم إنشاء السبورة، ولكن تعذر فتحها."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "The previous whiteboard could not be restored."
+msgstr "تعذرت استعادة السبورة السابقة."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "The previous whiteboard could not be restored. Reload the page before continuing."
+msgstr "تعذرت استعادة السبورة السابقة. أعد تحميل الصفحة قبل المتابعة."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "The server returned invalid whiteboard data."
+msgstr "أعاد الخادم بيانات سبورة غير صالحة."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "The whiteboard could not be initialized. Reload the page and try again."
+msgstr "تعذرت تهيئة السبورة. أعد تحميل الصفحة وحاول مجددًا."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "The whiteboard could not be loaded. Reload the page and try again."
+msgstr "تعذر تحميل السبورة. أعد تحميل الصفحة وحاول مجددًا."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "The whiteboard could not be saved because some values are invalid."
+msgstr "تعذر حفظ السبورة لأن بعض القيم غير صالحة."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "The whiteboard library could not be loaded. Verify the bundled Fabric.js asset and rebuild Odoo assets."
+msgstr "تعذر تحميل مكتبة السبورة. تحقق من ملف Fabric.js المرفق وأعد بناء أصول Odoo."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "The whiteboard save returned an invalid response."
+msgstr "أعادت عملية حفظ السبورة استجابة غير صالحة."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Timeline"
+msgstr "الجدول الزمني"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Topic 1"
+msgstr "الموضوع 1"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Topic 2"
+msgstr "الموضوع 2"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Topic 3"
+msgstr "الموضوع 3"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Topic 4"
+msgstr "الموضوع 4"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Type here"
+msgstr "اكتب هنا"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Unsaved changes"
+msgstr "تغييرات غير محفوظة"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Unsupported shape."
+msgstr "شكل غير مدعوم."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Whiteboard saved."
+msgstr "تم حفظ السبورة."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_templates.js:0
+msgid "Yes path"
+msgstr "مسار نعم"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "You have unsaved changes. Create a new board and discard them?"
+msgstr "لديك تغييرات غير محفوظة. هل تريد إنشاء سبورة جديدة وتجاهلها؟"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "You have unsaved changes. Switch boards and discard them?"
+msgstr "لديك تغييرات غير محفوظة. هل تريد تبديل السبورة وتجاهلها؟"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "You have unsaved whiteboard changes. Leave this page and discard them?"
+msgstr "لديك تغييرات غير محفوظة في السبورة. هل تريد مغادرة الصفحة وتجاهلها؟"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "Your changes are still on screen."
+msgstr "لا تزال تغييراتك ظاهرة على الشاشة."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+#, python-format
+msgid "Your version was saved as \"%s\"."
+msgstr "تم حفظ نسختك باسم \"%s\"."
+
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard name is invalid Unicode."
+msgstr "اسم السبورة يحتوي على ترميز Unicode غير صالح."
+
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard name contains an invalid character."
+msgstr "اسم السبورة يحتوي على محرف غير صالح."
+
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/attachment_guard.py:0
+msgid "Whiteboard thumbnails must be managed through the board."
+msgstr "يجب إدارة الصور المصغرة للسبورة من خلال السبورة نفسها."
+
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard thumbnail persistence did not match its validated creation."
+msgstr "لم يطابق حفظ الصورة المصغرة عملية الإنشاء التي تم التحقق منها."
+
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard data contains invalid Unicode."
+msgstr "بيانات السبورة تحتوي على ترميز Unicode غير صالح."
+
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Whiteboard data contains invalid Unicode or JSON."
+msgstr "بيانات السبورة تحتوي على Unicode أو JSON غير صالح."
+
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Invalid recovery operation."
+msgstr "عملية استعادة غير صالحة."
+
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Invalid recovery request."
+msgstr "طلب استعادة غير صالح."
+
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Recovery operation does not match its original request."
+msgstr "عملية الاستعادة لا تطابق طلبها الأصلي."
+
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "The recovered board was deleted."
+msgstr "تم حذف السبورة المستعادة."
+
+
+#. module: odoo_whiteboard
+#. odoo-python
+#: code:addons/odoo_whiteboard/models/models.py:0
+msgid "Invalid recovery scope."
+msgstr "نطاق استعادة غير صالح."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+msgid "The recovered board has changed. Reload it or save another copy."
+msgstr "تغيرت السبورة المستعادة. أعد تحميلها أو احفظ نسخة أخرى."
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Insert simple mind map template"
+msgstr "إدراج قالب خريطة ذهنية بسيطة"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Insert project plan template"
+msgstr "إدراج قالب خطة مشروع"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Insert basic flowchart template"
+msgstr "إدراج قالب مخطط تدفق أساسي"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Insert project workflow template"
+msgstr "إدراج قالب سير عمل مشروع"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Select / move objects"
+msgstr "تحديد / تحريك العناصر"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Erase whole objects and paths"
+msgstr "مسح العناصر والمسارات كاملة"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Add text"
+msgstr "إضافة نص"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Connect two objects"
+msgstr "ربط عنصرين"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Add start / end node"
+msgstr "إضافة عقدة بداية / نهاية"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Add process node"
+msgstr "إضافة عقدة عملية"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Add decision node"
+msgstr "إضافة عقدة قرار"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Add data node"
+msgstr "إضافة عقدة بيانات"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Edit selected node"
+msgstr "تحرير العقدة المحددة"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Add mind-map node"
+msgstr "إضافة عقدة خريطة ذهنية"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Add child node to selected mind-map node"
+msgstr "إضافة عقدة فرعية إلى عقدة الخريطة الذهنية المحددة"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Edit selected mind-map node"
+msgstr "تحرير عقدة الخريطة الذهنية المحددة"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Remove selected object"
+msgstr "حذف العنصر المحدد"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Clear board"
+msgstr "مسح السبورة"
+
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+msgid "Export PNG"
+msgstr "تصدير PNG"
