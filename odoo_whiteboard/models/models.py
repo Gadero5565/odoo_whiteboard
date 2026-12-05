@@ -54,9 +54,9 @@ MAX_IDENTIFIER_LENGTH = 160
 ALLOWED_FABRIC_TYPES = frozenset({
     "path", "i-text", "rect", "circle", "polygon", "line", "group", "textbox",
 })
-ALLOWED_PATH_COMMANDS = frozenset(
-    "MLHVCSQTAZmlhvcsqtaz"
-)
+PATH_ARITY = {"M": 2, "L": 2, "H": 1, "V": 1, "C": 6,
+              "S": 4, "Q": 4, "T": 2, "A": 7, "Z": 0}
+ALLOWED_PATH_COMMANDS = frozenset("MLHVCSQTAZmlhvcsqtaz")
 FORBIDDEN_JSON_KEYS = frozenset({"__proto__", "prototype", "constructor"})
 FORBIDDEN_FABRIC_KEYS = frozenset({
     "src", "source", "sourcePath", "crossOrigin", "filters",
@@ -457,16 +457,21 @@ class WhiteboardBoard(models.Model):
         return result
 
     @api.model
+    def _synchronize_quota_owner(self):
+        # A real update forces stale repeatable-read contenders to serialize/retry.
+        # Boolean generation avoids integer overflow; it is not a maintained count.
+        self.env.cr.execute("""
+            INSERT INTO whiteboard_quota_guard (user_id, generation) VALUES (%s, TRUE)
+            ON CONFLICT (user_id) DO UPDATE
+            SET generation = NOT whiteboard_quota_guard.generation
+        """, [self.env.uid])
+
+    @api.model
     def _check_board_creation_quota(self, requested_count):
         if not requested_count:
             return
 
-        # Serialize creation for the current user so concurrent requests
-        # cannot bypass the per-user quota.
-        self.env.cr.execute(
-            "SELECT id FROM res_users WHERE id = %s FOR UPDATE",
-            [self.env.uid],
-        )
+        self._synchronize_quota_owner()
 
         existing_count = (
             self.sudo()
@@ -651,7 +656,11 @@ class WhiteboardBoard(models.Model):
         if not isinstance(data_json, str):
             return False, _("Whiteboard data must be a JSON string.")
 
-        if len(data_json.encode("utf-8")) > MAX_JSON_BYTES:
+        try:
+            input_size = len(data_json.encode("utf-8"))
+        except UnicodeError:
+            return False, _("Whiteboard data contains invalid Unicode.")
+        if input_size > MAX_JSON_BYTES:
             return False, _("Whiteboard is too large to save.")
 
         def reject_constant(_value):
@@ -681,12 +690,12 @@ class WhiteboardBoard(models.Model):
         if error:
             return False, error
 
-        return True, json.dumps(
-            parsed,
-            ensure_ascii=False,
-            allow_nan=False,
-            separators=(",", ":"),
-        )
+        try:
+            serialized = json.dumps(parsed, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+            serialized.encode("utf-8")
+        except (UnicodeError, ValueError, RecursionError):
+            return False, _("Whiteboard data contains invalid Unicode or JSON.")
+        return True, serialized
 
     def _validate_canvas_payload(self, payload):
         if set(payload) - {"version", "objects", "background"}:
@@ -721,12 +730,12 @@ class WhiteboardBoard(models.Model):
             return _("Whiteboard contains too many objects.")
 
         object_type = obj.get("type")
-        if object_type not in ALLOWED_FABRIC_TYPES:
+        if not isinstance(object_type, str) or object_type not in ALLOWED_FABRIC_TYPES:
             return _("Unsupported whiteboard object type: %s") % (object_type or _("missing"))
 
         for key, allowed_values in WHITEBOARD_ENUMS.items():
             value = obj.get(key)
-            if value is not None and value not in allowed_values:
+            if value is not None and (not isinstance(value, str) or value not in allowed_values):
                 return _("Whiteboard object metadata is invalid.")
 
         for key in ("wbId", "wbParentNodeId", "wbFromNodeId", "wbToNodeId"):
@@ -838,8 +847,9 @@ class WhiteboardBoard(models.Model):
             if (
                 not isinstance(command, list)
                 or not command
+                or not isinstance(command[0], str)
                 or command[0] not in ALLOWED_PATH_COMMANDS
-                or len(command) > 8
+                or len(command) != PATH_ARITY[command[0].upper()] + 1
             ):
                 return _("Whiteboard path data is invalid.")
             for number in command[1:]:
@@ -909,12 +919,13 @@ class WhiteboardBoard(models.Model):
 
     @api.model
     def _is_safe_number(self, value):
-        return (
-            not isinstance(value, bool)
-            and isinstance(value, (int, float))
-            and math.isfinite(value)
-            and abs(value) <= MAX_ABS_NUMBER
-        )
+        if isinstance(value, bool):
+            return False
+        if isinstance(value, int):
+            return abs(value) <= MAX_ABS_NUMBER
+        if isinstance(value, float):
+            return math.isfinite(value) and abs(value) <= MAX_ABS_NUMBER
+        return False
 
     @api.model
     def _is_safe_color(self, value):
