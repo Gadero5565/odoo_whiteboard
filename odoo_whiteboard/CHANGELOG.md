@@ -20,6 +20,8 @@ ODOO_MAJOR.MODULE_MAJOR.MODULE_MINOR.PATCH
   locked board name, "Duplicate as my board", and an alert with "save my
   version as a new board" / "export PNG" when access to the open board is
   lost. On shared boards it takes turns editing (green / amber border).
+  A denied turn drops only the change that needed it; older unsaved work
+  stays on screen with the conflict choices.
 - Optional addon `odoo_whiteboard_share`: share a board with internal users
   as editor or viewer.
 
