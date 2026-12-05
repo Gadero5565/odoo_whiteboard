@@ -217,11 +217,15 @@ class WhiteboardBoard(models.Model):
     def _check_content_turn(self):
         """Require the current user's live edit turn to change the drawing of
         a shared board. Personal boards have no turn."""
-        now = fields.Datetime.now()
+        # Access first, so a user without write access learns nothing about
+        # the board's sharing or turn.
+        self.check_access("write")
         for board in self:
             if not self._is_shared(board):
                 continue
             holder_id, expires_at = self._lock_row(board)
+            # Read the time after the row lock: the wait may outlast the turn.
+            now = fields.Datetime.now()
             if holder_id != self.env.uid or not expires_at or expires_at <= now:
                 raise AccessError(_(
                     "Take the edit turn before changing this shared board."

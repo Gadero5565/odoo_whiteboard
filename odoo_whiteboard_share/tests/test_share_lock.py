@@ -196,3 +196,23 @@ class TestShareLock(ShareCase):
             whiteboard_expected_revision=board.revision,
         ).write({"data_json": self._other_payload()})
         self.assertEqual(json.loads(board.data_json), json.loads(self._other_payload()))
+
+    def test_direct_write_without_access_hides_sharing(self):
+        turn_message = "Take the edit turn"
+        for user in (self.viewer, self.stranger):
+            with self.subTest(user=user.login):
+                with self.assertRaises(AccessError) as caught:
+                    self._direct_write(user)
+                self.assertNotIn(turn_message, str(caught.exception))
+
+    def test_direct_write_with_turn_needs_revision(self):
+        self._acquire(self.editor)
+        with self.assertRaises(ValidationError):
+            self.board.with_user(self.editor).write({"data_json": self._other_payload()})
+
+    def test_sudo_write_needs_no_turn(self):
+        self._acquire(self.editor)
+        self.board.sudo().with_context(
+            whiteboard_expected_revision=self.board.revision,
+        ).write({"data_json": self._other_payload()})
+        self.assertEqual(json.loads(self.board.data_json), json.loads(self._other_payload()))

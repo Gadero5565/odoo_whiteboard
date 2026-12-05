@@ -56,8 +56,9 @@ Only one person edits a shared board at a time:
   `thumbnail`) of a shared board through the ORM or RPC also requires the
   caller to hold a live turn (`acquire_board_lock` first), and still requires
   the expected revision (`whiteboard_expected_revision` in the context), like
-  any content write in the core module. Renaming or archiving is not drawing
-  content and needs no turn; only the owner can do it.
+  any content write in the core module. Unlike an editor save, such a write
+  does not shorten the turn to the 2-second grace. Renaming or archiving is
+  not drawing content and needs no turn; only the owner can do it.
 
 ## Limits
 
@@ -76,7 +77,7 @@ Only one person edits a shared board at a time:
   --stop-after-init --log-level=test
 ```
 
-Verified on Odoo 20 on a fresh database: `0 failed, 0 error(s) of 145 tests`
+Verified on Odoo 20 on a fresh database: `0 failed, 0 error(s) of 148 tests`
 (both modules). The client was browser-tested for viewer read-only (no save
 request is sent), editor rename lock, duplicating, revocation with an open tab,
 the green and amber turn borders, and two users starting at the same time.
