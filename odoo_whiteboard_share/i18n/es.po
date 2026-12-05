@@ -160,6 +160,12 @@ msgid "Another user is editing this board."
 msgstr "Otro usuario está editando esta pizarra."
 
 #. module: odoo_whiteboard_share
+#. odoo-python
+#: code:addons/odoo_whiteboard_share/models/whiteboard_board.py:0
+msgid "Take the edit turn before changing this shared board."
+msgstr "Tome el turno de edición antes de modificar esta pizarra compartida."
+
+#. module: odoo_whiteboard_share
 #: model:ir.model.fields,field_description:odoo_whiteboard_share.field_whiteboard_board__lock_user_id
 msgid "Editing"
 msgstr "Editando"

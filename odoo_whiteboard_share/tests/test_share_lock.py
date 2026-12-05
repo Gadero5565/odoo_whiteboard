@@ -1,6 +1,8 @@
+import json
 from datetime import timedelta
 
 from odoo import fields
+from odoo.exceptions import AccessError, ValidationError
 from odoo.tests.common import tagged
 
 from .common import ShareCase
@@ -131,3 +133,66 @@ class TestShareLock(ShareCase):
         )
         self.assertTrue(saved.get("ok"), saved)
         self.assertIs(Board.get_board_status(created["id"])["lock"], False)
+
+    # -- direct ORM/RPC writes follow the same turn rule as saves ----------
+
+    def _other_payload(self):
+        return json.dumps({
+            "version": "5.3.0",
+            "objects": [{"type": "circle", "left": 2, "top": 2, "radius": 3}],
+        })
+
+    def _direct_write(self, user, revision=None):
+        if revision is None:
+            revision = self.board.revision
+        return self.board.with_user(user).with_context(
+            whiteboard_expected_revision=revision,
+        ).write({"data_json": self._other_payload()})
+
+    def test_direct_write_without_turn_denied(self):
+        before = (self.board.data_json, self.board.revision)
+        for user in (self.editor, self.owner):
+            with self.subTest(user=user.login), self.assertRaises(AccessError):
+                self._direct_write(user)
+        self.assertEqual((self.board.data_json, self.board.revision), before)
+
+    def test_direct_write_while_other_holds_turn_denied(self):
+        self._acquire(self.owner)
+        with self.assertRaises(AccessError):
+            self._direct_write(self.editor)
+        with self.assertRaises(AccessError):
+            self.board.with_user(self.editor).with_context(
+                whiteboard_expected_revision=self.board.revision,
+            ).write({"thumbnail": False})
+
+    def test_direct_write_with_expired_turn_denied(self):
+        self._acquire(self.editor)
+        self._expire_turn()
+        with self.assertRaises(AccessError):
+            self._direct_write(self.editor)
+
+    def test_direct_write_with_turn_allowed(self):
+        self._acquire(self.editor)
+        before = self.board.revision
+        self._direct_write(self.editor)
+        self.assertEqual(self.board.revision, before + 1)
+        self.assertEqual(json.loads(self.board.data_json), json.loads(self._other_payload()))
+
+    def test_direct_write_with_turn_keeps_revision_check(self):
+        self._acquire(self.editor)
+        with self.assertRaises(ValidationError):
+            self._direct_write(self.editor, revision=self.board.revision - 1)
+
+    def test_owner_metadata_write_needs_no_turn(self):
+        self._acquire(self.editor)
+        self.board.with_user(self.owner).write({"name": "Renamed by owner"})
+        self.assertEqual(self.board.name, "Renamed by owner")
+
+    def test_personal_board_direct_write_needs_no_turn(self):
+        Board = self.Board(self.stranger)
+        created = Board.create_board("Personal board")
+        board = Board.browse(created["id"])
+        board.with_context(
+            whiteboard_expected_revision=board.revision,
+        ).write({"data_json": self._other_payload()})
+        self.assertEqual(json.loads(board.data_json), json.loads(self._other_payload()))

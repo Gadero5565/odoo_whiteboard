@@ -52,6 +52,12 @@ Only one person edits a shared board at a time:
 - If two people start at the same moment, the first one wins. The other
   person's change is undone and they get a warning.
 - Personal (unshared) boards never use turns.
+- The turn applies to every write path. Changing the drawing (`data_json` or
+  `thumbnail`) of a shared board through the ORM or RPC also requires the
+  caller to hold a live turn (`acquire_board_lock` first), and still requires
+  the expected revision (`whiteboard_expected_revision` in the context), like
+  any content write in the core module. Renaming or archiving is not drawing
+  content and needs no turn; only the owner can do it.
 
 ## Limits
 
@@ -70,7 +76,7 @@ Only one person edits a shared board at a time:
   --stop-after-init --log-level=test
 ```
 
-Verified on Odoo 20 on a fresh database: `0 failed, 0 error(s) of 138 tests`
+Verified on Odoo 20 on a fresh database: `0 failed, 0 error(s) of 145 tests`
 (both modules). The client was browser-tested for viewer read-only (no save
 request is sent), editor rename lock, duplicating, revocation with an open tab,
 the green and amber turn borders, and two users starting at the same time.

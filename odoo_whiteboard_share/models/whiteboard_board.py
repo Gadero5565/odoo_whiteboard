@@ -7,6 +7,10 @@ from odoo.fields import Domain
 # Fields a member with the editor role may change on a board it does not own.
 EDITOR_WRITABLE_FIELDS = {"data_json", "thumbnail"}
 
+# Drawing content: on a shared board, only the turn holder may change it,
+# whatever the write path (editor save, ORM or RPC).
+CONTENT_FIELDS = {"data_json", "thumbnail"}
+
 # Edit turn on shared boards (values agreed with Del Pacífico).
 LOCK_FIELDS = {"lock_user_id", "lock_expires_at"}
 LOCK_TTL_SECONDS = 30       # an idle holder loses the turn after this
@@ -190,6 +194,9 @@ class WhiteboardBoard(models.Model):
         if self.env.su:
             return
 
+        if CONTENT_FIELDS.intersection(vals):
+            self._check_content_turn()
+
         for board in self:
             if board.user_id.id == self.env.uid:
                 continue
@@ -205,4 +212,17 @@ class WhiteboardBoard(models.Model):
                 raise AccessError(_(
                     "Only the board owner can rename, archive, delete or "
                     "share this board."
+                ))
+
+    def _check_content_turn(self):
+        """Require the current user's live edit turn to change the drawing of
+        a shared board. Personal boards have no turn."""
+        now = fields.Datetime.now()
+        for board in self:
+            if not self._is_shared(board):
+                continue
+            holder_id, expires_at = self._lock_row(board)
+            if holder_id != self.env.uid or not expires_at or expires_at <= now:
+                raise AccessError(_(
+                    "Take the edit turn before changing this shared board."
                 ))

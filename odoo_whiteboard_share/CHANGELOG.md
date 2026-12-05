@@ -9,7 +9,8 @@
 - "Shared with me" menu and a "Sharing" tab on the board form.
 - Server-side enforcement of the roles, also for direct ORM/RPC calls.
 - Edit turn on shared boards: one editor at a time, 2 s grace after a save,
-  30 s expiry, 3 s polling.
+  30 s expiry, 3 s polling. The turn is also required for direct ORM/RPC
+  writes of the drawing, on top of the core revision check.
 - Spanish translation (`i18n/es.po`).
 
 ### Security

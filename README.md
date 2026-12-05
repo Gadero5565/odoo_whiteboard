@@ -146,7 +146,7 @@ With `odoo_whiteboard_share` installed and both modules tested together
 (`--test-tags=/odoo_whiteboard,/odoo_whiteboard_share`):
 
 ```text
-0 failed, 0 error(s) of 138 tests
+0 failed, 0 error(s) of 145 tests
 ```
 
 Run the module tests with:
