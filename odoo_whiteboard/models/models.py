@@ -4,6 +4,7 @@ from .attachment_guard import scope, digest_thumbnail
 from odoo.exceptions import ValidationError
 from PIL import Image, ImageOps, UnidentifiedImageError
 import base64
+import hashlib
 from io import BytesIO
 import json
 import math
@@ -1362,6 +1363,76 @@ class WhiteboardBoard(models.Model):
         })
 
         return self._board_payload(board)
+
+    @api.model
+    def recover_conflict_copy(self, source_board_id, operation_id, name,
+                              data_json, thumbnail_data_url=None):
+        """Atomically create or reconcile one immutable recovery operation."""
+        source_id = self._normalize_board_id(source_board_id)
+        if not source_id or source_id > 2147483647 or not isinstance(operation_id, str) or not re.fullmatch(
+                r"[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}", operation_id):
+            return {"error": _("Invalid recovery operation."), "definitive": True}
+        if (not isinstance(name, str) or len(name) > MAX_BOARD_NAME_LENGTH
+                or not isinstance(data_json, str) or len(data_json) > MAX_JSON_BYTES
+                or (thumbnail_data_url is not None and thumbnail_data_url is not False
+                    and (not isinstance(thumbnail_data_url, str)
+                         or len(thumbnail_data_url) > MAX_THUMBNAIL_ENCODED_CHARS))):
+            return {"error": _("Invalid recovery request."), "definitive": True}
+        company = self.env.company.id
+        try:
+            request = json.dumps([source_id, company, name, data_json, thumbnail_data_url],
+                                 ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        except UnicodeError:
+            return {"error": _("Invalid recovery request."), "definitive": True}
+        if len(data_json.encode("utf-8")) > MAX_JSON_BYTES:
+            return {"error": _("Whiteboard is too large to save."), "definitive": True}
+        digest = hashlib.sha256(request).hexdigest()
+        self.check_access("create")
+        self._synchronize_quota_owner()
+        Receipt = self.env["whiteboard.recovery.receipt"].sudo().with_context({})
+        receipt = Receipt.search([("user_id", "=", self.env.uid),
+                                  ("operation_id", "=", operation_id)], limit=1)
+        if receipt:
+            if receipt.company_ref != company or receipt.payload_digest != digest:
+                return {"error": _("Recovery operation does not match its original request.")}
+            if not receipt.board_id:
+                return {"error": _("The recovered board was deleted."), "terminal": True}
+            board = self._get_accessible_board(receipt.board_id.id, access_mode="read")
+            if not board or board.user_id.id != self.env.uid or board.company_id.id != company:
+                return {"error": _("Board not found or access denied."), "terminal": True}
+            return {"ok": True, "replayed": True, "created_revision": receipt.created_revision,
+                    "changed": board.revision != receipt.created_revision,
+                    "board": self._board_payload(board)}
+        source = self._get_accessible_board(source_id, access_mode="read")
+        if not source:
+            return {"error": _("Board not found or access denied."), "definitive": True}
+        try:
+            with self.env.cr.savepoint():
+                base_name = self._validated_board_name(name)
+                # A deterministic fallback, not a timestamp that changes on retry.
+                def copy_name(suffix):
+                    return base_name[:MAX_BOARD_NAME_LENGTH-len(suffix)].rstrip() + suffix
+                names = [copy_name(" (copy)"), copy_name(" (copy " + operation_id + ")")]
+                chosen = names[0]
+                if self.sudo().search_count([("user_id", "=", self.env.uid),
+                                             ("company_id", "=", company),
+                                             ("active", "=", True),
+                                             ("name_key", "=", canonical_name(chosen))]):
+                    chosen = names[1]
+                # Core create performs validation, quota synchronization, metadata and thumbnail protection.
+                board = self.create({"name": chosen, "data_json": data_json,
+                                     "thumbnail": thumbnail_data_url or False, "active": True})
+                if board.user_id.id != self.env.uid or board.company_id.id != company:
+                    raise ValidationError(_("Invalid recovery scope."))
+                Receipt.create({"user_id": self.env.uid, "company_ref": company,
+                                "operation_id": operation_id, "source_board_ref": source_id,
+                                "payload_digest": digest, "board_id": board.id,
+                                "created_board_ref": board.id, "created_revision": board.revision})
+                return {"ok": True, "replayed": False, "changed": False,
+                        "created_revision": board.revision, "board": self._board_payload(board)}
+        except ValidationError as error:
+            # The savepoint rolls back both board and receipt. Serialization errors propagate.
+            return {"error": str(error), "definitive": True}
 
     @api.model
     def get_or_create_latest_board(self):

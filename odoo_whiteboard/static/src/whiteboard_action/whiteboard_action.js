@@ -1323,123 +1323,101 @@ export class WhiteboardAction extends Component {
     // -------------------------------------------------------------------------
 
     async saveConflictAsNewBoard() {
-        if (!this.canvas || this.state.saving) {
+        if (!this.canvas || this.state.saving || this.state.loading) {
             return false;
         }
-
-        // Snapshot what is being saved: edits made while the copy is being
-        // created must stay "unsaved" and be autosaved to the new board.
-        const dataJson = this._getCanvasJSON();
-        // The name input is disabled while saving, so only canvas edits can
-        // happen meanwhile.
-        const canvasChangeVersion = this._canvasChangeVersion;
-        const baseName = (
-            (this.state.boardName || "").trim()
-            || (this._savedBoardName || "").trim()
-            || _t("Untitled Board")
-        );
-        // Truncate by code points so a surrogate pair is never split.
-        const copyName = (suffix) => (
-            `${Array.from(baseName).slice(0, BOARD_NAME_MAX_LENGTH - suffix.length).join("").trimEnd()}${suffix}`
-        );
-
+        this._cancelAutosave();
+        this._flushDebouncedHistory();
+        let request = this._pendingRecovery;
+        if (!request || request.boardId !== this.state.boardId) {
+            const baseName = (this.state.boardName || "").trim()
+                || (this._savedBoardName || "").trim() || _t("Untitled Board");
+            // getRandomValues is also available on ordinary HTTP origins.
+            const bytes = crypto.getRandomValues(new Uint8Array(16));
+            bytes[6] = (bytes[6] & 15) | 64;
+            bytes[8] = (bytes[8] & 63) | 128;
+            const hex = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+            const operationId = `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+            request = {
+                boardId: this.state.boardId,
+                operationId,
+                name: Array.from(baseName).slice(0, BOARD_NAME_MAX_LENGTH).join(""),
+                dataJson: this._getCanvasJSON(),
+                thumbnail: this._createSaveThumbnail(),
+                canvasChangeVersion: this._canvasChangeVersion,
+                nameChangeVersion: this._nameChangeVersion,
+            };
+            this._pendingRecovery = request;
+        }
         this.state.saving = true;
         this._setSaveStatus("saving");
-
-        let created = null;
-
         try {
-            let lastError = null;
-
-            for (const name of [
-                copyName(" (copy)"),
-                copyName(` (copy ${new Date().toLocaleString()})`),
-            ]) {
-                try {
-                    const result = await this.orm.call(
-                        "whiteboard.board",
-                        "create_board",
-                        [name]
-                    );
-
-                    if (result?.id && !result.error) {
-                        created = result;
-                        break;
-                    }
-
-                    lastError = result?.error;
-                } catch (error) {
-                    // e.g. the name is already used, or the board quota is reached
-                    lastError = error?.data?.message || error?.message;
+            const saved = await this.orm.call("whiteboard.board", "recover_conflict_copy", [
+                request.boardId, request.operationId, request.name,
+                request.dataJson, request.thumbnail,
+            ]);
+            if (saved?.error) {
+                // Only a definite rollback allows a new logical operation on the next click.
+                if (saved.definitive) {
+                    this._pendingRecovery = null;
                 }
+                throw new Error(saved.error);
             }
-
-            if (!created) {
-                throw new Error(lastError || _t("Could not create the copy."));
+            if (!saved?.ok || !this._isValidBoardPayload(saved.board)
+                || !Number.isInteger(saved.created_revision)) {
+                throw new Error(_t("Could not save the copy."));
             }
-
-            const saved = await this.orm.call(
-                "whiteboard.board",
-                "save_my_board",
-                [
-                    created.id,
-                    dataJson,
-                    this._createSaveThumbnail(),
-                    created.name,
-                    created.revision,
-                ]
-            );
-
-            if (saved?.error || !saved?.board) {
-                throw new Error(saved?.error || _t("Could not save the copy."));
-            }
-
-            created = null;  // the copy now holds the local version
-
+            const laterCanvas = this._canvasChangeVersion !== request.canvasChangeVersion;
+            const laterName = this._nameChangeVersion !== request.nameChangeVersion;
             this.state.boardId = saved.board.id;
-            this.state.boardRevision = saved.board.revision;
-            this.state.boardName = saved.board.name;
+            this.state.boardRevision = saved.created_revision;
+            this._savedBoardName = saved.board.name;
+            if (!laterName) {
+                this.state.boardName = saved.board.name;
+            }
+            this._pendingRecovery = null;
+            if (saved.changed || saved.board.revision !== saved.created_revision) {
+                // Never adopt a newer revision while retaining an older local canvas.
+                this._canvasDirty = true;
+                this._syncDirtyState();
+                this.state.saveConflict = true;
+                this._autosaveBlockedReason = "conflict";
+                this._setSaveStatus("error", _t("Save conflict"));
+                this.notification.add(_t("The recovered board has changed. Reload it or save another copy."), {type: "warning"});
+                return false;
+            }
             this.state.saveConflict = false;
-            this.state.saving = false;
-
-            if (this._canvasChangeVersion === canvasChangeVersion) {
+            this._autosaveBlockedReason = null;
+            this._autosaveFailureNotified = false;
+            if (!laterCanvas && !laterName) {
                 this._resetDirtyState(saved.board.name);
             } else {
-                // Edits made while the copy was saved go to the new board.
-                this._savedBoardName = saved.board.name;
-                this._autosaveBlockedReason = null;
-                this._autosaveFailureNotified = false;
-                this._nameDirty = false;
+                this._canvasDirty = laterCanvas;
+                this._nameDirty = this.state.boardName !== saved.board.name;
                 this._syncDirtyState();
+                this._setSaveStatus("unsaved");
+            }
+            this.state.saving = false;
+            if (this.state.dirty) {
                 this._scheduleAutosave();
             }
-
-            await this._loadBoardsList();
-
-            this.notification.add(
-                _t('Your version was saved as "%s".', saved.board.name),
-                { type: "success" }
-            );
-
+            try {
+                await this._loadBoardsList();
+            } catch {
+                // A failed list refresh cannot turn a committed recovery into a failed copy.
+            }
+            this.notification.add(_t('Your version was saved as "%s".', saved.board.name), {type: "success"});
             return true;
         } catch (error) {
-            if (created?.id) {
-                // Do not leave an empty copy behind when its save failed.
-                try {
-                    await this.orm.unlink("whiteboard.board", [created.id]);
-                } catch {
-                    // the user can still delete it from My Boards
-                }
-            }
-
-            this.state.saving = false;
+            this._autosaveBlockedReason = "conflict";
+            this.state.saveConflict = true;
             this._setSaveStatus("error", _t("Save conflict"));
             this.notification.add(
                 `${error?.data?.message || error?.message || _t("Could not save the copy.")} `
-                + _t("Your changes are still on screen."),
-                { type: "danger" }
-            );
+                + _t("Your changes are still on screen."), {type: "danger"});
             return false;
+        } finally {
+            this.state.saving = false;
         }
     }
 
@@ -2564,6 +2542,7 @@ export class WhiteboardAction extends Component {
 
         this._resetHistoryFromCanvas();
 
+        this._pendingRecovery = null;
         this._resetDirtyState(
             this.state.boardName
         );
@@ -2653,6 +2632,9 @@ export class WhiteboardAction extends Component {
     }
 
     async _saveBoard({ manual = false } = {}) {
+        if (this._pendingRecovery) {
+            return false;
+        }
         if (
             !this.canvas
             || !this.state.boardId
