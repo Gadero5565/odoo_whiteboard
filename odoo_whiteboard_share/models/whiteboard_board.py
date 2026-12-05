@@ -11,7 +11,7 @@ EDITOR_WRITABLE_FIELDS = {"data_json", "thumbnail"}
 # whatever the write path (editor save, ORM or RPC).
 CONTENT_FIELDS = {"data_json", "thumbnail"}
 
-# Edit turn on shared boards (values agreed with Del Pacífico).
+# Edit turn on shared boards.
 LOCK_FIELDS = {"lock_user_id", "lock_expires_at"}
 LOCK_TTL_SECONDS = 30       # an idle holder loses the turn after this
 LOCK_GRACE_SECONDS = 2      # kept after a save, to continue or hand over
