@@ -97,12 +97,15 @@ class TestWhiteboardCorrective(TransactionCase):
         self.assertEqual(self.Board.search_count([]), 1)
 
     def test_early_supported_image_formats(self):
-        for fmt in ('PNG', 'JPEG', 'WEBP', 'GIF'):
-            # Explicit initialization avoids dependence on lazy plugin registration.
-            Image.init()
-            with BytesIO() as stream:
-                Image.new('RGB', (32, 24), 'green').save(stream, format=fmt)
-                data = base64.b64encode(stream.getvalue()).decode('ascii')
+        # Do not call Image.init() or import plugins in this test: the addon
+        # must register its supported decoders in the normal Odoo runtime.
+        self.assertTrue(all(fmt in Image.OPEN for fmt in ('PNG', 'JPEG', 'WEBP')))
+        invalid = base64.b64encode(b'not an image').decode('ascii')
+        self.assertFalse(self.Board._extract_thumbnail_base64(invalid)[0])
+        with self.assertRaises(ValidationError), self.env.cr.savepoint():
+            self.Board.create({'name': 'Malformed thumbnail', 'thumbnail': invalid})
+        fixtures = {'PNG': 'iVBORw0KGgoAAAANSUhEUgAAAGAAAABACAIAAABqVuVZAAAAnElEQVR4nO3QQRHAIADAMMDLjGEOm1Ow65M9EgW9zmefwbd1O+DvDAoGBYOCQcGgYFAwKBgUDAoGBYOCQcGgYFAwKBgUDAoGBYOCQcGgYFAwKBgUDAoGBYOCQcGgYFAwKBgUDAoGBYOCQcGgYFAwKBgUDAoGBYOCQcGgYFAwKBgUDAoGBYOCQcGgYFAwKBgUDAoGBYOCQcGgYFB4AZbrAa7/vKXTAAAAAElFTkSuQmCC', 'JPEG': '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCABAAGADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDl6KKK+oPnwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/9k=', 'WEBP': 'UklGRlIAAABXRUJQVlA4IEYAAABwBACdASpgAEAAPm02mUmkIyKhIWgAgA2JaQB2APwAABZkSJEiRIkSJEiPoAD+7ylH//yU1/jblq//+FW4Yhk6AAAAAAAA', 'GIF': 'R0lGODdhYABAAIEAACVipwAAAAAAAAAAACwAAAAAYABAAEAIgAABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzatzIsaPHjyBDihxJsqTJkyhTqlzJsqXLlzBjypxJs6bNmzhz6tzJs6fPn0CDCh1KtKjRo0iTKl3KtKnTp1CjSp1KtarVq1izat3KtavXr2DDih1LtqzZs2jTql3Ltq3bkwEBADs='}
+        for fmt, data in fixtures.items():
             ok, result = self.Board._extract_thumbnail_base64(data)
             if fmt == 'GIF':
                 self.assertFalse(ok)
@@ -111,13 +114,11 @@ class TestWhiteboardCorrective(TransactionCase):
             else:
                 self.assertTrue(ok, result)
                 with Image.open(BytesIO(base64.b64decode(result)), formats=['JPEG']) as im:
-                    self.assertEqual(im.size, (32, 24))
+                    self.assertEqual(im.size, (96, 64))
                     self.assertEqual(im.format, 'JPEG')
+                wrong = 'jpeg' if fmt == 'PNG' else 'png'
                 with self.assertRaises(ValidationError), self.env.cr.savepoint():
-                    if fmt != 'PNG':
-                        self.Board.create({'name': 'Mismatch '+fmt, 'thumbnail': 'data:image/png;base64,'+data})
-                    else:
-                        self.Board.create({'name': 'Mismatch PNG', 'thumbnail': 'data:image/jpeg;base64,'+data})
+                    self.Board.create({'name': 'Mismatch '+fmt, 'thumbnail': 'data:image/'+wrong+';base64,'+data})
 
     def test_recovery_rollback_retry_and_tombstone_new_operation(self):
         source = self.Board.create({'name': 'Original recovery source'})

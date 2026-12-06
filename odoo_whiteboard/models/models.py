@@ -3,6 +3,7 @@ from .schema import canonical_name, DEFINITION, verify_name_schema
 from .attachment_guard import scope, digest_thumbnail
 from odoo.exceptions import ValidationError
 from PIL import Image, ImageOps, UnidentifiedImageError
+from PIL import JpegImagePlugin, PngImagePlugin, WebPImagePlugin  # noqa: F401 -- register supported decoders under Odoo restricted initialization
 import base64
 import hashlib
 from io import BytesIO
@@ -963,7 +964,7 @@ class WhiteboardBoard(models.Model):
                     Image.DecompressionBombWarning,
                 )
 
-                with Image.open(BytesIO(decoded), formats=["PNG", "JPEG", "WEBP"]) as source_image:
+                with Image.open(BytesIO(decoded), formats=[fmt for fmt in ("PNG", "JPEG", "WEBP") if fmt in Image.OPEN]) as source_image:
                     image = ImageOps.exif_transpose(
                         source_image
                     )
@@ -1135,7 +1136,7 @@ class WhiteboardBoard(models.Model):
                 )
 
                 with Image.open(
-                        BytesIO(decoded), formats=["PNG", "JPEG", "WEBP"]
+                        BytesIO(decoded), formats=[fmt for fmt in ("PNG", "JPEG", "WEBP") if fmt in Image.OPEN]
                 ) as image:
                     image_format = image.format
                     width, height = image.size

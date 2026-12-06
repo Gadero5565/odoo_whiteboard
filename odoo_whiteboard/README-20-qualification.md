@@ -21,3 +21,7 @@ The quota guard changes transactional synchronization state; it does not maintai
 ## Windows observation and scope
 
 Native development on Windows 11, Python 3.12.10 and PostgreSQL 16.11 passed the initial 89 named tests. Upstream filestore GC reported caught permission errors for `.__gc` files (nine in that development run); final qualification monitors retention and persistence. Do not delete historical evidence or modify upstream Odoo to suppress this observation. The final candidate, dependency adoption and release remain subject to consolidated C05 and Independent Quality acceptance. Do not infer platform-wide compatibility from this development configuration.
+
+## Pillow decoder registration under Odoo
+
+Odoo preinitializes a limited decoder set. Whiteboard explicitly imports its supported PNG, JPEG and WEBP plugins; this registers them in Pillow’s process-wide registry (including WEBP). Whiteboard opens images only with the intersection of these three formats and registered decoders, never an unrestricted fallback. No global initialization flag is changed and no full plugin initialization is forced. Deployments qualifying WEBP must have the corresponding native codec available. The wider impact on other Pillow consumers remains part of dependency/security review.
