@@ -963,7 +963,7 @@ class WhiteboardBoard(models.Model):
                     Image.DecompressionBombWarning,
                 )
 
-                with Image.open(BytesIO(decoded)) as source_image:
+                with Image.open(BytesIO(decoded), formats=["PNG", "JPEG", "WEBP"]) as source_image:
                     image = ImageOps.exif_transpose(
                         source_image
                     )
@@ -1135,7 +1135,7 @@ class WhiteboardBoard(models.Model):
                 )
 
                 with Image.open(
-                        BytesIO(decoded)
+                        BytesIO(decoded), formats=["PNG", "JPEG", "WEBP"]
                 ) as image:
                     image_format = image.format
                     width, height = image.size

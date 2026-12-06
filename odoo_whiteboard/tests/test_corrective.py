@@ -95,3 +95,50 @@ class TestWhiteboardCorrective(TransactionCase):
         copy.unlink()
         self.assertTrue(self.Board.recover_conflict_copy(*args)['terminal'])
         self.assertEqual(self.Board.search_count([]), 1)
+
+    def test_early_supported_image_formats(self):
+        for fmt in ('PNG', 'JPEG', 'WEBP', 'GIF'):
+            # Explicit initialization avoids dependence on lazy plugin registration.
+            Image.init()
+            with BytesIO() as stream:
+                Image.new('RGB', (32, 24), 'green').save(stream, format=fmt)
+                data = base64.b64encode(stream.getvalue()).decode('ascii')
+            ok, result = self.Board._extract_thumbnail_base64(data)
+            if fmt == 'GIF':
+                self.assertFalse(ok)
+                with self.assertRaises(ValidationError), self.env.cr.savepoint():
+                    self.Board.create({'name': 'Unsupported GIF', 'thumbnail': data})
+            else:
+                self.assertTrue(ok, result)
+                with Image.open(BytesIO(base64.b64decode(result)), formats=['JPEG']) as im:
+                    self.assertEqual(im.size, (32, 24))
+                    self.assertEqual(im.format, 'JPEG')
+                with self.assertRaises(ValidationError), self.env.cr.savepoint():
+                    if fmt != 'PNG':
+                        self.Board.create({'name': 'Mismatch '+fmt, 'thumbnail': 'data:image/png;base64,'+data})
+                    else:
+                        self.Board.create({'name': 'Mismatch PNG', 'thumbnail': 'data:image/jpeg;base64,'+data})
+
+    def test_recovery_rollback_retry_and_tombstone_new_operation(self):
+        source = self.Board.create({'name': 'Original recovery source'})
+        operation = str(uuid.uuid4())
+        data = json.dumps({'objects': [{'type': 'rect', 'left': 7}]})
+        args = [source.id, operation, source.name, data, self.image()]
+        class Rollback(Exception):
+            pass
+        with self.assertRaises(Rollback), self.env.cr.savepoint():
+            self.assertTrue(self.Board.recover_conflict_copy(*args)['ok'])
+            raise Rollback()
+        self.assertEqual(self.Board.search_count([]), 1)
+        self.assertFalse(self.env['whiteboard.recovery.receipt'].sudo().search_count([('user_id', '=', self.owner.id)]))
+        result = self.Board.recover_conflict_copy(*args)
+        self.assertTrue(result['ok'])
+        self.Board.browse(result['board']['id']).unlink()
+        self.assertTrue(self.Board.recover_conflict_copy(*args)['terminal'])
+        new_op = str(uuid.uuid4())
+        second = self.Board.recover_conflict_copy(source.id, new_op, source.name, data, args[-1])
+        self.assertTrue(second['ok'])
+        self.assertNotEqual(result['board']['id'], second['board']['id'])
+        self.assertTrue(self.Board.recover_conflict_copy(*args)['terminal'])
+        self.assertEqual(source.revision, 0)
+        self.assertEqual(self.Board.search_count([]), 2)
