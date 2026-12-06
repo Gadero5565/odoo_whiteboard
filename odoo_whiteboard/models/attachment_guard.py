@@ -5,14 +5,13 @@ from contextvars import ContextVar
 import base64
 import hashlib
 
-from odoo import _
 from odoo.exceptions import AccessError
 
 _PERMIT = ContextVar('whiteboard_thumbnail_permit', default=None)
 
 
-def denied():
-    raise AccessError(_('Whiteboard thumbnails must be managed through the board.'))
+def denied(env):
+    raise AccessError(env._('Whiteboard thumbnails must be managed through the board.'))
 
 
 def managed(values):
@@ -51,18 +50,18 @@ class Permit:
                     self.new[key] -= 1
                     self.created.add(bid)
                     return
-        denied()
+        denied(attachment.env)
 
     def allow_write(self, attachment, ids, vals):
         if not (self.mode == 'write' and set(ids) <= self.boards
                 and set(vals) == {'raw'} and self.expected
                 and raw_digest(attachment, vals['raw']) == self.expected):
-            denied()
+            denied(attachment.env)
 
-    def allow_delete(self, ids):
+    def allow_delete(self, attachment, ids):
         if not (set(ids) <= self.boards and
                 (self.mode == 'unlink' or (self.mode == 'write' and not self.expected))):
-            denied()
+            denied(attachment.env)
 
 
 @contextmanager
@@ -78,5 +77,5 @@ def scope(cr, mode, boards=(), expected=None, new=()):
 def get_permit(attachment):
     permit = _PERMIT.get()
     if permit is None or permit.cr is not attachment.env.cr or not attachment.env.su:
-        denied()
+        denied(attachment.env)
     return permit

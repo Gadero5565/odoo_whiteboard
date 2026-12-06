@@ -16,7 +16,7 @@ class IrAttachment(models.Model):
         self.ensure_one()
         target = self.env['whiteboard.board'].browse(self.sudo().res_id)
         if not target.exists():
-            denied()
+            denied(self.env)
         target.check_access('read')
         self.check_access('read')
 
@@ -47,7 +47,7 @@ class IrAttachment(models.Model):
                     if (not managed(vals) or any(rec.sudo()[key] != vals.get(key) for key in _ASSOC)
                             or rec.sudo().public or rec.sudo().access_token or rec.sudo().url
                             or rec.sudo().type != 'binary'):
-                        denied()
+                        denied(self.env)
             return result
 
     def write(self, vals):
@@ -57,7 +57,7 @@ class IrAttachment(models.Model):
             new = {**old, **{k: vals[k] for k in _ASSOC if k in vals}}
             if managed(old) or managed(new):
                 if not managed(old) or old != new:
-                    denied()
+                    denied(self.env)
                 protected.append(rec.res_id)
         if protected:
             get_permit(self).allow_write(self, protected, vals)
@@ -66,17 +66,17 @@ class IrAttachment(models.Model):
     def unlink(self):
         ids = [rec.res_id for rec in self.sudo() if rec._whiteboard_managed()]
         if ids:
-            get_permit(self).allow_delete(ids)
+            get_permit(self).allow_delete(self, ids)
         return super().unlink()
 
     def generate_access_token(self):
         if any(rec._whiteboard_managed() for rec in self):
-            denied()
+            denied(self.env)
         return super().generate_access_token()
 
     def _get_raw_access_token(self):
         if self._whiteboard_managed():
-            denied()
+            denied(self.env)
         return super()._get_raw_access_token()
 
     def _can_return_content(self, field_name=None, access_token=None):

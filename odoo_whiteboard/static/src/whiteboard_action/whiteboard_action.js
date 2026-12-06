@@ -93,6 +93,8 @@ export class WhiteboardAction extends Component {
 
             saveStatus: "saved",
             saveConflict: false,
+            recoveryPending: false,
+            recoveryTerminal: false,
             saveStatusText: _t("Saved"),
 
             canvasObjectCount: 0,
@@ -157,6 +159,10 @@ export class WhiteboardAction extends Component {
         };
 
         this._beforeLeave = () => {
+            if (this._pendingRecovery) {
+                this.notification.add(_t("Reconcile the pending recovery before changing boards."), {type: "warning"});
+                return false;
+            }
             if (this.state.saving) {
                 this.notification.add(
                     "A whiteboard save is still in progress.",
@@ -1329,7 +1335,14 @@ export class WhiteboardAction extends Component {
         this._cancelAutosave();
         this._flushDebouncedHistory();
         let request = this._pendingRecovery;
-        if (!request || request.boardId !== this.state.boardId) {
+        if (request && request.boardId !== this.state.boardId) {
+            this.notification.add(_t("Reconcile the pending recovery before changing boards."), {type: "warning"});
+            return false;
+        }
+        if (this.state.recoveryTerminal) {
+            return false;
+        }
+        if (!request) {
             const baseName = (this.state.boardName || "").trim()
                 || (this._savedBoardName || "").trim() || _t("Untitled Board");
             // getRandomValues is also available on ordinary HTTP origins.
@@ -1348,6 +1361,8 @@ export class WhiteboardAction extends Component {
                 nameChangeVersion: this._nameChangeVersion,
             };
             this._pendingRecovery = request;
+            this.state.recoveryPending = true;
+            this.state.recoveryTerminal = false;
         }
         this.state.saving = true;
         this._setSaveStatus("saving");
@@ -1357,9 +1372,11 @@ export class WhiteboardAction extends Component {
                 request.dataJson, request.thumbnail,
             ]);
             if (saved?.error) {
-                // Only a definite rollback allows a new logical operation on the next click.
-                if (saved.definitive) {
-                    this._pendingRecovery = null;
+                // Keep the immutable request until the user explicitly abandons
+                // a confirmed terminal/rolled-back outcome. Unknown outcomes can
+                // only be reconciled with the same operation identifier.
+                if (saved.definitive || saved.terminal) {
+                    this.state.recoveryTerminal = true;
                 }
                 throw new Error(saved.error);
             }
@@ -1376,6 +1393,8 @@ export class WhiteboardAction extends Component {
                 this.state.boardName = saved.board.name;
             }
             this._pendingRecovery = null;
+            this.state.recoveryPending = false;
+            this.state.recoveryTerminal = false;
             if (saved.changed || saved.board.revision !== saved.created_revision) {
                 // Never adopt a newer revision while retaining an older local canvas.
                 this._canvasDirty = true;
@@ -1421,7 +1440,35 @@ export class WhiteboardAction extends Component {
         }
     }
 
+    abandonConflictRecovery() {
+        if (this.state.saving || !this._pendingRecovery) {
+            return false;
+        }
+        if (!this.state.recoveryTerminal) {
+            this.notification.add(_t("The recovery outcome is unknown. Retry the same recovery to reconcile it before starting a new copy."), {type: "warning"});
+            return false;
+        }
+        if (!window.confirm(_t("Abandon this recovery request? A previous copy may already exist. Your local drawing will remain available."))) {
+            return false;
+        }
+        // Local abandonment is not a server rollback. Do not delete receipts,
+        // tombstones, committed copies, or the local drawing/history.
+        this._pendingRecovery = null;
+        this.state.recoveryPending = false;
+        this.state.recoveryTerminal = false;
+        this.state.saveConflict = true;
+        this._autosaveBlockedReason = "conflict";
+        this._canvasDirty = true;
+        this._syncDirtyState();
+        this._setSaveStatus("error", _t("Save conflict"));
+        return true;
+    }
+
     async discardAndLoadLatest() {
+        if (this._pendingRecovery) {
+            this.notification.add(_t("Reconcile or abandon the pending recovery before discarding changes."), {type: "warning"});
+            return false;
+        }
         const confirmed = window.confirm(
             _t("Discard your unsaved changes and load the latest saved version?")
         );
@@ -1498,6 +1545,10 @@ export class WhiteboardAction extends Component {
     }
 
     async createBoard() {
+        if (this._pendingRecovery) {
+            this.notification.add(_t("Reconcile the pending recovery before changing boards."), {type: "warning"});
+            return;
+        }
         if (this.state.dirty) {
             const confirmed = window.confirm(_t("You have unsaved changes. Create a new board and discard them?"));
             if (!confirmed) return;
@@ -1509,7 +1560,7 @@ export class WhiteboardAction extends Component {
             const result = await this.orm.call(
                 "whiteboard.board",
                 "create_board",
-                [_t("Untitled Board")]
+                []
             );
 
             if (result?.error) {
@@ -1550,6 +1601,11 @@ export class WhiteboardAction extends Component {
     }
 
     async onSelectBoard(ev) {
+        if (this._pendingRecovery) {
+            ev.target.value = String(this.state.boardId || "");
+            this.notification.add(_t("Reconcile the pending recovery before changing boards."), {type: "warning"});
+            return;
+        }
         const selectedBoardId = parseInt(
             ev.target.value,
             10
@@ -2543,6 +2599,8 @@ export class WhiteboardAction extends Component {
         this._resetHistoryFromCanvas();
 
         this._pendingRecovery = null;
+        this.state.recoveryPending = false;
+        this.state.recoveryTerminal = false;
         this._resetDirtyState(
             this.state.boardName
         );

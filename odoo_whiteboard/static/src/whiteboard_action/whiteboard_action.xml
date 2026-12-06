@@ -635,10 +635,17 @@
                             <div class="o_whiteboard_conflict_actions">
                                 <button type="button"
                                         class="o_wb_button o_wb_button_primary"
-                                        t-att-disabled="this.state.saving"
+                                        t-att-disabled="this.state.saving or this.state.recoveryTerminal"
                                         t-on-click="this.saveConflictAsNewBoard">
                                     <i class="oi" data-icon="content_copy"/>
-                                    <span>Save my version as a new board</span>
+                                    <span t-if="this.state.recoveryPending">Retry pending recovery</span>
+                                    <span t-else="">Save my version as a new board</span>
+                                </button>
+                                <button t-if="this.state.recoveryTerminal" type="button"
+                                        class="o_wb_button"
+                                        t-att-disabled="this.state.saving"
+                                        t-on-click="this.abandonConflictRecovery">
+                                    <span>Abandon recovery request</span>
                                 </button>
                                 <button type="button"
                                         class="o_wb_button"
@@ -648,7 +655,7 @@
                                 </button>
                                 <button type="button"
                                         class="o_wb_button"
-                                        t-att-disabled="this.state.saving"
+                                        t-att-disabled="this.state.saving or this.state.recoveryPending"
                                         t-on-click="this.discardAndLoadLatest">
                                     <i class="oi" data-icon="refresh"/>
                                     <span>Discard my changes and load the latest version</span>

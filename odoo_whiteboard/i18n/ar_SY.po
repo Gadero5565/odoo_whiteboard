@@ -699,9 +699,11 @@ msgid "Unsupported whiteboard object type: %s"
 msgstr "نوع عنصر غير مدعوم في السبورة: %s"
 
 #. module: odoo_whiteboard
+#. odoo-javascript
 #. odoo-python
 #: code:addons/odoo_whiteboard/models/models.py:0
 #: code:addons/odoo_whiteboard/models/models.py:0
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
 #, python-format
 msgid "Untitled Board"
 msgstr "لوحة بلا عنوان"
@@ -1866,3 +1868,45 @@ msgstr "مسح السبورة"
 #: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
 msgid "Export PNG"
 msgstr "تصدير PNG"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+#, python-format
+msgid "Reconcile the pending recovery before changing boards."
+msgstr "تحقق من نتيجة الاستعادة المعلقة قبل تغيير اللوحة."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+#, python-format
+msgid "The recovery outcome is unknown. Retry the same recovery to reconcile it before starting a new copy."
+msgstr "نتيجة الاستعادة غير معروفة. أعد محاولة الاستعادة نفسها للتحقق من نتيجتها قبل إنشاء نسخة جديدة."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+#, python-format
+msgid "Abandon this recovery request? A previous copy may already exist. Your local drawing will remain available."
+msgstr "هل تريد التخلي عن طلب الاستعادة هذا؟ قد تكون هناك نسخة سابقة بالفعل. سيظل الرسم المحلي متاحًا."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+#, python-format
+msgid "Reconcile or abandon the pending recovery before discarding changes."
+msgstr "تحقق من نتيجة الاستعادة المعلقة أو تخلَّ عنها قبل تجاهل التغييرات."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+#, python-format
+msgid "Retry pending recovery"
+msgstr "إعادة محاولة الاستعادة المعلقة"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+#, python-format
+msgid "Abandon recovery request"
+msgstr "التخلي عن طلب الاستعادة"

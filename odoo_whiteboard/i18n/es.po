@@ -1701,3 +1701,45 @@ msgstr "Ámbito de recuperación no válido."
 #: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
 msgid "The recovered board has changed. Reload it or save another copy."
 msgstr "La pizarra recuperada ha cambiado. Vuelva a cargarla o guarde otra copia."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+#, python-format
+msgid "Reconcile the pending recovery before changing boards."
+msgstr "Comprueba el resultado de la recuperación pendiente antes de cambiar de pizarra."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+#, python-format
+msgid "The recovery outcome is unknown. Retry the same recovery to reconcile it before starting a new copy."
+msgstr "Se desconoce el resultado de la recuperación. Reintenta la misma recuperación antes de crear una copia nueva."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+#, python-format
+msgid "Abandon this recovery request? A previous copy may already exist. Your local drawing will remain available."
+msgstr "¿Abandonar esta solicitud de recuperación? Es posible que ya exista una copia. Tu dibujo local seguirá disponible."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.js:0
+#, python-format
+msgid "Reconcile or abandon the pending recovery before discarding changes."
+msgstr "Comprueba o abandona la recuperación pendiente antes de descartar los cambios."
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+#, python-format
+msgid "Retry pending recovery"
+msgstr "Reintentar recuperación pendiente"
+
+#. module: odoo_whiteboard
+#. odoo-javascript
+#: code:addons/odoo_whiteboard/static/src/whiteboard_action/whiteboard_action.xml:0
+#, python-format
+msgid "Abandon recovery request"
+msgstr "Abandonar solicitud de recuperación"
