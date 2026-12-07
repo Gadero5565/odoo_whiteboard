@@ -1767,6 +1767,11 @@ export class WhiteboardAction extends Component {
         if (this.state.recoveryTerminal) {
             return false;
         }
+        if (!request && this.state.accessLost) {
+            // recover_conflict_copy needs read access to the source board,
+            // which is exactly what was lost: keep the work as a new own board.
+            return this._saveAccessLostCopy();
+        }
         if (!request) {
             const baseName = (this.state.boardName || "").trim()
                 || (this._savedBoardName || "").trim() || _t("Untitled Board");
@@ -1858,6 +1863,83 @@ export class WhiteboardAction extends Component {
             this._autosaveBlockedReason = "conflict";
             this.state.saveConflict = true;
             this._setSaveStatus("error", _t("Save conflict"));
+            this.notification.add(
+                `${error?.data?.message || error?.message || _t("Could not save the copy.")} `
+                + _t("Your changes are still on screen."), {type: "danger"});
+            return false;
+        } finally {
+            this.state.saving = false;
+        }
+    }
+
+    /**
+     * The open board can no longer be read: save what is on screen as a new
+     * board of the current user through the core create (validation, quota,
+     * canonical name and thumbnail guard). Nothing is written to the lost board.
+     */
+    async _saveAccessLostCopy() {
+        const canvasChangeVersion = this._canvasChangeVersion;
+        const baseName = (this.state.boardName || "").trim()
+            || (this._savedBoardName || "").trim() || _t("Untitled Board");
+        const copyName = (suffix) => Array.from(baseName)
+            .slice(0, BOARD_NAME_MAX_LENGTH - suffix.length).join("").trimEnd() + suffix;
+        const vals = {
+            data_json: this._getCanvasJSON(),
+            thumbnail: this._createSaveThumbnail() || false,
+        };
+        this.state.saving = true;
+        this._setSaveStatus("saving");
+        try {
+            let boardId = null;
+            let lastError = null;
+            for (const suffix of [" (copy)", ` (copy ${Date.now().toString(36)})`]) {
+                try {
+                    [boardId] = await this.orm.silent.call(
+                        "whiteboard.board", "create", [[{ ...vals, name: copyName(suffix) }]]
+                    );
+                    break;
+                } catch (error) {
+                    lastError = error;  // name taken: try the unique fallback once
+                }
+            }
+            if (!boardId) {
+                throw lastError || new Error(_t("Could not save the copy."));
+            }
+            const payload = await this.orm.call("whiteboard.board", "get_board_data", [boardId]);
+            if (!this._isValidBoardPayload(payload)) {
+                throw new Error(_t("Could not save the copy."));
+            }
+            const laterCanvas = this._canvasChangeVersion !== canvasChangeVersion;
+            this.state.boardId = payload.id;
+            this.state.boardRevision = payload.revision;
+            this._savedBoardName = payload.name;
+            this.state.boardName = payload.name;
+            this.state.saveConflict = false;
+            this.state.accessLost = false;
+            this._setPermissions(payload.permissions);
+            this._autosaveBlockedReason = null;
+            this._autosaveFailureNotified = false;
+            if (!laterCanvas) {
+                this._resetDirtyState(payload.name);
+            } else {
+                this._canvasDirty = true;
+                this._nameDirty = false;
+                this._syncDirtyState();
+                this._setSaveStatus("unsaved");
+            }
+            this.state.saving = false;
+            if (this.state.dirty) {
+                this._scheduleAutosave();
+            }
+            try {
+                await this._loadBoardsList();
+            } catch {
+                // The copy exists; a failed list refresh does not undo it.
+            }
+            this.notification.add(_t('Your version was saved as "%s".', payload.name), {type: "success"});
+            return true;
+        } catch (error) {
+            this._setSaveStatus("error", _t("No access"));
             this.notification.add(
                 `${error?.data?.message || error?.message || _t("Could not save the copy.")} `
                 + _t("Your changes are still on screen."), {type: "danger"});
