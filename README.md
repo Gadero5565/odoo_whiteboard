@@ -139,14 +139,14 @@ Verified result of the Odoo 20 backend regression suite on a fresh database
 (as reported by the Odoo test runner):
 
 ```text
-0 failed, 0 error(s) of 94 tests
+0 failed, 0 error(s) of 103 tests
 ```
 
 With `odoo_whiteboard_share` installed and both modules tested together
 (`--test-tags=/odoo_whiteboard,/odoo_whiteboard_share`):
 
 ```text
-0 failed, 0 error(s) of 148 tests
+0 failed, 0 error(s) of 173 tests
 ```
 
 Run the module tests with:

@@ -7,9 +7,10 @@ from odoo.fields import Domain
 # Fields a member with the editor role may change on a board it does not own.
 EDITOR_WRITABLE_FIELDS = {"data_json", "thumbnail"}
 
-# Drawing content: on a shared board, only the turn holder may change it,
-# whatever the write path (editor save, ORM or RPC).
-CONTENT_FIELDS = {"data_json", "thumbnail"}
+# Saved content: the fields whose write bumps the board revision in the
+# core module (its ``saved_content_fields``). On a shared board only the turn
+# holder may change them, whatever the write path (editor save, ORM or RPC).
+CONTENT_FIELDS = {"name", "data_json", "thumbnail"}
 
 # Edit turn on shared boards.
 LOCK_FIELDS = {"lock_user_id", "lock_expires_at"}
@@ -35,9 +36,14 @@ class WhiteboardBoard(models.Model):
     )
     lock_expires_at = fields.Datetime(copy=False, readonly=True)
 
+    def _lock_write_allowed(self):
+        """The turn is only set by this module's own sudo calls; a client
+        cannot forge it by passing the internal context through RPC."""
+        return self.env.su and self.env.context.get("whiteboard_lock_internal")
+
     @api.model_create_multi
     def create(self, vals_list):
-        if not self.env.context.get("whiteboard_lock_internal"):
+        if not self._lock_write_allowed():
             vals_list = [
                 {k: v for k, v in vals.items() if k not in LOCK_FIELDS}
                 for vals in vals_list
@@ -45,7 +51,7 @@ class WhiteboardBoard(models.Model):
         return super().create(vals_list)
 
     def write(self, vals):
-        if not self.env.context.get("whiteboard_lock_internal"):
+        if not self._lock_write_allowed():
             vals = {k: v for k, v in vals.items() if k not in LOCK_FIELDS}
             if not vals:
                 return True
@@ -215,8 +221,9 @@ class WhiteboardBoard(models.Model):
                 ))
 
     def _check_content_turn(self):
-        """Require the current user's live edit turn to change the drawing of
-        a shared board. Personal boards have no turn."""
+        """Require the current user's live edit turn to change the saved
+        content (drawing or name) of a shared board. Personal boards have no
+        turn."""
         # Access first, so a user without write access learns nothing about
         # the board's sharing or turn.
         self.check_access("write")

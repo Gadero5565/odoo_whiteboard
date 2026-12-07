@@ -1,7 +1,7 @@
 import json
 from unittest.mock import patch
 
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, ValidationError
 from odoo.fields import Command
 from odoo.tests.common import TransactionCase, tagged
 
@@ -124,3 +124,46 @@ class TestWhiteboardHooks(TransactionCase):
         self.assertIs(Board.get_board_data(board.id).get("access_denied"), True)
         saved = Board.save_my_board(board.id, self.payload, None, "Flagged board", board.revision)
         self.assertIs(saved.get("access_denied"), True)
+
+    # -- without a companion addon, direct writes keep the core behavior -----
+
+    def _rpc_write(self, user, board, vals, context):
+        from odoo.service.model import call_kw
+        return call_kw(
+            self.env["whiteboard.board"].with_user(user),
+            "write",
+            [[board.id], vals],
+            {"context": context},
+        )
+
+    def test_core_direct_write_needs_no_turn(self):
+        board = self._board(self.user_a, "Core direct write")
+        Board = self.env["whiteboard.board"].with_user(self.user_a)
+        self.assertEqual(Board.acquire_board_lock(board.id), {"ok": True, "lock": False})
+        self.assertIs(Board.get_board_status(board.id)["lock"], False)
+        new_payload = json.dumps({
+            "version": "5.3.0",
+            "objects": [{"type": "circle", "left": 4, "top": 4, "radius": 2}],
+        })
+        before = board.revision
+        self._rpc_write(
+            self.user_a, board, {"data_json": new_payload},
+            {"whiteboard_expected_revision": before},
+        )
+        self.assertEqual(board.revision, before + 1)
+        self.assertEqual(json.loads(board.data_json), json.loads(new_payload))
+
+    def test_core_direct_write_keeps_revision_check(self):
+        board = self._board(self.user_a, "Core revision check")
+        stale = board.revision - 1
+        for context in ({}, {"whiteboard_expected_revision": stale}):
+            with self.subTest(context=context), self.assertRaises(ValidationError):
+                self._rpc_write(self.user_a, board, {"data_json": self.payload}, context)
+
+    def test_core_direct_write_other_user_denied(self):
+        board = self._board(self.user_a, "Core other user")
+        with self.assertRaises(AccessError):
+            self._rpc_write(
+                self.user_b, board, {"data_json": self.payload},
+                {"whiteboard_expected_revision": board.revision},
+            )

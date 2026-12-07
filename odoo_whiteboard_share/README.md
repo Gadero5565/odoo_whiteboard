@@ -23,8 +23,9 @@ board under **Whiteboard → Shared with me**.
 |---|:-:|:-:|:-:|
 | Open and export PNG | ✓ | ✓ | ✓ |
 | Duplicate as their own board | ✓ | ✓ | ✓ |
-| Draw and save | ✓ | ✓ | — |
-| Rename, archive, delete | ✓ | — | — |
+| Draw and save (with the edit turn) | ✓ | ✓ | — |
+| Rename (with the edit turn) | ✓ | — | — |
+| Archive, delete | ✓ | — | — |
 | Add, change or remove members | ✓ | — | — |
 
 - Only internal users can be members (no portal users, no public links).
@@ -52,13 +53,37 @@ Only one person edits a shared board at a time:
 - If two people start at the same moment, the first one wins. The other
   person's change is undone and they get a warning.
 - Personal (unshared) boards never use turns.
-- The turn applies to every write path. Changing the drawing (`data_json` or
-  `thumbnail`) of a shared board through the ORM or RPC also requires the
-  caller to hold a live turn (`acquire_board_lock` first), and still requires
-  the expected revision (`whiteboard_expected_revision` in the context), like
-  any content write in the core module. Unlike an editor save, such a write
-  does not shorten the turn to the 2-second grace. Renaming or archiving is
-  not drawing content and needs no turn; only the owner can do it.
+
+### Turn rule for every write path
+
+On a shared board (a board with at least one member), the server checks the
+turn for every write of **saved content**, the fields that bump the board
+revision in the core module: `data_json`, `thumbnail` and `name`. The check
+is the same for the editor save (`save_my_board`), an ORM `write()` and an
+RPC `write` (JSON-RPC `call_kw`, XML-RPC `execute_kw`):
+
+| Who writes saved content on a shared board | Result |
+|---|---|
+| Owner or editor holding a live turn, with the current revision | allowed |
+| Owner or editor without a turn, with an expired turn, or while another user holds it | `AccessError` |
+| Viewer or non-member | `AccessError` (the generic access error; it does not reveal the turn) |
+| A `data_json` or `thumbnail` write with a missing or stale `whiteboard_expected_revision` | `ValidationError` from the core revision check, which still applies on top of the turn |
+| Superuser / `sudo()` code | allowed, no turn needed (server-side code is trusted) |
+
+- To write the drawing directly, call `acquire_board_lock(board_id)` first
+  and pass `whiteboard_expected_revision` in the context, as the core module
+  requires for any `data_json` or `thumbnail` write. A direct write does not
+  shorten the turn to the 2-second grace; it simply expires.
+- Renaming a shared board also needs the turn, because a rename bumps the
+  revision. The editor takes the turn automatically; from the board form
+  the owner gets the turn error unless they hold the turn, so a shared board
+  is renamed from the editor.
+- Archiving, deleting and managing members are owner-only and need no turn.
+- The turn itself (`lock_user_id`, `lock_expires_at`) is only set by this
+  module's own server code. Values sent by a client are ignored, also with
+  the internal context key.
+- Personal boards, and boards whose last member was removed, never use turns:
+  the core behavior applies unchanged.
 
 ## Limits
 
@@ -66,6 +91,9 @@ Only one person edits a shared board at a time:
   not stroke by stroke.
 - Removing a member cannot erase what they already saw, exported or
   duplicated.
+- The turn protects writes that go through the `whiteboard.board` model.
+  Code running as superuser, and direct SQL, are not checked. Thumbnail
+  attachments are guarded by the core module, not by the turn.
 - No sharing with groups, departments or external users, and no admin
   override: only the owner manages access.
 
@@ -77,7 +105,7 @@ Only one person edits a shared board at a time:
   --stop-after-init --log-level=test
 ```
 
-Verified on Odoo 20 on a fresh database: `0 failed, 0 error(s) of 148 tests`
+Verified on Odoo 20 on a fresh database: `0 failed, 0 error(s) of 173 tests`
 (both modules). The client was browser-tested for viewer read-only (no save
 request is sent), editor rename lock, duplicating, revocation with an open tab,
 the green and amber turn borders, and two users starting at the same time.

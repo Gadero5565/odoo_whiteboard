@@ -184,9 +184,11 @@ class TestShareLock(ShareCase):
             self._direct_write(self.editor, revision=self.board.revision - 1)
 
     def test_owner_metadata_write_needs_no_turn(self):
+        # Archiving is metadata. Renaming bumps the revision like a drawing
+        # change, so it needs the turn (see test_share_direct_write).
         self._acquire(self.editor)
-        self.board.with_user(self.owner).write({"name": "Renamed by owner"})
-        self.assertEqual(self.board.name, "Renamed by owner")
+        self.board.with_user(self.owner).write({"active": False})
+        self.assertFalse(self.board.active)
 
     def test_personal_board_direct_write_needs_no_turn(self):
         Board = self.Board(self.stranger)
