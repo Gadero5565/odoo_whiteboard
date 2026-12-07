@@ -5,7 +5,8 @@
         <field name="tag">odoo_whiteboard.whiteboard_action</field>
     </record>
 
-    <menuitem id="menu_whiteboard_root" name="Whiteboard" sequence="10"/>
+    <menuitem id="menu_whiteboard_root" name="Whiteboard" sequence="10"
+              web_icon="odoo_whiteboard,static/description/icon_odoo20.png"/>
     <menuitem id="menu_whiteboard_open" name="Open Whiteboard" parent="menu_whiteboard_root"
               action="action_whiteboard_client" sequence="10"/>
     <menuitem id="menu_whiteboard_saved"
