@@ -8,6 +8,15 @@ The version format follows the Odoo module convention:
 ODOO_MAJOR.MODULE_MAJOR.MODULE_MINOR.PATCH
 ```
 
+## [Unreleased]
+
+### Added
+
+- Odoo 20 style menu icon (`static/description/icon_odoo20.png`, with its
+  SVG source). The original `icon.png` is unchanged and still used as the
+  module icon. The Community 20 app menu is text-only, so the new icon
+  shows on Enterprise's home menu.
+
 ## [20.0.1.0.0] - 2026-12-04
 
 ### Changed
